@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   ABU AYOUB FX · Trading Platform
-  Version: v1.0.5  (2026-12-12) — PWA · editable drawings (drag points / move) · plus menu · auto SL/TP
+  Version: v1.0.6  (2026-12-12) — PWA · asset picker (all Binance markets by category)
   منصة التداول الخاصة · Abu Ayoub FX
   Data: Binance public market data (free) · Charts: TradingView Lightweight Charts (Apache-2.0)
   News: ForexFactory weekly calendar feed (free)
@@ -19,7 +19,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="ABU AYOUB FX">
-<title>ABU AYOUB FX · منصة التداول v1.0.5</title>
+<title>ABU AYOUB FX · منصة التداول v1.0.6</title>
 <meta name="claude:search" content="Trading platform similar to TradingView with live crypto charts, indicators, drawing tools, replay, footprint, alerts and demo trading accounts.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -47,7 +47,10 @@ small{font-size:12px}
 #top{padding-top:max(6px,env(safe-area-inset-top))!important;display:flex;gap:8px;align-items:center;padding:6px 10px;background:var(--pn);border-bottom:1px solid var(--ln);flex-wrap:wrap}
 #brand{display:flex;align-items:center;gap:8px;margin-inline-end:6px}
 #brand b{font:800 15px Inter;letter-spacing:.5px;color:var(--gold2)}#brand small{display:block;color:var(--mut);font-size:11px}
-#symIn{width:118px;font-weight:700;text-transform:uppercase;direction:ltr}
+#symPop{position:absolute;top:calc(100% + 4px);right:0;z-index:60;width:min(420px,92vw);max-height:70vh;overflow:auto;background:var(--pn);border:1px solid var(--gold);border-radius:10px;box-shadow:0 10px 30px #000c;padding:6px}
+#symPop .cats{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:6px}#symPop .cats button{padding:3px 8px;font-size:12px}
+#symPop .it{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:6px;border-radius:6px;cursor:pointer}#symPop .it:hover,#symPop .it.k{background:#1a2130}
+#symIn{width:130px;font-weight:700;text-transform:uppercase;direction:ltr}
 #tfs button{padding:5px 7px;font-family:Inter;font-size:12px}
 #qt{margin-inline-start:auto;display:flex;gap:4px;align-items:stretch;direction:ltr}
 #qt button{min-width:96px;font-weight:700;line-height:1.1}
@@ -124,8 +127,8 @@ textarea.code{width:100%;min-height:300px;font:12.5px/1.5 ui-monospace,Consolas,
 }
 </style>
 <header id="top">
- <div id="brand"><img src="icons/logo-64.png" width="38" height="38" alt="ABU AYOUB FX" style="border-radius:50%"><div><b>ABU AYOUB FX</b><small>منصة التداول · Trading Platform <span class="num">v1.0.5</span></small></div></div>
- <input id="symIn" list="symList" value="BTCUSDT" aria-label="الرمز · Symbol"><datalist id="symList"></datalist>
+ <div id="brand"><img src="icons/logo-64.png" width="38" height="38" alt="ABU AYOUB FX" style="border-radius:50%"><div><b>ABU AYOUB FX</b><small>منصة التداول · Trading Platform <span class="num">v1.0.6</span></small></div></div>
+ <div style="position:relative"><input id="symIn" value="BTCUSDT" autocomplete="off" aria-label="الرمز · Symbol"><div id="symPop" hidden></div></div><datalist id="symList"></datalist>
  <span id="lastPx">—</span><span id="chg" class="num"></span>
  <div id="tfs" class="row"></div>
  <button data-a="indMenu">📈 المؤشرات · Indicators</button>
@@ -176,9 +179,9 @@ textarea.code{width:100%;min-height:300px;font:12.5px/1.5 ui-monospace,Consolas,
 <script>
 (()=>{
 const OWNER_PUB={"kty":"EC","crv":"P-256","x":"NSfJcP49KFFsk0bPuLoeYTxJU9asfVqKLaTdaFDwvtU","y":"XUFrtqolhZdkjyOzn8GRi0Z4arqYKcq7FsGg0_m_SxA"};
-const PREM_PACK=[{"id":"p_zones","name":"ABU-AYOUB Zones · مناطق البيع والانعكاس (Demo)","g":"⭐","iv":"MBqEL9kuv_SvvDuU","ct":"6HQ73eFszeC1lrChQXCBrtXA-RCjdL2rpE7VAE4j64jmi-KGFls3MaWoqpVEIpu8B9vyhqfM_MJxuhtaDWjy0AWpEJa4UIFlvk3M-YbiQbAz8tkTkIhP4kQPCnLgPL1ulbC7daDrefWAzrB6hghhhMhTxrO27z-XAxxu6nndEnpBaC5nOMOpXuYVJdfJyb1nXfzGP6v2ksnm5JHtr_WwZMHFSkTOHrIFK7JLiLjYsMShMKfQR4Jn68IQ_L2aam2ldq-cZkf47LOdNh88aTmbgeIb54FNXVPL2ekIUsJdxoNTiyZbLdNZ1AOg830LOdnlr6QJOzeNhvZQs3kpnstSRjVOwP8GdLd7w8IKauqaQkP1kdbD1sK8iijJ-8Q_ovb4-h87d3GYe0cGAAbs3OlOHBWV60fgE5728s49QBYncSd6yXI3oAiCN7t9O9QlrEpSYwYlwFtI2ABWbg470BCeLVE4qab0kCe3wWJzHDu6YORMiK8Mvk3NXt4epLdSA1nm7clx4nA_XuGUaZ5Ud0uCcldff3w9c4P2dBbS0s9QiEl85W1wA-DaejD6kzQ7t5AWNZOHdbPRJ_qmSYyAKiausiwALyeSaCOJ8KgrnROvBlnKpW5aPQgjkm-VUjY9kj3vxHcd4jqQM77T6xa3-WWPJUl4iQZwrbv_iudX6cpdbV3N5l1lc5kMKoPZ5P0LwpkOBykFy9KyquqNm1cLvIL7FmllLeqaZcW9Me7DSsKiDANYZ4OUoJG5ID2THz4VHIElMx-rVO7pyJLmSgkL89QKUCPFoGde47YM9tmo0iSNcaCYCEH2zAXMiVkS3ExeXGNT7gpGgUBYTDKUR6au52TKOQN4_koNLU89TBuHFpqMnR-akSzAElxjage_Uch7uGAkMSphTrpfdgTCJkOUwpvsbdaD1hffTQUpJ2Us4qVhmW2Dn5-xs1z8KCRUF_WiSPCttSbHcty8CwfL7ZH9nzhMxgWwVSu6-yg2mrdtlHlCEJXovKy5hwOXZWJ_1HDWzspgztqkzVUPgm0E8CpqfSBfLOS3ysYjS3Ey4tUCl2nbyWBSuQurN-1vuBVdtPCcuCAqkxww3AL5fs9u78sl9y3kj76A1fQ58HEzGmc5anY75bMz2I9A30k7oL2JOwPcLXi9PV2yEeGAkWKNpkT58gkSAIWmm62Ht6UXbnSu0nId83GRqm6P4eXI-AD3OqBOWhIRYJEV_xas"}];
-/* ===== core · v1.0.5 ===== */
-const VERSION='1.0.5';
+const PREM_PACK=[{"id":"p_zones","name":"ABU-AYOUB Zones · مناطق البيع والانعكاس (Demo)","g":"⭐","iv":"RsE0gCN6sjv4qMfo","ct":"UBg7yAPaQThL7Fvs9uyHaWhVSvxBgowLUBAc3asPIVL47Tt6SEjEg6u__9ORj86KIesCy1Js41iz1omNpXLLNYEWH6ObTbsyNfBL-dd4EnkPvN3u4a7IxvP_GQ8vD6JXSl2Bdl47wtUtEICUCsAHqHMlGKqkeey9fQsDOV7oG5_LPJgGNnazYG1KPS7uPP-7h4KsPGxVAoWbt_9u0RBbDdH-jA-94j2LyN7HxDfGO4thjarDCPPDS2zRk-KWKVUYxnTdaE6WpF70smiRSmGqm6LXcPo-25z8uUEaSl9tZInMHO6MLQDgOsF_Fn76gk1MO1LGIwvIHAU7Nw2paFhS-QlUP1PgQ8qbwMkRnYieJPA1KO3JvNgrzKYCmlERtds7cmTv8D1pQnlHdi1SDolrio3M7A9bYAn6_F3EbyZr5Tpym7EIqw5-t7-H4e7vrO7Z4HfvG1H3_HkkzLZDO9vTPP7unCt7eFPzH-9VItyZBepaUbTQZCwaWq-INrIlsJsKCBfhhriJXR3HUA57nxcDM1ACKVuq8_DJ5wA2ejQ7KKHBPd69lQxtx5SREyk5uhvBsj1e1VSw_9IW42--KJw8FksnQHOzmy1Mv1FpYwQyOEy-WAMsMtzsprmxjTercoeCxNHSfriaqA7j2nveJQ-f3425gyj6Os11Ne3WVr9ZpBiYoi1LPPI02YGFliwo9RuJa-aWxhp8ILwaw9J_yThNXLVOOuDkYnYyED3HD3UyIJnQXB_l5-Mpaa54ZX89jeIl0XNQZbsqtNpMfMCo0VWpE4kaMKpPAFRidTySSVIKMlseehNL4zqFqR-5tKzq-win6HZ6gXRcm46EypZsXDAkeN8jtUyXJ36QTZc43REsOMzJPFUyITD2ySOdchtcmIl2jJQGBJuiLs0dp8JBT00NWvo4UffGzp4-pYg7ZksfnY-GpP7Zxh_MG0ELdpC13dthVZOOKNel02JiM25ZOnp7CvgnlH3sRliNOq0tmrOE8pdi0DrykrM6WFPZ7GpDf-oQtjIs0uIKD_jFmxASundpOYfL0fRsp8pkObszWIT1xR_WZy44zJXw7x4SyHVGR6uGUHFI7D0l0Hra_qd6QC30D2RXx6QzapK2CMdE_Nqxp2XU0scExKP0tikZjXO3HKgE6DhmL0k_Ua_jRpDamvhMixDdGF0r14zqelS6eHUWnZVfvn6Z-UNGkaaq5kcRd-ZTvKVzs-hN"}];
+/* ===== core · v1.0.6 ===== */
+const VERSION='1.0.6';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const LS={get(k,d){try{const v=localStorage.getItem('aafx_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('aafx_'+k,JSON.stringify(v))}catch(e){}}};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -214,7 +217,7 @@ const realT=t=>t-TZ; // chart time -> real unix sec
 const nyOffCache=new Map();
 function nyHour(sec){const day=Math.floor(sec/86400);let o=nyOffCache.get(day);if(o==null){o=tzOff(day*864e5+432e5,'America/New_York');nyOffCache.set(day,o)}return(((sec*1000+o)/36e5)%24+24)%24}
 
-/* ===== indicator engine (Pine-like, vectorised) · v1.0.5 ===== */
+/* ===== indicator engine (Pine-like, vectorised) · v1.0.6 ===== */
 const NaNs=n=>new Array(n).fill(NaN);
 const isNum=v=>typeof v==='number'&&isFinite(v);
 function mkTA(H,L,C,V){
@@ -344,7 +347,7 @@ const BUILTIN={
  cvd:{g:'تدفق الأوامر · Order flow',c:`indicator('Delta / CVD',{overlay:false});const d=calc(i=>2*buyvol[i]-volume[i]);let a=0;plot(d,{style:'hist',title:'Delta'});plot(calc(i=>a+=d[i]),{color:'#f3d27a',title:'CVD'})`},
 };
 
-/* ===== chart, data, indicators rendering · v1.0.5 ===== */
+/* ===== chart, data, indicators rendering · v1.0.6 ===== */
 const LW=LightweightCharts;
 const CH_OPTS={layout:{background:{type:'solid',color:'#0b0e13'},textColor:'#8a95a6',fontFamily:'Inter,system-ui,sans-serif',fontSize:11},
  grid:{vertLines:{color:'#151b24'},horzLines:{color:'#151b24'}},rightPriceScale:{borderColor:'#232b38',minimumWidth:80},
@@ -455,7 +458,7 @@ function cdText(){const b=view().at(-1);if(!b||R.on)return null;const left=Math.
  return{t:'⏱ '+(d?d+'d ':'')+(d||h?p(h)+':':'')+p(m)+':'+p(s),b}}
 function fitChart(){cs.priceScale().applyOptions({autoScale:true});PANES().forEach(c=>c.priceScale('right').applyOptions({autoScale:true}));ts.fitContent();ts.scrollToRealTime()}
 
-/* ===== overlay: drawing tools, auto objects, VP, sessions · v1.0.5 ===== */
+/* ===== overlay: drawing tools, auto objects, VP, sessions · v1.0.6 ===== */
 const ov=$('#ov'),cx=ov.getContext('2d');
 function t2i(t){const v=view(),tf=tfSec();if(!v.length)return 0;let lo=0,hi=v.length-1;if(t>=v[hi].time)return hi+(t-v[hi].time)/tf;if(t<=v[0].time)return(t-v[0].time)/tf;
  while(hi-lo>1){const m=(lo+hi)>>1;if(v[m].time<=t)lo=m;else hi=m}return lo+(t-v[lo].time)/(v[hi].time-v[lo].time)}
@@ -628,7 +631,7 @@ function endDrag(ev){if(!drag)return;const r=mc.getBoundingClientRect(),moved=dr
 mc.addEventListener('pointerup',endDrag,true);mc.addEventListener('pointercancel',endDrag,true);
 function drawHandles(){if(!sel)return;const s=scr(sel);s.forEach(q=>{if(q.x==null||q.y==null)return;cx.fillStyle='#0b0e13';cx.strokeStyle='#f3d27a';cx.lineWidth=2;cx.beginPath();cx.arc(q.x,q.y,5,0,7);cx.fill();cx.stroke()})}
 
-/* ===== demo trading, replay, footprint · v1.0.5 ===== */
+/* ===== demo trading, replay, footprint · v1.0.6 ===== */
 const T={accs:LS.get('accs',null),cur:LS.get('curAcc',null)};
 const newAcc=(name,bal)=>({id:uid(),name,init:bal,bal,pos:[],ord:[],hist:[]});
 if(!T.accs||!T.accs.length){T.accs=[newAcc('حساب تجريبي 1 · Demo 1',10000)]}
@@ -735,7 +738,7 @@ function fpClick(i,p){const v=view(),k=Math.round(i),b=v[k];if(!b)return false;c
 setInterval(()=>{if(FP.on&&FP.sel&&FP.sel===S.bars.at(-1)?.time)fpTable(FP.sel)},4000);
 function toggleFP(){FP.on=!FP.on;$('#bFp').classList.toggle('on',FP.on);if(!FP.on){FP.sel=null;$('#fpTbl').hidden=true}else toast('👣 الفوت برينت مفعّل: الدلتا فوق/تحت الشموع · انقر على أي شمعة لإظهار/إخفاء جدولها · Click a candle for its footprint table',7000)}
 
-/* ===== alerts, webhook, Telegram, news, sessions bar · v1.0.5 ===== */
+/* ===== alerts, webhook, Telegram, news, sessions bar · v1.0.6 ===== */
 let ALERTS=LS.get('alerts',[]),ALOG=LS.get('alog',[]);
 const saveA=()=>{LS.set('alerts',ALERTS);LS.set('alog',ALOG.slice(0,200))};
 function sendOut(text,extra={}){
@@ -790,7 +793,7 @@ function renderSess(){const now=Date.now(),bp=tzParts(now,'Europe/Berlin'),d0=zo
  $('#clocks').innerHTML=`<span>🇩🇪 برلين <b class="num">${be.hour}:${be.minute}</b> (${period(+be.hour,+be.minute)})</span>`+(sy===sa?`<span>🇸🇾🇸🇦 سوريا/السعودية <b class="num">${sa}</b></span>`:`<span>🇸🇾 سوريا <b class="num">${sy}</b></span><span>🇸🇦 السعودية <b class="num">${sa}</b></span>`)+`<span>🇦🇪 الإمارات <b class="num">${ae}</b></span>`}
 setInterval(renderSess,20000);
 
-/* ===== custom + premium indicators, licensing · v1.0.5 ===== */
+/* ===== custom + premium indicators, licensing · v1.0.6 ===== */
 let CUSTOM=LS.get('custom',[]);const saveC=()=>LS.set('custom',CUSTOM);
 let PREM=[];let LIC=null;
 const b64u={enc:b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),dec:s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');s+='='.repeat((4-s.length%4)%4);return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}};
@@ -829,7 +832,7 @@ function edSave(id){const name=$('#edN').value.trim()||'Custom',code=$('#edC').v
  let c=CUSTOM.find(x=>x.id===id);if(c){c.name=name;c.code=code}else{c={id:'c_'+uid(),name,code};CUSTOM.push(c)}saveC();
  const inst=INST.find(i=>i.id===c.id);if(inst){unmount(inst);inst.out=null}else INST.push({id:c.id,p:{},ser:[],pls:[],out:null});saveInst();S.indDirty=true;closeModal();renderSide()}
 
-/* ===== analysis schools + trade setups · v1.0.5 ===== */
+/* ===== analysis schools + trade setups · v1.0.6 ===== */
 // Each school: its own elements (indicators) + its own setup (buy/sell · entry zone · SL · up to 3 targets),
 // with separate show/hide for buy, sell, entry, SL and targets.
 const SCHOOLS=[
@@ -921,7 +924,7 @@ function smartLevels(side,entry){const v=view();if(v.length<60||!(entry>0))retur
  for(const m of[1.5,2.5,4]){if(tps.length>=3)break;const x=entry+side*m*risk;if(!tps.some(y=>side>0?y>=x-.6*a:y<=x+.6*a))tps.push(x)}tps.sort((x,y)=>side>0?x-y:y-x);
  const out={sl,tps:tps.slice(0,3),rr:Math.abs(tps.at(-1)-entry)/risk,src:'هيكل السوق · Structure'};smartCache={k:key,v:out};return out}
 
-/* ===== UI panels, events, init · v1.0.5 ===== */
+/* ===== UI panels, events, init · v1.0.6 ===== */
 let sideTab='trade',botTab='pos';
 const nameOf=id=>{const b=BUILTIN[id];if(b){const m=b.c.match(/indicator\('([^']+)'/);return m?m[1]:id}return CUSTOM.find(x=>x.id===id)?.name||PREM.find(x=>x.id===id)?.name||id};
 function renderSide(){const B=$('#sBody');$$('#sTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===sideTab));
@@ -1058,8 +1061,29 @@ document.addEventListener('change',e=>{const t=e.target;if(t.id==='accSel'){T.cu
  if(t.id==='nCur'){S.newsCur=t.value;renderBottom()}if(t.id==='nImp'){S.newsImp=t.value;renderBottom()}
  if(t.dataset.psl||t.dataset.ptp){const p=acc().pos.find(x=>x.id===(t.dataset.psl||t.dataset.ptp));if(p){const v=+t.value||null;if(t.dataset.psl)p.sl=v;else{p.tp=v;if(p.tps&&p.tps.length&&v)p.tps[p.tps.length-1]=v;else p.tps=v?[v]:[]}saveT();refreshTradeLines()}}
  if(t.id==='oQ'||t.id==='oL'||t.id==='oT'||t.id==='oP')updAcc();if(t.id==='oAuto'){S.cfg.autoST=t.checked;saveCfg();updAcc()}if(t.id==='oCC'){S.cfg.ccSL=t.checked;saveCfg()}});
-$('#symIn').addEventListener('keydown',e=>{if(e.key==='Enter')loadSymbol(e.target.value)});
-$('#symIn').addEventListener('change',e=>loadSymbol(e.target.value));
+/* ---- 🔎 asset picker (all Binance spot markets, by category) ---- */
+const SP={all:null,tick:{},t:0,cat:'fav',k:0};
+const CATS=[['fav','⭐ المفضلة · Watchlist'],['top','🔥 الأكثر تداولاً · Top'],['metal','🥇 ذهب ومعادن · Gold'],['fx','💱 عملات · Forex'],['usdt','🪙 كريبتو/USDT'],['usdc','USDC'],['eur','EUR'],['btc','BTC']];
+const QUOTES=['FDUSD','USDT','USDC','TUSD','BTC','ETH','BNB','EUR','TRY','BRL','JPY','MXN','PLN','ARS','ZAR','UAH','RON','COP','CZK','IDR','DAI','AEUR'];
+async function spLoad(){if(Date.now()-SP.t>60000||!SP.all){try{const a=await api('/ticker/24hr?type=MINI');const all=[];a.forEach(t=>{if(!(+t.lastPrice>0))return;SP.tick[t.symbol]={c:+t.lastPrice,o:+t.openPrice,v:+t.quoteVolume};const q=QUOTES.find(q=>t.symbol.endsWith(q)&&t.symbol.length>q.length);if(q)all.push({s:t.symbol,b:t.symbol.slice(0,-q.length),q})});SP.all=all;SP.t=Date.now()}catch(e){if(!SP.all)SP.all=SYMS.map(s=>({s,b:s.replace(/USDT$/,''),q:'USDT'}))}}}
+function spList(){const f=$('#symIn').value.toUpperCase().replace(/[^A-Z0-9]/g,''),typing=f&&f!==S.sym;let L=SP.all||[];const metal=['PAXG','XAUT'],fx=['EUR','GBP','AUD','JPY','TRY','BRL','MXN','PLN','RON','ZAR','UAH','ARS','COP','CZK','JPY'];
+ if(typing)L=L.filter(x=>x.s.includes(f)||x.b.includes(f)).sort((a,b)=>(b.s.startsWith(f)-a.s.startsWith(f))||((b.q==='USDT')-(a.q==='USDT'))||((SP.tick[b.s]?.v||0)-(SP.tick[a.s]?.v||0)));
+ else if(SP.cat==='fav')L=S.watch.map(s=>L.find(x=>x.s===s)||{s,b:s,q:''});
+ else if(SP.cat==='top')L=L.filter(x=>x.q==='USDT').sort((a,b)=>(SP.tick[b.s]?.v||0)-(SP.tick[a.s]?.v||0)).slice(0,40);
+ else if(SP.cat==='metal')L=L.filter(x=>metal.includes(x.b));
+ else if(SP.cat==='fx')L=L.filter(x=>(fx.includes(x.b)&&['USDT','USDC','FDUSD'].includes(x.q))||(x.b.match(/^(USDT|USDC|FDUSD)$/)&&fx.includes(x.q)));
+ else L=L.filter(x=>x.q===SP.cat.toUpperCase()).sort((a,b)=>(SP.tick[b.s]?.v||0)-(SP.tick[a.s]?.v||0));
+ return L.slice(0,150)}
+function spRender(){const p=$('#symPop'),L=spList();SP.k=Math.min(SP.k,Math.max(0,L.length-1));
+ p.innerHTML=`<div class="row mut" style="font-size:12px;margin-bottom:4px;justify-content:space-between"><span>البورصة · Exchange: <b class="gold">Binance (مجاني · free)</b> — ${SP.all?SP.all.length:'…'} سوق</span></div><div class="cats">${CATS.map(([k,l])=>`<button data-spc="${k}" class="${SP.cat===k?'on':''}">${l}</button>`).join('')}</div>`+
+ (L.length?L.map((x,j)=>{const t=SP.tick[x.s],c=t&&t.o?(t.c-t.o)/t.o*100:null;return`<div class="it ${j===SP.k?'k':''}" data-spsym="${esc(x.s)}"><div><b class="num">${esc(x.s)}</b> <small class="mut">${esc(NAMES[x.s]||(x.b+' / '+x.q))}</small></div><span class="num">${t?fp(t.c,dec(t.c)):''}</span><span class="num ${c>=0?'up':'dn'}">${c!=null?(c>=0?'+':'')+c.toFixed(2)+'%':''}</span></div>`}).join(''):'<p class="mut">لا نتائج · No results</p>')+
+ `<p class="mut" style="font-size:11px;margin:6px 4px 0">الفوركس والذهب الفوري وحسابات الوسطاء (مثل XS) لا تتوفر لها بيانات مجانية مفتوحة؛ المتاح: الذهب PAXG/XAUT والعملات مقابل العملات المستقرة.</p>`}
+async function spOpen(){$('#symPop').hidden=false;spRender();await spLoad();spRender()}
+$('#symIn').addEventListener('focus',e=>{e.target.select();spOpen()});$('#symIn').addEventListener('click',()=>{if($('#symPop').hidden)spOpen()});
+$('#symIn').addEventListener('input',()=>{SP.k=0;spRender()});
+$('#symIn').addEventListener('keydown',e=>{const L=spList();if(e.key==='ArrowDown'){SP.k=Math.min(L.length-1,SP.k+1);spRender();e.preventDefault()}else if(e.key==='ArrowUp'){SP.k=Math.max(0,SP.k-1);spRender();e.preventDefault()}
+ else if(e.key==='Enter'){const x=$('#symIn').value.toUpperCase()!==S.sym&&L[SP.k]?L[SP.k].s:$('#symIn').value;$('#symPop').hidden=true;e.target.blur();loadSymbol(x)}else if(e.key==='Escape'){$('#symPop').hidden=true;$('#symIn').value=S.sym;e.target.blur()}});
+document.addEventListener('mousedown',e=>{const c=e.target.closest('[data-spc]');if(c){e.preventDefault();SP.cat=c.dataset.spc;$('#symIn').value='';SP.k=0;spRender();return}const it=e.target.closest('[data-spsym]');if(it){e.preventDefault();$('#symPop').hidden=true;$('#symIn').blur();loadSymbol(it.dataset.spsym);return}if(!e.target.closest('#symPop,#symIn')&&!$('#symPop').hidden){$('#symPop').hidden=true;$('#symIn').value=S.sym}});
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
 document.addEventListener('keydown',e=>{if(R.on&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){if(e.key==='ArrowRight'){e.preventDefault();rpPause();rpStep();return}if(e.key==='ArrowLeft'){e.preventDefault();rpBack();return}if(e.key===' '){e.preventDefault();rpPlay();return}}if(e.key==='Escape'){closeModal();pend=[];if(tool!=='cursor')setTool('cursor');R.pick=false;hint('')}if((e.key==='Delete'||e.key==='Backspace')&&sel&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){DR=DR.filter(x=>x!==sel);saveDr();sel=null;$('#selBar').hidden=true}});
 /* ---- PWA ---- */
