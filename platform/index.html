@@ -69,10 +69,13 @@ small{font-size:12px}
 #tools button{flex:none;width:42px;height:32px;padding:0;font:600 12px Inter;display:grid;place-items:center}
 #tools hr{width:100%;border:0;border-top:1px solid var(--ln);margin:3px 0}
 #center{display:flex;flex-direction:column;min-height:0}
-#chartArea{position:relative;flex:1;display:flex;flex-direction:column;min-height:260px;direction:ltr}
+#chartArea{position:relative;flex:1;display:flex;flex-direction:column;min-height:260px;direction:ltr;overflow:hidden}
 #mainChart{position:relative;flex:1;min-height:200px}
 #ov{position:absolute;left:0;top:0;width:100%;height:100%;z-index:3;pointer-events:none}
-#panes>div{position:relative;height:100px;border-top:1px solid var(--ln)}
+#panes>div{position:relative;height:110px;border-top:1px solid var(--ln);flex:none}
+#panes .prz{position:absolute;left:0;right:0;top:-4px;height:8px;cursor:ns-resize;z-index:6}#panes .prz:hover{background:#d4a63a55}
+#panes .pbar{position:absolute;top:2px;right:88px;z-index:6;display:flex;gap:2px;opacity:.55}#panes>div:hover .pbar{opacity:1}#panes .pbar button{padding:0 6px;font-size:12px;line-height:18px}
+#panes{flex:0 1 auto;max-height:calc(100% - 170px);overflow-y:auto;overflow-x:hidden}
 #panes .pt{position:absolute;top:3px;left:8px;z-index:4;font-size:11px;color:var(--mut);background:var(--bg);opacity:.92;padding:0 5px;border-radius:4px}
 #legend{position:absolute;top:6px;left:8px;z-index:4;font:12px Inter;color:var(--mut);pointer-events:none;max-width:70%}
 #wm{position:absolute;left:10px;bottom:34px;width:46px;height:46px;border-radius:50%;opacity:.9;z-index:4;pointer-events:none}
@@ -179,7 +182,7 @@ textarea.code{width:100%;min-height:300px;font:12.5px/1.5 ui-monospace,Consolas,
 <script>
 (()=>{
 const OWNER_PUB={"kty":"EC","crv":"P-256","x":"NSfJcP49KFFsk0bPuLoeYTxJU9asfVqKLaTdaFDwvtU","y":"XUFrtqolhZdkjyOzn8GRi0Z4arqYKcq7FsGg0_m_SxA"};
-const PREM_PACK=[{"id":"p_zones","name":"ABU-AYOUB Zones · مناطق البيع والانعكاس (Demo)","g":"⭐","iv":"JsbKohki55hCeVZi","ct":"io46M0kT3LVwjCp9O3ghob-LHt6bWEYvcbpOp6Zjp8O-P9ZGT6iNaDISfxZeHJsve_6_UdGZl9GLKfHsCNrktKhWxuYqjF-bZUMTlWC6CXqkvTxzRTEX4aNQeTjNTjqE8GDYwFe-jc7Nb9lDf9Hynbb9dT_784PlqykRpJP1KDnaEfGgX8GALd8PLiR9L4aqA6mM8NCEMFDHW2PIQUBk8yOVWbD7p2zsAwYAxM5wniVp7Uzy2kupB0H16wn0P5ZbmcLRkcTbC-S2jokyiv572lPmqh-JneNo17ZK01J_DTr4YMN9b1DNE5lb98VDE9vQWUBbPpegTS3J-C8GkDYxDhdSxmauPazzOsvFHDA6uF4suAi8Oxz9NqLgRbgz9Dj2aU4o-P8WkCKZLXvbL1r85__d3HaVTTjowHWxB-owbKGcGCGVCYKXwlcpWSCkH_z9YW04Fr0lkSWZRLvm-iaasUke8qCz7ORWMJ6gGnHvxiBbjIGfDRFJItkp4E9C3fXaNLoVVUKgIva6wjBNdJa1kady39t5Z-1bVXPMVhpK4Ci_Eyrl29TxW-BOm6tH6zXRGGe5jPkgb2n4QFb7EQb6cx00DOARkBADq3gGI0lb7zd_Ktrl9ieUPgX99UW-vsSJqFgALXQQln8-eXt8G723PfvbP6JXSWh-nrKDCYQe_6Um-_e4Lw_1-j6iU-kY0KvnikwyEBQtUu4GpWceZDy4odY3Jke-CSEKLCjavDtghHiPfEBPt_8wJOhTNj0hthEdXXqXV84o5hgKAdb-jwdZP6cRtY8zhF7LTWjHI0i-QdmpzBehf9vYLcojFAfG3CE0DhLOonl560iiSgQA4kHGGhsuzNnMKBV76DbHnDYuQZTvTjjrh-WzCihCduf3oRojES0oldT95nuxDT7UCD_tdsZb24-tdAI3aKE7A6LQ1gX3nNVCWM5qyTPxQB3k4UEd02tA2Mm9PNee4iy2UY4axjkxhV5SeDIPiYYxhWv-RagCR8Z6dto1aC6Knv9IzCiuiym5jsLXos87lJvIofYEzCzkUZE5scycY2QbmFOsSYEMZevYlzQEaW_LelsJdqs1cDhk4L52lpFHvveCd4sgU1CbTw-J3wKjw3SFS91ZUpewK_Wz0Ddqw5OZoK3kEY92BonNYaEGZjBkgrq32uVC_c7qMyCTZQIhlP3mM1Q_JywYo6Ps_9EBR4qnz9NN4hOTSRVMUdbL"}];
+const PREM_PACK=[{"id":"p_zones","name":"ABU-AYOUB Zones · مناطق البيع والانعكاس (Demo)","g":"⭐","iv":"S3ERi1gVLv5tFrqX","ct":"VOxfyO0aWdU1induH2fGIEd8kQyyadPB2ESiHfBVTNSmJSboWLzUxUlhxsX7D9QO53vrLLHk4I8soU0Bmj6XXgnX0adxizcJgF44UbMun2OPaR7oHlOzSLSk2dN0VxM6JdzpbtBD50hxNy6upTI31JkQCZOv-YZoJ-9hHjaxvYkLyXvjA8z379_AdvXx7SY3rvsDXKyaH6xQnbUsrxEWrfa1zzILoHYS7NVqbbHIr9ZL0xMPodPjbYf_4_8F8dtHdo98xFlIyxbozXzkUJYvTHrHkerDWF7lJWrW2NWjcLkJxlW-xllc-40hLxzGbF_J-5fTsVUxCLIXb17fgHpTdby_tM5uZgP4I2ViwG-Lj1xssRvsNgZyk_Khb6kaoVKQct9zBDVofLuu7-b1eJqAi4zl0e2tbFbuzIyjMRtDarU2FP5cmFrK8E22TIjjcGUOp3KF9AFzY1EK2dtnI-k9bL0z7dDWXjf5LVA1poHriCwdTBBEHTZM5jHyo7tz7Gw6NS9dPsNmA77v_0zhB4lGhD84G7Vg7DjS2btgPL1s_hc4rnwpHogRzKpnW7yaKJOgFRccqFSy5cHoZwHoWARZfNIeF8Azw-8-KzA21oRdPykaFmA5HI0hS811pHIQA7AWJ1PpT23A4iMoOrfzlxvUqbMflDNbjc4lHxKJRSZn8oeFYrOAONls3GbiAbC9k5DBlBnea-gC8iJnv2Ld7UyPg_HCVgXdaarxHQouFsCisoWPl3dROU7oh5cSTEoG0_QmmOXcRf_HVkDM9_CHhraHNx6eyZYzOEX9TE9ToICDumO8Qfa0Q_urBAUbmLybQrRhe3QcajeqjwsYG6-ffgmlXqk-BfFyMFEiAtZTjSIk7cLolmTx3AXjMmO9utQLrsZfPgY2D3eo-vzDnq5l1akILODyoOSLePZBbsC81kiRnZYbDBxjmT_62yhuj7yVjntgd57MRsUfNXDpkd0p5zQ-5nitXIirB3sY7R-md7BfofuIwua3CR6iv-1TEHxZpIUmEbkfBdtDDzvOBWosgBA206Z4RqsbtggvFpU16PgDX9y-9FdJ_Xl6QH20PRTGNLfUC_hV_D3GKXyfUfnJ7n2f-Fz_21ULNux-PFYMxrduPubbGTUCG9uyy2FDdQOCbJLAQUO2IrI3MYajEE2_JoSZgpe8U548lFuMcIGYbTjaLXDRUiD75jP0tGziWNc3mjbzCmOJFOx9"}];
 /* ===== core · v1.1.1 ===== */
 const VERSION='1.1.1';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -367,7 +370,14 @@ const saveInst=()=>LS.set('inst',INST.map(({id,p})=>({id,p})));
 function codeOf(id){if(BUILTIN[id])return BUILTIN[id].c;const c=CUSTOM.find(x=>x.id===id);if(c)return c.code;const pr=PREM.find(x=>x.id===id);return pr?.code||null}
 /* ---- panes ---- */
 let syncing=false;
-function makePane(inst){const d=document.createElement('div');const t=document.createElement('span');t.className='pt';d.append(t);$('#panes').append(d);
+const paneH=LS.get('paneH',{});
+function makePane(inst){const d=document.createElement('div');const t=document.createElement('span');t.className='pt';d.append(t);
+ const bar=document.createElement('div');bar.className='pbar';bar.innerHTML=`<button data-pmax="${esc(inst.id)}" title="تكبير/تصغير · Maximize">⤢</button><button data-pset="${esc(inst.id)}" title="الإعدادات · Settings">⚙</button><button data-pdel="${esc(inst.id)}" title="إغلاق · Remove">✕</button>`;d.append(bar);
+ const rz=document.createElement('div');rz.className='prz';rz.title='اسحب لتغيير الارتفاع · Drag to resize';d.append(rz);
+ d.style.height=(paneH[inst.id]||110)+'px';$('#panes').append(d);
+ rz.addEventListener('pointerdown',ev=>{ev.preventDefault();const y0=ev.clientY,h0=d.offsetHeight;rz.setPointerCapture(ev.pointerId);
+  const mv=e=>{d.style.height=Math.max(60,Math.min(innerHeight*.75,h0-(e.clientY-y0)))+'px'},up=()=>{rz.removeEventListener('pointermove',mv);rz.removeEventListener('pointerup',up);paneH[inst.id]=d.offsetHeight;LS.set('paneH',paneH)};
+  rz.addEventListener('pointermove',mv);rz.addEventListener('pointerup',up)});
  const c=LW.createChart(d,{...CH_OPTS,layout:{...CH_OPTS.layout,attributionLogo:false},timeScale:{...CH_OPTS.timeScale,visible:false}});inst.pane={el:d,ch:c,title:t};
  c.timeScale().subscribeVisibleLogicalRangeChange(r=>{if(syncing||!r)return;syncing=true;ts.setVisibleLogicalRange(r);PANES().forEach(p=>p!==c&&p.timeScale().setVisibleLogicalRange(r));syncing=false});
  const r=ts.getVisibleLogicalRange();if(r)c.timeScale().setVisibleLogicalRange(r);
@@ -1100,6 +1110,9 @@ document.addEventListener('click',async e=>{const t=e.target.closest('button,[da
  if(d.wdel){S.watch=S.watch.filter(s=>s!==d.wdel);LS.set('watch',S.watch);openWatch();return renderWatch()}
  if(d.ind!==undefined&&t.type==='checkbox')return toggleInd(d.ind,t.checked);
  if(d.iset)return indSet(d.iset);
+ if(d.pmax){const inst=INST.find(i=>i.id===d.pmax);if(inst&&inst.pane){const el=inst.pane.el,big=el.dataset.big==='1';el.style.height=big?(paneH[d.pmax]||110)+'px':Math.round($('#chartArea').clientHeight*.55)+'px';el.dataset.big=big?'0':'1'}return}
+ if(d.pset)return indSet(d.pset);
+ if(d.pdel)return toggleInd(d.pdel,false);
  if(d.theme){applyTheme(d.theme);return renderSide()}
  if(d.dcol){if(sel){sel.c=d.dcol;saveDr()}return}
  if(d.afill){const sd=+d.afill,q=quote(S.sym),e=$('#oT').value!=='market'&&+$('#oP').value>0?+$('#oP').value:(sd>0?q.ask:q.bid),l=smartLevels(sd,e);if(l){$('#oS').value=+l.sl.toFixed(S.dec);$('#oTP').value=+l.tps.at(-1).toFixed(S.dec);S.fillTps=l.tps}return}
