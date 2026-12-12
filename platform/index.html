@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   ABU AYOUB FX · Trading Platform
-  Version: v1.1.2  (2026-12-12) — PWA · installers for Windows, macOS, Linux · TV mode (#tv)
+  Version: v1.1.3  (2026-12-12) — PWA · flexible indicator panes (drag up/down)
   منصة التداول الخاصة · Abu Ayoub FX
   Data: Binance public market data (free) · Charts: TradingView Lightweight Charts (Apache-2.0)
   News: ForexFactory weekly calendar feed (free)
@@ -19,7 +19,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="ABU AYOUB FX">
-<title>ABU AYOUB FX · منصة التداول v1.1.2</title>
+<title>ABU AYOUB FX · منصة التداول v1.1.3</title>
 <meta name="claude:search" content="Trading platform similar to TradingView with live crypto charts, indicators, drawing tools, replay, footprint, alerts and demo trading accounts.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -70,12 +70,12 @@ small{font-size:12px}
 #tools hr{width:100%;border:0;border-top:1px solid var(--ln);margin:3px 0}
 #center{display:flex;flex-direction:column;min-height:0}
 #chartArea{position:relative;flex:1;display:flex;flex-direction:column;min-height:260px;direction:ltr;overflow:hidden}
-#mainChart{position:relative;flex:1;min-height:200px}
+#mainChart{position:relative;flex:1;min-height:120px}
 #ov{position:absolute;left:0;top:0;width:100%;height:100%;z-index:3;pointer-events:none}
 #panes>div{position:relative;height:110px;border-top:1px solid var(--ln);flex:none}
-#panes .prz{position:absolute;left:0;right:0;top:-4px;height:8px;cursor:ns-resize;z-index:6}#panes .prz:hover{background:#d4a63a55}
+#panes .prz{position:absolute;left:0;right:0;top:-5px;height:12px;cursor:row-resize;z-index:7;touch-action:none;display:grid;place-items:center}#panes .prz::before{content:'';width:100%;height:3px;background:var(--ln)}#panes .prz::after{content:'';position:absolute;width:44px;height:6px;border-radius:3px;background:var(--mut);opacity:.7}#panes .prz:hover::before,#panes .prz.act::before{background:var(--gold)}#panes .prz:hover::after,#panes .prz.act::after{background:var(--gold2);opacity:1}
 #panes .pbar{position:absolute;top:2px;right:88px;z-index:6;display:flex;gap:2px;opacity:.55}#panes>div:hover .pbar{opacity:1}#panes .pbar button{padding:0 6px;font-size:12px;line-height:18px}
-#panes{flex:0 1 auto;max-height:calc(100% - 170px);overflow-y:auto;overflow-x:hidden}
+#panes{flex:none}
 #panes .pt{position:absolute;top:3px;left:8px;z-index:4;font-size:11px;color:var(--mut);background:var(--bg);opacity:.92;padding:0 5px;border-radius:4px}
 #legend{position:absolute;top:6px;left:8px;z-index:4;font:12px Inter;color:var(--mut);pointer-events:none;max-width:70%}
 #wm{position:absolute;left:10px;bottom:34px;width:46px;height:46px;border-radius:50%;opacity:.9;z-index:4;pointer-events:none}
@@ -134,7 +134,7 @@ body.tv #wrap{grid-template-columns:minmax(0,1fr)!important;height:calc(100vh - 
 }
 </style>
 <header id="top">
- <div id="brand"><img src="icons/logo-64.png" width="38" height="38" alt="ABU AYOUB FX" style="border-radius:50%"><div><b>ABU AYOUB FX</b><small>منصة التداول · Trading Platform <span class="num">v1.1.2</span></small></div></div>
+ <div id="brand"><img src="icons/logo-64.png" width="38" height="38" alt="ABU AYOUB FX" style="border-radius:50%"><div><b>ABU AYOUB FX</b><small>منصة التداول · Trading Platform <span class="num">v1.1.3</span></small></div></div>
  <div style="position:relative"><input id="symIn" value="BTCUSDT" autocomplete="off" aria-label="الرمز · Symbol"><div id="symPop" hidden></div></div><datalist id="symList"></datalist>
  <span id="lastPx">—</span><span id="chg" class="num"></span>
  <div id="tfs" class="row"></div>
@@ -186,9 +186,9 @@ body.tv #wrap{grid-template-columns:minmax(0,1fr)!important;height:calc(100vh - 
 <script>
 (()=>{
 const OWNER_PUB={"kty":"EC","crv":"P-256","x":"NSfJcP49KFFsk0bPuLoeYTxJU9asfVqKLaTdaFDwvtU","y":"XUFrtqolhZdkjyOzn8GRi0Z4arqYKcq7FsGg0_m_SxA"};
-const PREM_PACK=[{"id":"p_zones","name":"ABU-AYOUB Zones · مناطق البيع والانعكاس (Demo)","g":"⭐","iv":"7d8z1-WGE9XDmoxW","ct":"lHlaZybEXjx6-8NzddHq0SRTgsM9hMWYhxk_kHxfUs29UfiGdvhID4zar4gH59q4ZOOoslCF8amf3RONYhFqQf9_bTy5Gn96qCE2yEv8LVvrBcfouvNCT-U3NnOEIdaDV7y_5dr8Svgf_3SV04Pa_mF9ka2sq2I-AlblIYzKF4E5oGrE6_GhM2SjVQtQlc_bXR5zp9M180pOnr583sApq-jWp7_dY1Tbo_wlqOUJkLoKDCE8fAqVYA6sASW6v15FMYJ5vB0tVTRx8lg9a5lJkedhgIHgx4OP267CfiK-pDT0uGxVkXdHtWrnM7kQO0JmjLifTKATP_7f1o2SuEnz3kp9DDiqQo18G1pvNhCENjBn3mIl7aw4tjDhadhIqfp-an1dcZOS6JAxW7QHqf9So8sYgspHBj-zoh7Nf2N7EHdgDqn7YTCeXbde5DcNW--TcDcG2UbUYQipBcCBs-gONFFkGvRkF-J7_o0kWa4-YLDnLuV8LNlUSYHnzW4FI0spmc40QAg0-xrzl5mtnC6YO1Wt2CB3hLeCqavOfFlA_x8sLHLVKzIhVkyo60vpe3cYxgL1nOACytE82plwLPW_C0isl2OtnE2EKpWw4VhZS0lIc6VXWpl0OlLWrBWcZe31GCDnkTowjpO0IDxJRfCS_BJMztnuXcWLilEoFaX2ytDSUG3BTY0GeSQ2FF1Fh_j1idBpRVzOMSoZpABej6IRVgd2gn7i-W0bkoqJ4FXGQYNXtpfWUU94w_zTX89mUUYj5zM-xJXJN4IUElXLHanjltpXP69WsErldZRs1VDazznsIIbrUiQAFulGoGHd1SIeDfi2kHquM-QUVVq721dYKvPZCmQVEfHBbgyfgZcM2VcoQI_LvSyOG0nLhMim5inrzyrx9r7JOZvaZnIjN7NoHJzvPbpuiKjvkZ7GRR1mNuN9e5KWNi6-QuILe1SevrvPC5TWLns_KkIJ8FoT_JJlbTXyh7EeiMO6DyxTFoHXP213HgI6kBZTCZYSvIrLFdpYbD59PQFfFrJPIuQK67xPb22cxDdn4530vKcf-5ySlP9xV8MHpzraEQdJgs2IZxKRlQJOY6FdvafbJrAdeOsl9oGgxbCs3sJhn5UUgBbEbloSr596wycYNXJe5paEu5N-7k42gtLIbN80mijH1GYKvhFpvqx1SD_W0XGzQK4HoldueqCqMHV05Kwuic0r67pISzSQ3B-E"}];
-/* ===== core · v1.1.2 ===== */
-const VERSION='1.1.2';
+const PREM_PACK=[{"id":"p_zones","name":"ABU-AYOUB Zones · مناطق البيع والانعكاس (Demo)","g":"⭐","iv":"aBtEE_eTxlSgwc0r","ct":"SauNbM2mi0s-oSCG4Q1p7-9DlsmICssD22ycyzsfdmNco965vuImploLayW9Ej_FEhTq_hoEHE9EVmvlGSkM0S6E4UdlQi3efX9yunPPgyTLXDL0vVXT-9M-G501ba5sL_FxOw3mR40o6RKeuvLDzKyK2E9mgkGPFkzy2fpJkW0GITkpDEEMa9PiP_U3D009XHClVqvjA52YglIOfe4-Tn-xttzez17M71K1tQsVR96dYvXXiDP3FDptdaWRw-7dF6h5DlFV0YOWrvuxipJTDewj4fHZ2us2QSQqVCeAMyLB1ZytBfkcVke4ZA19GssMYsMP3qRQIhegucvbjPzyO99LYmNgKmp7KV6e5QmcF28X2eEUlgoDmdwqvxO33ty4ExpXM86cTBdcpZvROoo2jSFHFoA_tYQuDGiuSJDtF8_hzTr9H5M_6TPd8qpKnvGF-U1u1IKmdUt-x7oAN5M9-KBKGLQ9IQmQL86QKE3-I43gt5asn68ZxAwCl1eILZK3BIXiJA53zpKoX95s21Ifk7LKfycGnbI4d-iM8WEpLaK3b918OjiQUWw5sAFH4H1hucrWTZMIu18TtdUAvkVHySzmxpEfVL-KJ1Jl-gLx_-sLMxTJgxoiCWvTc_l-DAe6X8jUgwzpLav9PG463WVLgIgVth7czBfWMbUwmqcnvA_WUtWDv14cmJXeV3RvavQCZI_2nexJq1dMUcln6X8ZY19FkH_cjbInKQg2aAixK2U2eqFWsQO6G4G31arbTf-6EtVbYno1gsg97ZZNlgOEXG_brdf4fuPPkHlln3k72DyX0E6cTEO8BO_22ufRCsjkNJ9WJexVI191F4bvPueQev6-wKzKd02AUQkCy2l9_bebQ0yoNXvT68kVbuwQuxXP8hUSm_QLPsB9ovZSA6bmvmh8WzYnlRrKJPp3CK93araENxrW2HUQ_UhxjrI9MOhFVx0SnPDJIqCE2XvHkI7E8QwrBY1CXDAwoj0Kb5AWoxG3jWM8hsAFZIC2LXwqdqvsS_t0aPM1mim_ugRJNFatN7p8txBufMauaBgcXUHG1qUzDDNFAph-dV2ecw7QGEdgLqCJp-pNb5hHwnH91sqBB_tB7YH0GB-F-JZ4pZVsvbQm6ndfz5VgsvcJsu4_sPhGaSNx7r1Mx59IEtCZrH4RroYlkFHyzYQxp6J8asjUIdx4JbFvATh1pteWnqFCpReaFlDYb8XZ"}];
+/* ===== core · v1.1.3 ===== */
+const VERSION='1.1.3';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const LS={get(k,d){try{const v=localStorage.getItem('aafx_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('aafx_'+k,JSON.stringify(v))}catch(e){}}};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -224,7 +224,7 @@ const realT=t=>t-TZ; // chart time -> real unix sec
 const nyOffCache=new Map();
 function nyHour(sec){const day=Math.floor(sec/86400);let o=nyOffCache.get(day);if(o==null){o=tzOff(day*864e5+432e5,'America/New_York');nyOffCache.set(day,o)}return(((sec*1000+o)/36e5)%24+24)%24}
 
-/* ===== indicator engine (Pine-like, vectorised) · v1.1.2 ===== */
+/* ===== indicator engine (Pine-like, vectorised) · v1.1.3 ===== */
 const NaNs=n=>new Array(n).fill(NaN);
 const isNum=v=>typeof v==='number'&&isFinite(v);
 function mkTA(H,L,C,V){
@@ -354,7 +354,7 @@ const BUILTIN={
  cvd:{g:'تدفق الأوامر · Order flow',c:`indicator('Delta / CVD',{overlay:false});const d=calc(i=>2*buyvol[i]-volume[i]);let a=0;plot(d,{style:'hist',title:'Delta'});plot(calc(i=>a+=d[i]),{color:'#f3d27a',title:'CVD'})`},
 };
 
-/* ===== chart, data, indicators rendering · v1.1.2 ===== */
+/* ===== chart, data, indicators rendering · v1.1.3 ===== */
 const LW=LightweightCharts;
 const CH_OPTS={layout:{background:{type:'solid',color:'#0b0e13'},textColor:'#8a95a6',fontFamily:'Inter,system-ui,sans-serif',fontSize:11},
  grid:{vertLines:{color:'#151b24'},horzLines:{color:'#151b24'}},rightPriceScale:{borderColor:'#232b38',minimumWidth:80},
@@ -375,13 +375,19 @@ function codeOf(id){if(BUILTIN[id])return BUILTIN[id].c;const c=CUSTOM.find(x=>x
 /* ---- panes ---- */
 let syncing=false;
 const paneH=LS.get('paneH',{});
+// panes take their height from the main chart (min 120 px left for it); never scroll, never clip
+function paneRoom(){const ca=$('#chartArea').clientHeight,used=[...$$('#panes>div')].reduce((s,e)=>s+e.offsetHeight,0);return Math.max(0,ca-120-used)}
+function fitPanes(){const els=[...$$('#panes>div')];if(!els.length)return;const avail=$('#chartArea').clientHeight-120,sum=els.reduce((s,e)=>s+e.offsetHeight,0);if(sum<=avail||avail<=0)return;const k=avail/sum;els.forEach(e=>e.style.height=Math.max(50,Math.floor(e.offsetHeight*k))+'px')}
+addEventListener('resize',()=>requestAnimationFrame(fitPanes));
 function makePane(inst){const d=document.createElement('div');const t=document.createElement('span');t.className='pt';d.append(t);
  const bar=document.createElement('div');bar.className='pbar';bar.innerHTML=`<button data-pmax="${esc(inst.id)}" title="تكبير/تصغير · Maximize">⤢</button><button data-pset="${esc(inst.id)}" title="الإعدادات · Settings">⚙</button><button data-pdel="${esc(inst.id)}" title="إغلاق · Remove">✕</button>`;d.append(bar);
  const rz=document.createElement('div');rz.className='prz';rz.title='اسحب لتغيير الارتفاع · Drag to resize';d.append(rz);
  d.style.height=(paneH[inst.id]||110)+'px';$('#panes').append(d);
- rz.addEventListener('pointerdown',ev=>{ev.preventDefault();const y0=ev.clientY,h0=d.offsetHeight;rz.setPointerCapture(ev.pointerId);
-  const mv=e=>{d.style.height=Math.max(60,Math.min(innerHeight*.75,h0-(e.clientY-y0)))+'px'},up=()=>{rz.removeEventListener('pointermove',mv);rz.removeEventListener('pointerup',up);paneH[inst.id]=d.offsetHeight;LS.set('paneH',paneH)};
+ rz.addEventListener('pointerdown',ev=>{ev.preventDefault();ev.stopPropagation();const y0=ev.clientY,h0=d.offsetHeight,room=paneRoom()+h0;rz.classList.add('act');rz.setPointerCapture(ev.pointerId);
+  const mv=e=>{d.style.height=Math.max(50,Math.min(room,h0-(e.clientY-y0)))+'px'},up=()=>{rz.classList.remove('act');rz.removeEventListener('pointermove',mv);rz.removeEventListener('pointerup',up);paneH[inst.id]=d.offsetHeight;LS.set('paneH',paneH)};
   rz.addEventListener('pointermove',mv);rz.addEventListener('pointerup',up)});
+ rz.addEventListener('dblclick',()=>{d.style.height='140px';paneH[inst.id]=140;LS.set('paneH',paneH);fitPanes()});
+ requestAnimationFrame(fitPanes);
  const c=LW.createChart(d,{...CH_OPTS,layout:{...CH_OPTS.layout,attributionLogo:false},timeScale:{...CH_OPTS.timeScale,visible:false}});inst.pane={el:d,ch:c,title:t};
  c.timeScale().subscribeVisibleLogicalRangeChange(r=>{if(syncing||!r)return;syncing=true;ts.setVisibleLogicalRange(r);PANES().forEach(p=>p!==c&&p.timeScale().setVisibleLogicalRange(r));syncing=false});
  const r=ts.getVisibleLogicalRange();if(r)c.timeScale().setVisibleLogicalRange(r);
@@ -472,7 +478,7 @@ function cdText(){const b=view().at(-1);if(!b||R.on)return null;const left=Math.
  return{t:'⏱ '+(d?d+'d ':'')+(d||h?p(h)+':':'')+p(m)+':'+p(s),b}}
 function fitChart(){cs.priceScale().applyOptions({autoScale:true});PANES().forEach(c=>c.priceScale('right').applyOptions({autoScale:true}));ts.fitContent();ts.scrollToRealTime()}
 
-/* ===== overlay: drawing tools, auto objects, VP, sessions · v1.1.2 ===== */
+/* ===== overlay: drawing tools, auto objects, VP, sessions · v1.1.3 ===== */
 const ov=$('#ov'),cx=ov.getContext('2d');
 function t2i(t){const v=view(),tf=tfSec();if(!v.length)return 0;let lo=0,hi=v.length-1;if(t>=v[hi].time)return hi+(t-v[hi].time)/tf;if(t<=v[0].time)return(t-v[0].time)/tf;
  while(hi-lo>1){const m=(lo+hi)>>1;if(v[m].time<=t)lo=m;else hi=m}return lo+(t-v[lo].time)/(v[hi].time-v[lo].time)}
@@ -656,7 +662,7 @@ function endDrag(ev){if(!drag)return;const r=mc.getBoundingClientRect(),moved=dr
 mc.addEventListener('pointerup',endDrag,true);mc.addEventListener('pointercancel',endDrag,true);
 function drawHandles(){if(!sel)return;const s=scr(sel);s.forEach(q=>{if(q.x==null||q.y==null)return;cx.fillStyle='#0b0e13';cx.strokeStyle='#f3d27a';cx.lineWidth=2;cx.beginPath();cx.arc(q.x,q.y,5,0,7);cx.fill();cx.stroke()})}
 
-/* ===== demo trading, replay, footprint · v1.1.2 ===== */
+/* ===== demo trading, replay, footprint · v1.1.3 ===== */
 const T={accs:LS.get('accs',null),cur:LS.get('curAcc',null)};
 const newAcc=(name,bal)=>({id:uid(),name,init:bal,bal,pos:[],ord:[],hist:[]});
 if(!T.accs||!T.accs.length){T.accs=[newAcc('حساب تجريبي 1 · Demo 1',10000)]}
@@ -783,7 +789,7 @@ function tEnd(){if(!tdrag)return;const{m,price}=tdrag;tdrag=null;hint('');ch.app
 mc.addEventListener('pointerup',tEnd,true);mc.addEventListener('pointercancel',tEnd,true);
 function suggestFor(p){const l=smartLevels(p.side,p.entry);if(!l)return toast('لا توجد بيانات كافية · Not enough data');if(!p.sl)p.sl=l.sl;if(!p.tps||!p.tps.length){p.tps=l.tps;p.tp=l.tps.at(-1)}saveT();refreshTradeLines();renderBottom();toast(`🧠 SL ${fp(p.sl)} · 🎯 ${p.tps.map(fp).join(' · ')}<br><small>${esc(l.src)}</small>`,7000)}
 
-/* ===== alerts, webhook, Telegram, news, sessions bar · v1.1.2 ===== */
+/* ===== alerts, webhook, Telegram, news, sessions bar · v1.1.3 ===== */
 let ALERTS=LS.get('alerts',[]),ALOG=LS.get('alog',[]);
 const saveA=()=>{LS.set('alerts',ALERTS);LS.set('alog',ALOG.slice(0,200))};
 function sendOut(text,extra={}){
@@ -838,7 +844,7 @@ function renderSess(){const now=Date.now(),bp=tzParts(now,'Europe/Berlin'),d0=zo
  $('#clocks').innerHTML=`<span>🇩🇪 برلين <b class="num">${be.hour}:${be.minute}</b> (${period(+be.hour,+be.minute)})</span>`+(sy===sa?`<span>🇸🇾🇸🇦 سوريا/السعودية <b class="num">${sa}</b></span>`:`<span>🇸🇾 سوريا <b class="num">${sy}</b></span><span>🇸🇦 السعودية <b class="num">${sa}</b></span>`)+`<span>🇦🇪 الإمارات <b class="num">${ae}</b></span>`}
 setInterval(renderSess,20000);
 
-/* ===== custom + premium indicators, licensing · v1.1.2 ===== */
+/* ===== custom + premium indicators, licensing · v1.1.3 ===== */
 let CUSTOM=LS.get('custom',[]);const saveC=()=>LS.set('custom',CUSTOM);
 let PREM=[];let LIC=null;
 const b64u={enc:b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),dec:s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');s+='='.repeat((4-s.length%4)%4);return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}};
@@ -877,7 +883,7 @@ function edSave(id){const name=$('#edN').value.trim()||'Custom',code=$('#edC').v
  let c=CUSTOM.find(x=>x.id===id);if(c){c.name=name;c.code=code}else{c={id:'c_'+uid(),name,code};CUSTOM.push(c)}saveC();
  const inst=INST.find(i=>i.id===c.id);if(inst){unmount(inst);inst.out=null}else INST.push({id:c.id,p:{},ser:[],pls:[],out:null});saveInst();S.indDirty=true;closeModal();renderSide()}
 
-/* ===== analysis schools + trade setups · v1.1.2 ===== */
+/* ===== analysis schools + trade setups · v1.1.3 ===== */
 // Each school: its own elements (indicators) + its own setup (buy/sell · entry zone · SL · up to 3 targets),
 // with separate show/hide for buy, sell, entry, SL and targets.
 const SCHOOLS=[
@@ -978,7 +984,7 @@ function smartLevels(side,entry){const v=view();if(v.length<60||!(entry>0))retur
  for(const m of[1.5,2.5,4]){if(tps.length>=3)break;const x=entry+side*m*risk;if(!tps.some(y=>side>0?y>=x-.6*a:y<=x+.6*a))tps.push(x)}tps.sort((x,y)=>side>0?x-y:y-x);
  const out={sl,tps:tps.slice(0,3),rr:Math.abs(tps.at(-1)-entry)/risk,src:'هيكل السوق · Structure'};smartCache={k:key,v:out};return out}
 
-/* ===== themes + languages · v1.1.2 ===== */
+/* ===== themes + languages · v1.1.3 ===== */
 const THEMES={
  dark:{n:'داكن · Dark',bg:'#0b0e13',pn:'#121720',pn2:'#171d28',ln:'#232b38',ink:'#dfe5ee',mut:'#8a95a6',inp:'#0e131b',grid:'#151b24'},
  light:{g2:'#8a6100',on:'#fbefcf',n:'فاتح · Light',bg:'#ffffff',pn:'#f5f7fa',pn2:'#eef1f5',ln:'#d5dbe4',ink:'#141a23',mut:'#5b6676',inp:'#ffffff',grid:'#eef1f5'},
@@ -1037,7 +1043,7 @@ function themeLangCard(){return`<div class="card"><h4>🎨 السمة واللغ
  <label class="f">اللغة · Language<select id="cLang">${Object.entries(LANGS).map(([k,n])=>`<option value="${k}" ${k===LANG?'selected':''}>${n}</option>`).join('')}</select></label></div>
  <div class="row" style="margin-top:6px;gap:4px">${Object.entries(THEMES).filter(([k])=>k!=='system').map(([k,t])=>`<button data-theme="${k}" title="${t.n}" style="width:26px;height:26px;padding:0;border-radius:50%;background:${t.bg};border:2px solid ${k===THEME?'var(--gold)':t.ln}"></button>`).join('')}</div></div>`}
 
-/* ===== UI panels, events, init · v1.1.2 ===== */
+/* ===== UI panels, events, init · v1.1.3 ===== */
 let sideTab='trade',botTab='pos';
 const nameOf=id=>{const b=BUILTIN[id];if(b){const m=b.c.match(/indicator\('([^']+)'/);return m?m[1]:id}return CUSTOM.find(x=>x.id===id)?.name||PREM.find(x=>x.id===id)?.name||id};
 function renderSide(){const B=$('#sBody');$$('#sTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===sideTab));
@@ -1114,7 +1120,7 @@ document.addEventListener('click',async e=>{const t=e.target.closest('button,[da
  if(d.wdel){S.watch=S.watch.filter(s=>s!==d.wdel);LS.set('watch',S.watch);openWatch();return renderWatch()}
  if(d.ind!==undefined&&t.type==='checkbox')return toggleInd(d.ind,t.checked);
  if(d.iset)return indSet(d.iset);
- if(d.pmax){const inst=INST.find(i=>i.id===d.pmax);if(inst&&inst.pane){const el=inst.pane.el,big=el.dataset.big==='1';el.style.height=big?(paneH[d.pmax]||110)+'px':Math.round($('#chartArea').clientHeight*.55)+'px';el.dataset.big=big?'0':'1'}return}
+ if(d.pmax){const inst=INST.find(i=>i.id===d.pmax);if(inst&&inst.pane){const el=inst.pane.el,big=el.dataset.big==='1';el.style.height=big?(paneH[d.pmax]||110)+'px':Math.min(Math.round($('#chartArea').clientHeight*.6),el.offsetHeight+paneRoom())+'px';el.dataset.big=big?'0':'1';fitPanes()}return}
  if(d.pset)return indSet(d.pset);
  if(d.pdel)return toggleInd(d.pdel,false);
  if(d.theme){applyTheme(d.theme);return renderSide()}
