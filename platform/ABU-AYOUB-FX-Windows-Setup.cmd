@@ -1,22 +1,22 @@
 <# :
 @echo off
-rem ABU AYOUB FX · Trading Platform · Windows Setup · Version: v1.2.1
+rem ABU AYOUB FX · Trading Platform · Windows Setup · Version: v1.2.2
 rem Creates Desktop + Start Menu shortcuts that open the platform as an app window (Edge or Chrome). No admin rights needed.
 chcp 65001 >nul
-title ABU AYOUB FX - Setup v1.2.1
+title ABU AYOUB FX - Setup v1.2.2
 powershell -NoProfile -ExecutionPolicy Bypass -Command "iex ((Get-Content -LiteralPath '%~f0' -Raw -Encoding UTF8))"
 echo.
 pause
 exit /b
 #>
-# ===== PowerShell part · v1.2.1 =====
+# ===== PowerShell part · v1.2.2 =====
 $ErrorActionPreference = 'Stop'
 $Url     = 'https://qutada.github.io/platform/'
 $IconUrl = 'https://qutada.github.io/platform/icons/app.ico'
 $Name    = 'ABU AYOUB FX'
 $AppDir  = Join-Path $env:LOCALAPPDATA 'ABU AYOUB FX'
 Write-Host ''
-Write-Host '  ABU AYOUB FX · منصة التداول · Trading Platform  v1.2.1' -ForegroundColor Yellow
+Write-Host '  ABU AYOUB FX · منصة التداول · Trading Platform  v1.2.2' -ForegroundColor Yellow
 Write-Host '  -----------------------------------------------------'
 try {
   New-Item -ItemType Directory -Force -Path $AppDir | Out-Null
