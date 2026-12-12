@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   ABU AYOUB FX · Trading Platform
-  Version: v1.2.4  (2026-12-12) — PWA · panel toggles · presentation cursor · freehand drawing with shape correction
+  Version: v1.2.5  (2026-12-12) — PWA · Syria and Saudi times in separate cells (fixed UTC+3)
   منصة التداول الخاصة · Abu Ayoub FX
   Data: Binance public market data (free) · Charts: TradingView Lightweight Charts (Apache-2.0)
   News: ForexFactory weekly calendar feed (free)
@@ -19,7 +19,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="ABU AYOUB FX">
-<title>ABU AYOUB FX · منصة التداول v1.2.4</title>
+<title>ABU AYOUB FX · منصة التداول v1.2.5</title>
 <meta name="claude:search" content="Trading platform similar to TradingView with live crypto charts, indicators, drawing tools, replay, footprint, alerts and demo trading accounts.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -157,7 +157,7 @@ body.hide-side #wrap{grid-template-columns:50px minmax(0,1fr)}body.hide-tools #w
 }
 </style>
 <header id="top">
- <div id="brand"><img src="icons/logo-64.png" width="38" height="38" alt="ABU AYOUB FX" style="border-radius:50%"><div><b>ABU AYOUB FX</b><small>منصة التداول · Trading Platform <span class="num">v1.2.4</span></small></div></div>
+ <div id="brand"><img src="icons/logo-64.png" width="38" height="38" alt="ABU AYOUB FX" style="border-radius:50%"><div><b>ABU AYOUB FX</b><small>منصة التداول · Trading Platform <span class="num">v1.2.5</span></small></div></div>
  <div style="position:relative"><input id="symIn" value="BTCUSDT" autocomplete="off" aria-label="الرمز · Symbol"><div id="symPop" hidden></div></div><datalist id="symList"></datalist>
  <span id="lastPx">—</span><span id="chg" class="num"></span>
  <div id="tfs" class="row"></div>
@@ -217,9 +217,9 @@ body.hide-side #wrap{grid-template-columns:50px minmax(0,1fr)}body.hide-tools #w
 <script>
 (()=>{
 const OWNER_PUB={"kty":"EC","crv":"P-256","x":"NSfJcP49KFFsk0bPuLoeYTxJU9asfVqKLaTdaFDwvtU","y":"XUFrtqolhZdkjyOzn8GRi0Z4arqYKcq7FsGg0_m_SxA"};
-const PREM_PACK=[{"id":"p_zones","name":"ABU-AYOUB Zones · مناطق البيع والانعكاس (Demo)","g":"⭐","iv":"pT4k5BoJ-gdc339h","ct":"Q2WxFZFzSUM0DZ2TfJaepVqcaQXs0GZYJsTSze6xrvj6BaOLN7Y0U-kJh9iSBfqdizay7p-Pez7eVwuudwF787tant_-SPfubTwNk-1Taru6a1rzXUR-42dXPsGxe1lQ3asXdLTJMBglW12LPTUbfbOU54zTWmOcQDO-TWEd3e-pamG-2dMhAhXUESp4Ojumn-_KmrRNhjfVWQEmvmPDLpIuS_omOIUCLnb7t1mKWpSdRuQYwryU09FBuHHW0hTuUTTeVzxNXipm7vTdlrSlzpTVxjXeBTJ73X6ItuUQkxaa2PL1lFtso1IlofuU72nny2gA_jkzI8VTsWjTBZOEHHlQFNUM0tQ9TRFplFWKYPxWYjVGIDv7L7XauTRgDOzuO1uzff8DM0Cw36efsLNX91Zhw8-NP8hv-2I32DiTo83zW4GlY2isFtVplOVXQNhkgv4nret3PneeSoyIGmrfivrKUXpd_bQ-TU5zXR922utUy7d9LXSPnMn45bVbpNc0wFwkSVAGOJvxOEPSwpB3_-jeAcRhQ6a45DIOu8Gb2Gvg_4o4gOGDvQDJE56AEtCd-YRXLlhlkH_TDcT8K6VZqIrebRDpxz6iIFric4Sza_rNxH1ZaWMRtR_WR8UldUztpJoVjCC7vQUGFFG6W8MDfkL6cDh_se8dhRTJgc1cUk94ZqsQkS6PJjDiCuOfpa2QlWlcngnzRagTl-LvZrMiwx85wQi_kwe4szmKKe8HKtFEoJrWm93AFgZLHHjgbOgeGvTB1FLTJFItqiWd4l_XChyFOUqbECsQEJ5BNnJ_ME21X45ijspoeY66wawgYtqcmS_KEF5963gOVK1iuCVrHDsRPb2eE9bRy0bnbXg9YuAYt16Ae-uXO5pUjavVjhfciCb2Qu0n5MWh8usA_Xf4kdo-5xWCYyRbRTZ9FNxXu3f_z42OyY4JDO1lJ_CiynzEHkjWllJcl_FPlnUnJQBoKTXrMGYCI6k1jROBauWZ8zeyJvzxTHUEX_xDBYQSQd2J5wi34F8Z_NF2naXwyLuSyjQ1G8FnKzLK9BPJAan2el3kHV2xD_is3Vplio4mDtYQjbnleRmyEKUb81AHXoDO0EWb4ELEOFex6rPSrna2Q7po24jQY-9GJYfZOneeNaRVBGTz1DokBJaxMIENGzYaDWZ3UmdxFpiEk5soItOL3KA2aJQQiIJOOtbm9IjQGLwdRod3TBwt"}];
-/* ===== core · v1.2.4 ===== */
-const VERSION='1.2.4';
+const PREM_PACK=[{"id":"p_zones","name":"ABU-AYOUB Zones · مناطق البيع والانعكاس (Demo)","g":"⭐","iv":"xHUWF1Q0QdSNixsG","ct":"h3MMdzwK47WtF9izC9WqI_UFvkZ7N4f-6Wh-A0BHnXQ1Td2W6q5ON7ThEeMhlvprYMwMo1M3KEzWWDCWuwxIF6Jt1_X2XhfbWKVmJWU13PW8qGcOc_gR2E7uLLDpGwJppOlwIvjMo-Jo4COE_YDj7XF-rVSCXLCzKGO3Q72roBENkPzJhc2qkyMcsTCEjSHtFaNThMMvjHCNa6wvokd7NYUlT1is6cnE_FqbVn7NoCN7Yp09DELf53nDQ1_MiOF4dm5hxPN6nyDUIJUJxZ1svNaSXOAgEhh-JTZXItrAuruZEhc9KEm8UQJuIDqZf60NsdjLOoScodbX-t5ARKnOXqo0uulTA6Ob0RHntjh9ywJ0eXAYEsX7k1s5mVgyUw01Td2IqnoBg1pbmTjcPb3MVQduiyV-Cg9NQbmEEW8hwyESH07jkIpLvuCPjuzRavMNHH1D_hEiGZcio0tH7s_3SkcVa3RzszjZ8t2qwgnu8t1gpPEWWdWnveQuZwzXVj-2SR77YpSMjrmV-k5za-BdtwNgoDwNnXdaak6Z9jtRs9mjNvA5YmwfpVDoeGR5abvtrGb_iJ_O8fRx5DGLFpj4e_hhcHBSBOIV7fXUrXMtI9yWd8lrOOyJiCvTli93KueOHie4fviHkjdH3sdxyfFJ6VlIJPcz9Y1AetiAxMuprTcscUQNbsMf1X5eJVOx7oNXEgjc64U6Qw3Kvm3F3oDtq9QKEJv5fdz5yF-tj8VzWnUog-gcrOcsPN2s_b07gCXUsCF_DvRx16LFaQ_SYM7qFwpk2hMTj8C_5yrBizxI1BZE7YDA_bl_XgZgDuPTm5A3DMPXLEmDdWXyjpkXufrLY3ch9dE21vHXPM7FDlN3JRhI2oMI_I4vR1iOfYNpJTfBkWQAV8GVvHOCaedqLR__o22NH_d6_tVYIKPFvRVTXTFEy-AlYoyWQJaf8JYBZER3HwJxafAYKs01fLDHvkWh3AmCu9b6_wDav8Fk2C9qVnMGt7BvOgGH2undQtgI4aXzCm3VPqyqO5B2KZ5AOy3FxRbi-PxOG3U3zZqEb7_145l1N8z0VWSvRzKjVTCQji3gHZtjseRfDeJ5b8ond9XyXN7rE3JHI3rtxlSIRM2yrfQHvJSMKCT0R7mH7YfvJgs5ezt0O9VNXclzhxxcw2gt940YyCGrK_fTKT4deukNViI1zHaSIYVu-kghE-q3b0g-JTVCmxRx"}];
+/* ===== core · v1.2.5 ===== */
+const VERSION='1.2.5';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const LS={get(k,d){try{const v=localStorage.getItem('aafx_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('aafx_'+k,JSON.stringify(v))}catch(e){}}};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -254,8 +254,12 @@ function timeLabel(ms,tz='Europe/Berlin'){const p=tzParts(ms,tz);return`${p.hour
 const realT=t=>t-TZ; // chart time -> real unix sec
 const nyOffCache=new Map();
 function nyHour(sec){const day=Math.floor(sec/86400);let o=nyOffCache.get(day);if(o==null){o=tzOff(day*864e5+432e5,'America/New_York');nyOffCache.set(day,o)}return(((sec*1000+o)/36e5)%24+24)%24}
+// fixed official offsets (no DST): Syria UTC+3 since Oct-2022 · Saudi UTC+3 · UAE UTC+4
+const TZFIX={sy:3,sa:3,ae:4};
+function hhmmFix(ms,k){const d=new Date(ms+TZFIX[k]*36e5);return String(d.getUTCHours()).padStart(2,'0')+':'+String(d.getUTCMinutes()).padStart(2,'0')}
+function labFix(ms,k){const d=new Date(ms+TZFIX[k]*36e5),h=d.getUTCHours(),m=d.getUTCMinutes();return hhmmFix(ms,k)+' ('+period(h,m)+')'}
 
-/* ===== indicator engine (Pine-like, vectorised) · v1.2.4 ===== */
+/* ===== indicator engine (Pine-like, vectorised) · v1.2.5 ===== */
 const NaNs=n=>new Array(n).fill(NaN);
 const isNum=v=>typeof v==='number'&&isFinite(v);
 function mkTA(H,L,C,V){
@@ -385,7 +389,7 @@ const BUILTIN={
  cvd:{g:'تدفق الأوامر · Order flow',c:`indicator('Delta / CVD',{overlay:false});const d=calc(i=>2*buyvol[i]-volume[i]);let a=0;plot(d,{style:'hist',title:'Delta'});plot(calc(i=>a+=d[i]),{color:'#f3d27a',title:'CVD'})`},
 };
 
-/* ===== chart, data, indicators rendering · v1.2.4 ===== */
+/* ===== chart, data, indicators rendering · v1.2.5 ===== */
 const LW=LightweightCharts;
 const CH_OPTS={layout:{background:{type:'solid',color:'#0b0e13'},textColor:'#8a95a6',fontFamily:'Inter,system-ui,sans-serif',fontSize:11},
  grid:{vertLines:{color:'#151b24'},horzLines:{color:'#151b24'}},rightPriceScale:{borderColor:'#232b38',minimumWidth:80},
@@ -540,7 +544,7 @@ function lvDraw(){lvLines.forEach(l=>{try{cs.removePriceLine(l)}catch(e){}});lvL
  [['pd','D','#f59e0b'],['pw','W','#a855f7'],['pm','M','#38bdf8']].forEach(([k,t,c])=>{const v=LV.d[k];if(!VIEW[k]||!v)return;
   lvLines.push(cs.createPriceLine({price:v.h,color:c,lineWidth:1,lineStyle:1,axisLabelVisible:true,title:'P'+t+'H'}),cs.createPriceLine({price:v.l,color:c,lineWidth:1,lineStyle:1,axisLabelVisible:true,title:'P'+t+'L'}))})}
 
-/* ===== overlay: drawing tools, auto objects, VP, sessions · v1.2.4 ===== */
+/* ===== overlay: drawing tools, auto objects, VP, sessions · v1.2.5 ===== */
 const ov=$('#ov'),cx=ov.getContext('2d');
 function t2i(t){const v=view(),tf=tfSec();if(!v.length)return 0;let lo=0,hi=v.length-1;if(t>=v[hi].time)return hi+(t-v[hi].time)/tf;if(t<=v[0].time)return(t-v[0].time)/tf;
  while(hi-lo>1){const m=(lo+hi)>>1;if(v[m].time<=t)lo=m;else hi=m}return lo+(t-v[lo].time)/(v[hi].time-v[lo].time)}
@@ -729,7 +733,7 @@ function endDrag(ev){if(!drag)return;const r=mc.getBoundingClientRect(),moved=dr
 mc.addEventListener('pointerup',endDrag,true);mc.addEventListener('pointercancel',endDrag,true);
 function drawHandles(){if(!sel)return;const s=scr(sel),lk=LOCK.draw||sel.locked;if(lk&&s[0]&&s[0].x!=null)txt('🔒',s[0].x+8,s[0].y-14,'#f3d27a','left');s.forEach(q=>{if(q.x==null||q.y==null)return;cx.fillStyle='#0b0e13';cx.strokeStyle=lk?'#8a95a6':'#f3d27a';cx.lineWidth=2;cx.beginPath();cx.arc(q.x,q.y,5,0,7);cx.fill();cx.stroke()})}
 
-/* ===== demo trading, replay, footprint · v1.2.4 ===== */
+/* ===== demo trading, replay, footprint · v1.2.5 ===== */
 const T={accs:LS.get('accs',null),cur:LS.get('curAcc',null)};
 const newAcc=(name,bal)=>({id:uid(),name,init:bal,bal,pos:[],ord:[],hist:[]});
 if(!T.accs||!T.accs.length){T.accs=[newAcc('حساب تجريبي 1 · Demo 1',10000)]}
@@ -856,7 +860,7 @@ function tEnd(){if(!tdrag)return;const{m,price}=tdrag;tdrag=null;hint('');ch.app
 mc.addEventListener('pointerup',tEnd,true);mc.addEventListener('pointercancel',tEnd,true);
 function suggestFor(p){const l=smartLevels(p.side,p.entry);if(!l)return toast('لا توجد بيانات كافية · Not enough data');if(!p.sl)p.sl=l.sl;if(!p.tps||!p.tps.length){p.tps=l.tps;p.tp=l.tps.at(-1)}saveT();refreshTradeLines();renderBottom();toast(`🧠 SL ${fp(p.sl)} · 🎯 ${p.tps.map(fp).join(' · ')}<br><small>${esc(l.src)}</small>`,7000)}
 
-/* ===== alerts, webhook, Telegram, news, sessions bar · v1.2.4 ===== */
+/* ===== alerts, webhook, Telegram, news, sessions bar · v1.2.5 ===== */
 let ALERTS=LS.get('alerts',[]),ALOG=LS.get('alog',[]);
 const saveA=()=>{LS.set('alerts',ALERTS);LS.set('alog',ALOG.slice(0,200))};
 function sendOut(text,extra={}){
@@ -907,11 +911,11 @@ function renderSess(){const now=Date.now(),bp=tzParts(now,'Europe/Berlin'),d0=zo
  let h=SESS.map((s,k)=>rows.filter(r=>r.n===s[0]).map(r=>`<i class="${act.some(a=>a.n===r.n)?'on':''}" title="${esc(r.n)} ${hhmm(r.s,'Europe/Berlin')}–${hhmm(r.e,'Europe/Berlin')}" style="color:${r.c};background:${r.c};top:${3+k*6.5}px;left:${Math.max(0,pct(r.s))}%;width:${Math.min(100,pct(r.e))-Math.max(0,pct(r.s))}%"></i>`).join('')).join('');
  h+=[0,3,6,9,12,15,18,21].map(x=>`<s style="left:${x/24*100}%">${x}</s>`).join('')+`<em style="left:${pct(now)}%"></em>`;$('#sessTrack').innerHTML=h;
  $('#sessNow').innerHTML=act.length?'الجلسات النشطة · Active: '+act.map(a=>`<b style="color:${a.c}">${a.n.split(' · ')[0]}</b> <span class="mut num">(${Math.max(0,Math.round((a.e-now)/60000))}m)</span>`).join(' + '):'<span class="mut">لا جلسة رئيسية · No major session</span>';
- const sy=hhmm(now,'Asia/Damascus'),sa=hhmm(now,'Asia/Riyadh'),ae=hhmm(now,'Asia/Dubai'),be=tzParts(now,'Europe/Berlin');
- $('#clocks').innerHTML=`<span>🇩🇪 برلين <b class="num">${be.hour}:${be.minute}</b> (${period(+be.hour,+be.minute)})</span>`+(sy===sa?`<span>🇸🇾🇸🇦 سوريا/السعودية <b class="num">${sa}</b></span>`:`<span>🇸🇾 سوريا <b class="num">${sy}</b></span><span>🇸🇦 السعودية <b class="num">${sa}</b></span>`)+`<span>🇦🇪 الإمارات <b class="num">${ae}</b></span>`}
+ const be=tzParts(now,'Europe/Berlin');
+ $('#clocks').innerHTML=`<span>🇩🇪 برلين <b class="num">${be.hour}:${be.minute}</b> (${period(+be.hour,+be.minute)})</span><span>🇸🇾 سوريا <b class="num">${labFix(now,'sy')}</b></span><span>🇸🇦 السعودية <b class="num">${labFix(now,'sa')}</b></span><span>🇦🇪 الإمارات <b class="num">${labFix(now,'ae')}</b></span>`}
 setInterval(renderSess,20000);
 
-/* ===== custom + premium indicators, licensing · v1.2.4 ===== */
+/* ===== custom + premium indicators, licensing · v1.2.5 ===== */
 let CUSTOM=LS.get('custom',[]);const saveC=()=>LS.set('custom',CUSTOM);
 let PREM=[];let LIC=null;
 const b64u={enc:b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),dec:s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');s+='='.repeat((4-s.length%4)%4);return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}};
@@ -950,7 +954,7 @@ function edSave(id){const name=$('#edN').value.trim()||'Custom',code=$('#edC').v
  let c=CUSTOM.find(x=>x.id===id);if(c){c.name=name;c.code=code}else{c={id:'c_'+uid(),name,code};CUSTOM.push(c)}saveC();
  const inst=INST.find(i=>i.id===c.id);if(inst){unmount(inst);inst.out=null}else INST.push({id:c.id,p:{},ser:[],pls:[],out:null});saveInst();S.indDirty=true;closeModal();renderSide()}
 
-/* ===== analysis schools + trade setups · v1.2.4 ===== */
+/* ===== analysis schools + trade setups · v1.2.5 ===== */
 // Each school: its own elements (indicators) + its own setup (buy/sell · entry zone · SL · up to 3 targets),
 // with separate show/hide for buy, sell, entry, SL and targets.
 const SCHOOLS=[
@@ -1020,8 +1024,8 @@ function drawSetups(W,Hh){const v=view();if(!v.length)return;const last=v.length
   if(o.sl){L({x:x1,y:ySL},{x:x2,y:ySL},'#e5484d',1.5,5);txt(`${tag} · SL ${fp(q.sl)}${q.ma?' 🕯 '+S.tf:''}`,x2-4,ySL+(q.dir>0?10:-10),'#ff8a8f','right')}
   if(o.tp)q.tps.forEach((t,j)=>{const y=Y(t);if(y==null)return;L({x:x1,y},{x:x2,y},'#22b07d',1.2,3);txt(`${tag} · TP${j+1} ${fp(t)}`,x2-4,y+(q.dir>0?-10:10),'#5eead4','right')})}}}
 const MINLOT={BTCUSDT:'0.1'};
-function setupMsg(s,q){const now=Date.now(),sy=hhmm(now,'Asia/Damascus'),sa=hhmm(now,'Asia/Riyadh'),buy=q.dir>0,nm=NAMES[S.sym]||S.sym;
- return `${buy?'🟢 تحليل لصفقة شراء':'🔴 تحليل لصفقة بيع'} · ${nm}\n📚 المدرسة: ${s.n} · الفريم ${S.tf}\n🕒 برلين ${timeLabel(now)}${sy===sa?` | سوريا/السعودية ${sa}`:` | سوريا ${sy} | السعودية ${sa}`} | الإمارات ${hhmm(now,'Asia/Dubai')}\n📍 الدخول: ${fp(q.e2)} – ${fp(q.e1)}\n🛑 الوقف: ${fp(q.sl)}\n(يتفعّل الوقف بإغلاق شمعة ساعة ${buy?'تحت':'فوق'} المستوى)\n${q.tps.map((t,j)=>`🎯 الهدف ${j+1}: ${fp(t)}`).join('\n')}\n⚖️ R:R ${q.rr.toFixed(2)}\n💼 الإلتزام بإدارة رأس المال عقد ${MINLOT[S.sym]||'0.01'} لكل 500$`}
+function setupMsg(s,q){const now=Date.now(),buy=q.dir>0,nm=NAMES[S.sym]||S.sym;
+ return `${buy?'🟢 تحليل لصفقة شراء':'🔴 تحليل لصفقة بيع'} · ${nm}\n📚 المدرسة: ${s.n} · الفريم ${S.tf}\n🕒 برلين ${timeLabel(now)}\n🇸🇾 سوريا ${labFix(now,'sy')}\n🇸🇦 السعودية ${labFix(now,'sa')}\n🇦🇪 الإمارات ${labFix(now,'ae')}\n📍 الدخول: ${fp(q.e2)} – ${fp(q.e1)}\n🛑 الوقف: ${fp(q.sl)}\n(يتفعّل الوقف بإغلاق شمعة ساعة ${buy?'تحت':'فوق'} المستوى)\n${q.tps.map((t,j)=>`🎯 الهدف ${j+1}: ${fp(t)}`).join('\n')}\n⚖️ R:R ${q.rr.toFixed(2)}\n💼 الإلتزام بإدارة رأس المال عقد ${MINLOT[S.sym]||'0.01'} لكل 500$`}
 function renderSchoolCards(){const B=$('#sBody');if(!B||sideTab!=='schools')return;if(B.contains(document.activeElement)&&document.activeElement.tagName==='INPUT')return;
  B.innerHTML=`<p class="mut" style="font-size:12px;margin:0 0 6px">لكل مدرسة عناصرها وست اب خاص بها · Each school has its own elements and setup. هذه تحليلات آلية للمساعدة وليست توصية.</p>`+SCHOOLS.map(s=>{const o=SCH[s.id],st=SETUPS[s.id]||{},chip=(k,l)=>`<label class="row" style="gap:3px;font-size:12px"><input type="checkbox" data-sch="${s.id}|${k}" ${o[k]?'checked':''}>${l}</label>`;
   const card=k=>{const q=st[k];if(!q)return`<div class="mut" style="font-size:12px">${k==='buy'?'▲ لا ست اب شراء حالياً · No buy setup':'▼ لا ست اب بيع حالياً · No sell setup'}</div>`;
@@ -1051,7 +1055,7 @@ function smartLevels(side,entry){const v=view();if(v.length<60||!(entry>0))retur
  for(const m of[1.5,2.5,4]){if(tps.length>=3)break;const x=entry+side*m*risk;if(!tps.some(y=>side>0?y>=x-.6*a:y<=x+.6*a))tps.push(x)}tps.sort((x,y)=>side>0?x-y:y-x);
  const out={sl,tps:tps.slice(0,3),rr:Math.abs(tps.at(-1)-entry)/risk,src:'هيكل السوق · Structure'};smartCache={k:key,v:out};return out}
 
-/* ===== themes + languages · v1.2.4 ===== */
+/* ===== themes + languages · v1.2.5 ===== */
 const THEMES={
  dark:{n:'داكن · Dark',bg:'#0b0e13',pn:'#121720',pn2:'#171d28',ln:'#232b38',ink:'#dfe5ee',mut:'#8a95a6',inp:'#0e131b',grid:'#151b24'},
  light:{g2:'#8a6100',on:'#fbefcf',n:'فاتح · Light',bg:'#ffffff',pn:'#f5f7fa',pn2:'#eef1f5',ln:'#d5dbe4',ink:'#141a23',mut:'#5b6676',inp:'#ffffff',grid:'#eef1f5'},
@@ -1149,7 +1153,7 @@ function bridgeCard(){return`<div class="card"><h4>🔗 جسر MT5 / MT4 · Brid
  <div class="row"><button data-a="brSave">💾 حفظ · Save</button><button data-a="brTest">🔄 اختبار · Test</button></div></div>`}
 if(BR.live)setTimeout(()=>{const q=document.getElementById('qQty');if(q)q.value=BR.lot},0);
 
-/* ===== undo/redo · templates · multi-chart · English digits · v1.2.4 ===== */
+/* ===== undo/redo · templates · multi-chart · English digits · v1.2.5 ===== */
 /* ---- ↶ ↷ undo / redo (drawings + indicators) ---- */
 const H={u:[],r:[],cur:null,busy:false};
 const hSnap=()=>JSON.stringify({dr:DR,inst:INST.map(({id,p})=>({id,p}))});
@@ -1200,7 +1204,7 @@ function fixNum(el){if(el.lang!=='en')el.lang='en';if(el.tagName==='INPUT'&&el.t
 document.addEventListener('input',e=>{const t=e.target;if(t&&'value'in t&&typeof t.value==='string'&&AR_DIG.test(t.value)){AR_DIG.lastIndex=0;const p=t.selectionStart;t.value=arToEn(t.value);try{t.setSelectionRange(p,p)}catch(x){}}AR_DIG.lastIndex=0},true);
 new MutationObserver(ms=>{for(const m of ms)m.addedNodes.forEach(n=>{if(n.nodeType===1){if(n.matches&&n.matches('input,select,textarea,.num'))fixNum(n);enNums(n)}})}).observe(document.documentElement,{childList:true,subtree:true});
 
-/* ===== workspace toggles · presentation cursor · freehand drawing box · v1.2.4 ===== */
+/* ===== workspace toggles · presentation cursor · freehand drawing box · v1.2.5 ===== */
 /* ---- ⛶ show / hide / collapse panels for more chart space ---- */
 const WS=Object.assign({side:true,bottom:true,tools:true},LS.get('ws',{}));
 function applyWS(){const b=document.body;b.classList.toggle('hide-side',!WS.side);b.classList.toggle('hide-bottom',!WS.bottom);b.classList.toggle('hide-tools',!WS.tools);LS.set('ws',WS);
@@ -1251,7 +1255,7 @@ function penCommit(xy){const n=xy.length,[x0,y0]=xy[0],[x1,y1]=xy[n-1];let xs=xy
  if(!d){const pts=xy.map(p=>toPt(p[0],p[1])).filter(Boolean);if(pts.length<2)return;d={...base,tool:'pen',pts}}
  DR.push(d);saveDr();if(d.tool!=='pen')toast(d.tool==='trend'?'📐 خط مستقيم · Straight line':d.tool==='rect'?'📐 مستطيل · Rectangle':'📐 دائرة · Circle',1500)}
 
-/* ===== UI panels, events, init · v1.2.4 ===== */
+/* ===== UI panels, events, init · v1.2.5 ===== */
 let sideTab='trade',botTab='pos';
 const nameOf=id=>{const b=BUILTIN[id];if(b){const m=b.c.match(/indicator\('([^']+)'/);return m?m[1]:id}return CUSTOM.find(x=>x.id===id)?.name||PREM.find(x=>x.id===id)?.name||id};
 function renderSide(){const B=$('#sBody');$$('#sTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===sideTab));
@@ -1307,8 +1311,8 @@ function renderBottom(){const B=$('#bBody');$$('#bTabs button').forEach(b=>b.cla
   const rows=NEWS.list.filter(e=>cur.includes(e.country)&&imp.includes(e.impact));let day='';
   B.innerHTML=`<div class="row" style="margin-bottom:6px"><select id="nCur"><option ${cur==='USD,EUR,GBP,JPY'?'selected':''} value="USD,EUR,GBP,JPY">USD EUR GBP JPY</option><option value="USD" ${cur==='USD'?'selected':''}>USD</option><option value="USD,EUR,GBP,JPY,AUD,CAD,CHF,NZD,CNY" ${cur.length>20?'selected':''}>الكل · All</option></select><select id="nImp"><option value="High,Medium" ${imp==='High,Medium'?'selected':''}>قوي+متوسط · High+Med</option><option value="High" ${imp==='High'?'selected':''}>قوي فقط · High</option><option value="High,Medium,Low,Holiday" ${imp.includes('Low')?'selected':''}>الكل · All</option></select>
   ${next?`<span>⏳ الخبر القوي القادم · Next high: <b>${esc(next.country)} ${esc(next.title)}</b> <span class="num gold">${Math.floor((next.ms-now)/3600000)}h ${Math.floor((next.ms-now)%3600000/60000)}m</span></span>`:''}${NEWS.err==='cached'?'<span class="mut">(نسخة محفوظة · cached)</span>':''}</div>
-  <div class="scroll"><table><tr><th>برلين · Berlin</th><th>سوريا/السعودية</th><th>الإمارات</th><th>العملة</th><th>الخبر · Event</th><th>المتوقع · Fcst</th><th>السابق · Prev</th><th>الفعلي · Actual</th></tr>${rows.map(e=>{const d=new Date(e.ms).toLocaleDateString('ar',{weekday:'long',day:'numeric',month:'long',timeZone:'Europe/Berlin'});const dh=d!==day?(day=d,`<tr><td colspan="8" class="gold">${d}</td></tr>`):'';const past=e.ms<now;
-   return dh+`<tr style="${past?'opacity:.55':''}"><td class="num">${timeLabel(e.ms)}</td><td class="num">${hhmm(e.ms,'Asia/Riyadh')}</td><td class="num">${hhmm(e.ms,'Asia/Dubai')}</td><td><span class="imp" style="background:${e.impact==='High'?'#e5484d':e.impact==='Medium'?'#f59e0b':'#eab308'}"></span>${esc(e.country)}</td><td>${esc(e.title)}</td><td class="num">${esc(e.forecast||'')}</td><td class="num">${esc(e.previous||'')}</td><td class="num">${esc(e.actual||'')}</td></tr>`}).join('')}</table></div><p class="mut" style="font-size:12px">المصدر · Source: ForexFactory weekly calendar. الأخبار القوية تظهر كخطوط حمراء على الشارت · High-impact events are marked on the chart.</p>`}
+  <div class="scroll"><table><tr><th>برلين · Berlin</th><th>سوريا · Syria</th><th>السعودية · Saudi</th><th>الإمارات · UAE</th><th>العملة</th><th>الخبر · Event</th><th>المتوقع · Fcst</th><th>السابق · Prev</th><th>الفعلي · Actual</th></tr>${rows.map(e=>{const d=new Date(e.ms).toLocaleDateString('ar',{weekday:'long',day:'numeric',month:'long',timeZone:'Europe/Berlin'});const dh=d!==day?(day=d,`<tr><td colspan="9" class="gold">${d}</td></tr>`):'';const past=e.ms<now;
+   return dh+`<tr style="${past?'opacity:.55':''}"><td class="num">${timeLabel(e.ms)}</td><td class="num">${labFix(e.ms,'sy')}</td><td class="num">${labFix(e.ms,'sa')}</td><td class="num">${labFix(e.ms,'ae')}</td><td><span class="imp" style="background:${e.impact==='High'?'#e5484d':e.impact==='Medium'?'#f59e0b':'#eab308'}"></span>${esc(e.country)}</td><td>${esc(e.title)}</td><td class="num">${esc(e.forecast||'')}</td><td class="num">${esc(e.previous||'')}</td><td class="num">${esc(e.actual||'')}</td></tr>`}).join('')}</table></div><p class="mut" style="font-size:12px">المصدر · Source: ForexFactory weekly calendar. الأخبار القوية تظهر كخطوط حمراء على الشارت · High-impact events are marked on the chart.</p>`}
  else if(botTab==='accs'){B.innerHTML=`<div class="row" style="margin-bottom:8px"><input id="naN" placeholder="اسم الحساب · Account name"><input id="naB" class="num" type="number" value="10000" style="width:110px"><button data-a="accNew">➕ حساب تجريبي جديد · New demo account</button></div><table><tr><th>الحساب · Account</th><th>البداية · Start</th><th>الرصيد · Balance</th><th>الصفقات · Trades</th><th></th></tr>${T.accs.map(x=>`<tr><td>${esc(x.name)} ${x.id===acc().id?'<span class="gold">●</span>':''}</td><td class="num">${fm(x.init)}</td><td class="num ${x.bal>=x.init?'up':'dn'}">${fm(x.bal)}</td><td class="num">${x.hist.length}</td><td><button data-accuse="${x.id}">استخدام · Use</button> <button data-accrst="${x.id}">↺ تصفير · Reset</button> ${T.accs.length>1?`<button data-accdel="${x.id}">🗑</button>`:''}</td></tr>`).join('')}</table>`}
  else if(botTab==='alog'){B.innerHTML=ALOG.length?ALOG.slice(0,100).map(l=>`<div class="li"><span class="num mut">${new Date(l.t).toLocaleString('en-GB')}</span> — ${esc(l.msg).replace(/\n/g,' · ')}</div>`).join(''):'<p class="mut">لا تنبيهات بعد · No alerts fired yet</p>'}
 }
