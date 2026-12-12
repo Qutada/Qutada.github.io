@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   ABU AYOUB FX · Trading Platform
-  Version: v1.1.1  (2026-12-12) — PWA · themes (dark/light/system/blue/pink…) · languages (AR/EN/DE/FR/TR)
+  Version: v1.1.2  (2026-12-12) — PWA · installers for Windows, macOS, Linux · TV mode (#tv)
   منصة التداول الخاصة · Abu Ayoub FX
   Data: Binance public market data (free) · Charts: TradingView Lightweight Charts (Apache-2.0)
   News: ForexFactory weekly calendar feed (free)
@@ -19,7 +19,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="ABU AYOUB FX">
-<title>ABU AYOUB FX · منصة التداول v1.1.1</title>
+<title>ABU AYOUB FX · منصة التداول v1.1.2</title>
 <meta name="claude:search" content="Trading platform similar to TradingView with live crypto charts, indicators, drawing tools, replay, footprint, alerts and demo trading accounts.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -116,6 +116,10 @@ textarea.code{width:100%;min-height:300px;font:12.5px/1.5 ui-monospace,Consolas,
 .menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px}
 .menu label{display:flex;gap:6px;align-items:center;background:var(--pn2);border:1px solid var(--ln);border-radius:7px;padding:6px 8px;cursor:pointer}
 .lock{color:var(--warn)}
+/* 📺 TV mode (#tv): chart only, big type, remote-control keys */
+body.tv{font-size:18px}body.tv #side,body.tv #bottom,body.tv #tools,body.tv #qt,body.tv #replayBar,body.tv [data-a=indMenu],body.tv [data-a=alertNew],body.tv #bInst,body.tv [data-a=replay],body.tv [data-a=footprint],body.tv [data-a=vp]{display:none!important}
+body.tv #wrap{grid-template-columns:minmax(0,1fr)!important;height:calc(100vh - 100px)!important}body.tv #chartArea{height:100%!important}body.tv #lastPx{font-size:30px}body.tv #tfs button{font-size:18px;padding:8px 12px}body.tv #tfs button:focus{outline:3px solid var(--gold)}
+#tvHelp{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);z-index:30;background:var(--pn);border:1px solid var(--gold);border-radius:10px;padding:6px 14px;font-size:15px;opacity:.9}
 @media(max-width:900px){
  #wrap{grid-template-columns:minmax(0,1fr);height:auto}
  #tools{flex-direction:row;border:0;border-bottom:1px solid var(--ln);overflow-x:auto}#tools hr{display:none}
@@ -130,7 +134,7 @@ textarea.code{width:100%;min-height:300px;font:12.5px/1.5 ui-monospace,Consolas,
 }
 </style>
 <header id="top">
- <div id="brand"><img src="icons/logo-64.png" width="38" height="38" alt="ABU AYOUB FX" style="border-radius:50%"><div><b>ABU AYOUB FX</b><small>منصة التداول · Trading Platform <span class="num">v1.1.1</span></small></div></div>
+ <div id="brand"><img src="icons/logo-64.png" width="38" height="38" alt="ABU AYOUB FX" style="border-radius:50%"><div><b>ABU AYOUB FX</b><small>منصة التداول · Trading Platform <span class="num">v1.1.2</span></small></div></div>
  <div style="position:relative"><input id="symIn" value="BTCUSDT" autocomplete="off" aria-label="الرمز · Symbol"><div id="symPop" hidden></div></div><datalist id="symList"></datalist>
  <span id="lastPx">—</span><span id="chg" class="num"></span>
  <div id="tfs" class="row"></div>
@@ -182,9 +186,9 @@ textarea.code{width:100%;min-height:300px;font:12.5px/1.5 ui-monospace,Consolas,
 <script>
 (()=>{
 const OWNER_PUB={"kty":"EC","crv":"P-256","x":"NSfJcP49KFFsk0bPuLoeYTxJU9asfVqKLaTdaFDwvtU","y":"XUFrtqolhZdkjyOzn8GRi0Z4arqYKcq7FsGg0_m_SxA"};
-const PREM_PACK=[{"id":"p_zones","name":"ABU-AYOUB Zones · مناطق البيع والانعكاس (Demo)","g":"⭐","iv":"S3ERi1gVLv5tFrqX","ct":"VOxfyO0aWdU1induH2fGIEd8kQyyadPB2ESiHfBVTNSmJSboWLzUxUlhxsX7D9QO53vrLLHk4I8soU0Bmj6XXgnX0adxizcJgF44UbMun2OPaR7oHlOzSLSk2dN0VxM6JdzpbtBD50hxNy6upTI31JkQCZOv-YZoJ-9hHjaxvYkLyXvjA8z379_AdvXx7SY3rvsDXKyaH6xQnbUsrxEWrfa1zzILoHYS7NVqbbHIr9ZL0xMPodPjbYf_4_8F8dtHdo98xFlIyxbozXzkUJYvTHrHkerDWF7lJWrW2NWjcLkJxlW-xllc-40hLxzGbF_J-5fTsVUxCLIXb17fgHpTdby_tM5uZgP4I2ViwG-Lj1xssRvsNgZyk_Khb6kaoVKQct9zBDVofLuu7-b1eJqAi4zl0e2tbFbuzIyjMRtDarU2FP5cmFrK8E22TIjjcGUOp3KF9AFzY1EK2dtnI-k9bL0z7dDWXjf5LVA1poHriCwdTBBEHTZM5jHyo7tz7Gw6NS9dPsNmA77v_0zhB4lGhD84G7Vg7DjS2btgPL1s_hc4rnwpHogRzKpnW7yaKJOgFRccqFSy5cHoZwHoWARZfNIeF8Azw-8-KzA21oRdPykaFmA5HI0hS811pHIQA7AWJ1PpT23A4iMoOrfzlxvUqbMflDNbjc4lHxKJRSZn8oeFYrOAONls3GbiAbC9k5DBlBnea-gC8iJnv2Ld7UyPg_HCVgXdaarxHQouFsCisoWPl3dROU7oh5cSTEoG0_QmmOXcRf_HVkDM9_CHhraHNx6eyZYzOEX9TE9ToICDumO8Qfa0Q_urBAUbmLybQrRhe3QcajeqjwsYG6-ffgmlXqk-BfFyMFEiAtZTjSIk7cLolmTx3AXjMmO9utQLrsZfPgY2D3eo-vzDnq5l1akILODyoOSLePZBbsC81kiRnZYbDBxjmT_62yhuj7yVjntgd57MRsUfNXDpkd0p5zQ-5nitXIirB3sY7R-md7BfofuIwua3CR6iv-1TEHxZpIUmEbkfBdtDDzvOBWosgBA206Z4RqsbtggvFpU16PgDX9y-9FdJ_Xl6QH20PRTGNLfUC_hV_D3GKXyfUfnJ7n2f-Fz_21ULNux-PFYMxrduPubbGTUCG9uyy2FDdQOCbJLAQUO2IrI3MYajEE2_JoSZgpe8U548lFuMcIGYbTjaLXDRUiD75jP0tGziWNc3mjbzCmOJFOx9"}];
-/* ===== core · v1.1.1 ===== */
-const VERSION='1.1.1';
+const PREM_PACK=[{"id":"p_zones","name":"ABU-AYOUB Zones · مناطق البيع والانعكاس (Demo)","g":"⭐","iv":"7d8z1-WGE9XDmoxW","ct":"lHlaZybEXjx6-8NzddHq0SRTgsM9hMWYhxk_kHxfUs29UfiGdvhID4zar4gH59q4ZOOoslCF8amf3RONYhFqQf9_bTy5Gn96qCE2yEv8LVvrBcfouvNCT-U3NnOEIdaDV7y_5dr8Svgf_3SV04Pa_mF9ka2sq2I-AlblIYzKF4E5oGrE6_GhM2SjVQtQlc_bXR5zp9M180pOnr583sApq-jWp7_dY1Tbo_wlqOUJkLoKDCE8fAqVYA6sASW6v15FMYJ5vB0tVTRx8lg9a5lJkedhgIHgx4OP267CfiK-pDT0uGxVkXdHtWrnM7kQO0JmjLifTKATP_7f1o2SuEnz3kp9DDiqQo18G1pvNhCENjBn3mIl7aw4tjDhadhIqfp-an1dcZOS6JAxW7QHqf9So8sYgspHBj-zoh7Nf2N7EHdgDqn7YTCeXbde5DcNW--TcDcG2UbUYQipBcCBs-gONFFkGvRkF-J7_o0kWa4-YLDnLuV8LNlUSYHnzW4FI0spmc40QAg0-xrzl5mtnC6YO1Wt2CB3hLeCqavOfFlA_x8sLHLVKzIhVkyo60vpe3cYxgL1nOACytE82plwLPW_C0isl2OtnE2EKpWw4VhZS0lIc6VXWpl0OlLWrBWcZe31GCDnkTowjpO0IDxJRfCS_BJMztnuXcWLilEoFaX2ytDSUG3BTY0GeSQ2FF1Fh_j1idBpRVzOMSoZpABej6IRVgd2gn7i-W0bkoqJ4FXGQYNXtpfWUU94w_zTX89mUUYj5zM-xJXJN4IUElXLHanjltpXP69WsErldZRs1VDazznsIIbrUiQAFulGoGHd1SIeDfi2kHquM-QUVVq721dYKvPZCmQVEfHBbgyfgZcM2VcoQI_LvSyOG0nLhMim5inrzyrx9r7JOZvaZnIjN7NoHJzvPbpuiKjvkZ7GRR1mNuN9e5KWNi6-QuILe1SevrvPC5TWLns_KkIJ8FoT_JJlbTXyh7EeiMO6DyxTFoHXP213HgI6kBZTCZYSvIrLFdpYbD59PQFfFrJPIuQK67xPb22cxDdn4530vKcf-5ySlP9xV8MHpzraEQdJgs2IZxKRlQJOY6FdvafbJrAdeOsl9oGgxbCs3sJhn5UUgBbEbloSr596wycYNXJe5paEu5N-7k42gtLIbN80mijH1GYKvhFpvqx1SD_W0XGzQK4HoldueqCqMHV05Kwuic0r67pISzSQ3B-E"}];
+/* ===== core · v1.1.2 ===== */
+const VERSION='1.1.2';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const LS={get(k,d){try{const v=localStorage.getItem('aafx_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('aafx_'+k,JSON.stringify(v))}catch(e){}}};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -220,7 +224,7 @@ const realT=t=>t-TZ; // chart time -> real unix sec
 const nyOffCache=new Map();
 function nyHour(sec){const day=Math.floor(sec/86400);let o=nyOffCache.get(day);if(o==null){o=tzOff(day*864e5+432e5,'America/New_York');nyOffCache.set(day,o)}return(((sec*1000+o)/36e5)%24+24)%24}
 
-/* ===== indicator engine (Pine-like, vectorised) · v1.1.1 ===== */
+/* ===== indicator engine (Pine-like, vectorised) · v1.1.2 ===== */
 const NaNs=n=>new Array(n).fill(NaN);
 const isNum=v=>typeof v==='number'&&isFinite(v);
 function mkTA(H,L,C,V){
@@ -350,7 +354,7 @@ const BUILTIN={
  cvd:{g:'تدفق الأوامر · Order flow',c:`indicator('Delta / CVD',{overlay:false});const d=calc(i=>2*buyvol[i]-volume[i]);let a=0;plot(d,{style:'hist',title:'Delta'});plot(calc(i=>a+=d[i]),{color:'#f3d27a',title:'CVD'})`},
 };
 
-/* ===== chart, data, indicators rendering · v1.1.1 ===== */
+/* ===== chart, data, indicators rendering · v1.1.2 ===== */
 const LW=LightweightCharts;
 const CH_OPTS={layout:{background:{type:'solid',color:'#0b0e13'},textColor:'#8a95a6',fontFamily:'Inter,system-ui,sans-serif',fontSize:11},
  grid:{vertLines:{color:'#151b24'},horzLines:{color:'#151b24'}},rightPriceScale:{borderColor:'#232b38',minimumWidth:80},
@@ -468,7 +472,7 @@ function cdText(){const b=view().at(-1);if(!b||R.on)return null;const left=Math.
  return{t:'⏱ '+(d?d+'d ':'')+(d||h?p(h)+':':'')+p(m)+':'+p(s),b}}
 function fitChart(){cs.priceScale().applyOptions({autoScale:true});PANES().forEach(c=>c.priceScale('right').applyOptions({autoScale:true}));ts.fitContent();ts.scrollToRealTime()}
 
-/* ===== overlay: drawing tools, auto objects, VP, sessions · v1.1.1 ===== */
+/* ===== overlay: drawing tools, auto objects, VP, sessions · v1.1.2 ===== */
 const ov=$('#ov'),cx=ov.getContext('2d');
 function t2i(t){const v=view(),tf=tfSec();if(!v.length)return 0;let lo=0,hi=v.length-1;if(t>=v[hi].time)return hi+(t-v[hi].time)/tf;if(t<=v[0].time)return(t-v[0].time)/tf;
  while(hi-lo>1){const m=(lo+hi)>>1;if(v[m].time<=t)lo=m;else hi=m}return lo+(t-v[lo].time)/(v[hi].time-v[lo].time)}
@@ -652,7 +656,7 @@ function endDrag(ev){if(!drag)return;const r=mc.getBoundingClientRect(),moved=dr
 mc.addEventListener('pointerup',endDrag,true);mc.addEventListener('pointercancel',endDrag,true);
 function drawHandles(){if(!sel)return;const s=scr(sel);s.forEach(q=>{if(q.x==null||q.y==null)return;cx.fillStyle='#0b0e13';cx.strokeStyle='#f3d27a';cx.lineWidth=2;cx.beginPath();cx.arc(q.x,q.y,5,0,7);cx.fill();cx.stroke()})}
 
-/* ===== demo trading, replay, footprint · v1.1.1 ===== */
+/* ===== demo trading, replay, footprint · v1.1.2 ===== */
 const T={accs:LS.get('accs',null),cur:LS.get('curAcc',null)};
 const newAcc=(name,bal)=>({id:uid(),name,init:bal,bal,pos:[],ord:[],hist:[]});
 if(!T.accs||!T.accs.length){T.accs=[newAcc('حساب تجريبي 1 · Demo 1',10000)]}
@@ -779,7 +783,7 @@ function tEnd(){if(!tdrag)return;const{m,price}=tdrag;tdrag=null;hint('');ch.app
 mc.addEventListener('pointerup',tEnd,true);mc.addEventListener('pointercancel',tEnd,true);
 function suggestFor(p){const l=smartLevels(p.side,p.entry);if(!l)return toast('لا توجد بيانات كافية · Not enough data');if(!p.sl)p.sl=l.sl;if(!p.tps||!p.tps.length){p.tps=l.tps;p.tp=l.tps.at(-1)}saveT();refreshTradeLines();renderBottom();toast(`🧠 SL ${fp(p.sl)} · 🎯 ${p.tps.map(fp).join(' · ')}<br><small>${esc(l.src)}</small>`,7000)}
 
-/* ===== alerts, webhook, Telegram, news, sessions bar · v1.1.1 ===== */
+/* ===== alerts, webhook, Telegram, news, sessions bar · v1.1.2 ===== */
 let ALERTS=LS.get('alerts',[]),ALOG=LS.get('alog',[]);
 const saveA=()=>{LS.set('alerts',ALERTS);LS.set('alog',ALOG.slice(0,200))};
 function sendOut(text,extra={}){
@@ -834,7 +838,7 @@ function renderSess(){const now=Date.now(),bp=tzParts(now,'Europe/Berlin'),d0=zo
  $('#clocks').innerHTML=`<span>🇩🇪 برلين <b class="num">${be.hour}:${be.minute}</b> (${period(+be.hour,+be.minute)})</span>`+(sy===sa?`<span>🇸🇾🇸🇦 سوريا/السعودية <b class="num">${sa}</b></span>`:`<span>🇸🇾 سوريا <b class="num">${sy}</b></span><span>🇸🇦 السعودية <b class="num">${sa}</b></span>`)+`<span>🇦🇪 الإمارات <b class="num">${ae}</b></span>`}
 setInterval(renderSess,20000);
 
-/* ===== custom + premium indicators, licensing · v1.1.1 ===== */
+/* ===== custom + premium indicators, licensing · v1.1.2 ===== */
 let CUSTOM=LS.get('custom',[]);const saveC=()=>LS.set('custom',CUSTOM);
 let PREM=[];let LIC=null;
 const b64u={enc:b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),dec:s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');s+='='.repeat((4-s.length%4)%4);return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}};
@@ -873,7 +877,7 @@ function edSave(id){const name=$('#edN').value.trim()||'Custom',code=$('#edC').v
  let c=CUSTOM.find(x=>x.id===id);if(c){c.name=name;c.code=code}else{c={id:'c_'+uid(),name,code};CUSTOM.push(c)}saveC();
  const inst=INST.find(i=>i.id===c.id);if(inst){unmount(inst);inst.out=null}else INST.push({id:c.id,p:{},ser:[],pls:[],out:null});saveInst();S.indDirty=true;closeModal();renderSide()}
 
-/* ===== analysis schools + trade setups · v1.1.1 ===== */
+/* ===== analysis schools + trade setups · v1.1.2 ===== */
 // Each school: its own elements (indicators) + its own setup (buy/sell · entry zone · SL · up to 3 targets),
 // with separate show/hide for buy, sell, entry, SL and targets.
 const SCHOOLS=[
@@ -974,7 +978,7 @@ function smartLevels(side,entry){const v=view();if(v.length<60||!(entry>0))retur
  for(const m of[1.5,2.5,4]){if(tps.length>=3)break;const x=entry+side*m*risk;if(!tps.some(y=>side>0?y>=x-.6*a:y<=x+.6*a))tps.push(x)}tps.sort((x,y)=>side>0?x-y:y-x);
  const out={sl,tps:tps.slice(0,3),rr:Math.abs(tps.at(-1)-entry)/risk,src:'هيكل السوق · Structure'};smartCache={k:key,v:out};return out}
 
-/* ===== themes + languages · v1.1.1 ===== */
+/* ===== themes + languages · v1.1.2 ===== */
 const THEMES={
  dark:{n:'داكن · Dark',bg:'#0b0e13',pn:'#121720',pn2:'#171d28',ln:'#232b38',ink:'#dfe5ee',mut:'#8a95a6',inp:'#0e131b',grid:'#151b24'},
  light:{g2:'#8a6100',on:'#fbefcf',n:'فاتح · Light',bg:'#ffffff',pn:'#f5f7fa',pn2:'#eef1f5',ln:'#d5dbe4',ink:'#141a23',mut:'#5b6676',inp:'#ffffff',grid:'#eef1f5'},
@@ -1033,7 +1037,7 @@ function themeLangCard(){return`<div class="card"><h4>🎨 السمة واللغ
  <label class="f">اللغة · Language<select id="cLang">${Object.entries(LANGS).map(([k,n])=>`<option value="${k}" ${k===LANG?'selected':''}>${n}</option>`).join('')}</select></label></div>
  <div class="row" style="margin-top:6px;gap:4px">${Object.entries(THEMES).filter(([k])=>k!=='system').map(([k,t])=>`<button data-theme="${k}" title="${t.n}" style="width:26px;height:26px;padding:0;border-radius:50%;background:${t.bg};border:2px solid ${k===THEME?'var(--gold)':t.ln}"></button>`).join('')}</div></div>`}
 
-/* ===== UI panels, events, init · v1.1.1 ===== */
+/* ===== UI panels, events, init · v1.1.2 ===== */
 let sideTab='trade',botTab='pos';
 const nameOf=id=>{const b=BUILTIN[id];if(b){const m=b.c.match(/indicator\('([^']+)'/);return m?m[1]:id}return CUSTOM.find(x=>x.id===id)?.name||PREM.find(x=>x.id===id)?.name||id};
 function renderSide(){const B=$('#sBody');$$('#sTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===sideTab));
@@ -1200,12 +1204,18 @@ $('#symIn').addEventListener('keydown',e=>{const L=spList();if(e.key==='ArrowDow
 document.addEventListener('mousedown',e=>{const c=e.target.closest('[data-spc]');if(c){e.preventDefault();SP.cat=c.dataset.spc;$('#symIn').value='';SP.k=0;spRender();return}const it=e.target.closest('[data-spsym]');if(it){e.preventDefault();$('#symPop').hidden=true;$('#symIn').blur();loadSymbol(it.dataset.spsym);return}if(!e.target.closest('#symPop,#symIn')&&!$('#symPop').hidden){$('#symPop').hidden=true;$('#symIn').value=S.sym}});
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
 document.addEventListener('keydown',e=>{if(R.on&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){if(e.key==='ArrowRight'){e.preventDefault();rpPause();rpStep();return}if(e.key==='ArrowLeft'){e.preventDefault();rpBack();return}if(e.key===' '){e.preventDefault();rpPlay();return}}if(e.key==='Escape'){closeModal();pend=[];if(tool!=='cursor')setTool('cursor');R.pick=false;hint('')}if((e.key==='Delete'||e.key==='Backspace')&&sel&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){DR=DR.filter(x=>x!==sel);saveDr();sel=null;$('#selBar').hidden=true}});
+/* ---- 📺 TV mode: open …/platform/#tv on a smart-TV browser ---- */
+function tvMode(){if(location.hash!=='#tv')return;document.body.classList.add('tv');const d=document.createElement('div');d.id='tvHelp';d.textContent='📺 ◀ ▶ الأصل · Symbol   ▲ ▼ الفريم · Timeframe   OK ملء الشاشة · Fullscreen';document.body.append(d);setTimeout(()=>d.remove(),12000);
+ document.addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;const W=S.watch,ks=Object.keys(TF);
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const i=W.indexOf(S.sym);loadSymbol(W[(i+(e.key==='ArrowRight'?1:-1)+W.length)%W.length])}
+  else if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();const i=ks.indexOf(S.tf);const n=ks[Math.max(0,Math.min(ks.length-1,i+(e.key==='ArrowUp'?1:-1)))];if(n!==S.tf)loadSymbol(S.sym,n)}
+  else if(e.key==='Enter'){e.preventDefault();try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(err){}}},true)}
 /* ---- PWA ---- */
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();S.inst=e;$('#bInst').hidden=false});
 if(!matchMedia('(display-mode: standalone)').matches&&!navigator.standalone)$('#bInst').hidden=false;
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 /* ---- init ---- */
-(async()=>{applyTheme(THEME);applyLang(LANG);$('#symList').innerHTML=SYMS.map(s=>`<option value="${s}">`).join('');$('#tfs').innerHTML=Object.keys(TF).map(k=>`<button data-tf="${k}">${k}</button>`).join('');
+(async()=>{applyTheme(THEME);applyLang(LANG);tvMode();$('#symList').innerHTML=SYMS.map(s=>`<option value="${s}">`).join('');$('#tfs').innerHTML=Object.keys(TF).map(k=>`<button data-tf="${k}">${k}</button>`).join('');
  buildTools();renderSess();renderSide();renderBottom();frame();loop();
  await unlockPacks();openWatch();await loadSymbol(S.sym,S.tf);loadNews();setInterval(loadNews,30*60000);
  if(!LS.get('welcomed',false)){LS.set('welcomed',true);toast('👋 أهلاً بك في منصة ABU AYOUB FX v'+VERSION+'<br>حساب تجريبي برصيد $10,000 جاهز · A $10,000 demo account is ready.',9000)}})();

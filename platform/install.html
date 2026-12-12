@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- ABU AYOUB FX · Install page · Version: v1.1.1 -->
+<!-- ABU AYOUB FX · Install page · Version: v1.1.2 -->
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -36,11 +36,14 @@ footer{text-align:center;color:var(--mut);margin-top:26px;font-size:14px}footer 
 <section class="hero">
  <img src="icons/icon-512.png" alt="ABU AYOUB FX">
  <div>
-  <h1>منصة ABU AYOUB FX<small>تحليل · مدارس التحليل · ست اب تلقائي · فوت برينت · إعادة · تداول تجريبي — v1.1.1</small></h1>
+  <h1>منصة ABU AYOUB FX<small>ويندوز · ماك · لينكس · أندرويد · آيفون · كروم بوك · التلفاز الذكي — تحليل · مدارس التحليل · ست اب تلقائي · فوت برينت · إعادة · تداول تجريبي — v1.1.2</small></h1>
   <div class="cta">
    <a class="btn p" href="./">🚀 افتح المنصة · Open</a>
    <button class="btn" id="inst" hidden>📲 ثبّت التطبيق الآن · Install</button>
-   <a class="btn" href="ABU-AYOUB-FX-Windows-Setup.cmd" download>💻 ملف تثبيت ويندوز · Windows setup</a>
+   <a class="btn" href="ABU-AYOUB-FX-Windows-Setup.cmd" download>💻 ويندوز · Windows</a>
+   <a class="btn" href="ABU-AYOUB-FX-Mac-Setup.command" download>🍎 ماك · macOS</a>
+   <a class="btn" href="install-linux.sh" download>🐧 لينكس · Linux</a>
+   <a class="btn" href="./#tv">📺 وضع التلفاز · TV</a>
   </div>
   <p class="mut" id="state"></p>
  </div>
@@ -58,11 +61,28 @@ footer{text-align:center;color:var(--mut);margin-top:26px;font-size:14px}footer 
   <ol><li>افتح الرابط في <b>Safari</b>.</li><li>اضغط زر المشاركة ⬆️.</li><li>اختر «إضافة إلى الشاشة الرئيسية» ثم «إضافة».</li></ol>
   <p class="mut">آبل لا تسمح بتثبيت ملفات من خارج المتجر، وهذه هي الطريقة الرسمية لتطبيقات الويب.</p>
  </div>
+ <div class="card"><h2>🍎 ماك · macOS</h2>
+  <p>افتح <b>Terminal</b> والصق هذا السطر ثم Enter:</p>
+  <p><code id="cm">curl -fsSL https://qutada.github.io/platform/install-mac.sh | bash</code> <button class="btn" data-copy="cm" style="padding:4px 10px;font-size:13px">📋 نسخ</button></p>
+  <p class="mut">يضع تطبيق «ABU AYOUB FX» بشعارك في Applications وLaunchpad (يفتح في Chrome/Edge كنافذة تطبيق، وإلا في Safari). أو نزّل <a href="ABU-AYOUB-FX-Mac-Setup.command" download style="color:var(--gold2)">ملف الإعداد للماك</a> وشغّله بـ <code>bash</code>. وفي Safari 17+ يمكن: ملف ← «إضافة إلى Dock».</p>
+ </div>
+ <div class="card"><h2>🐧 لينكس · Linux</h2>
+  <p>في الطرفية:</p>
+  <p><code id="cl">curl -fsSL https://qutada.github.io/platform/install-linux.sh | bash</code> <button class="btn" data-copy="cl" style="padding:4px 10px;font-size:13px">📋 نسخ</button></p>
+  <p class="mut">يضيف «ABU AYOUB FX» لقائمة التطبيقات وسطح المكتب (Ubuntu · Debian · Fedora · Mint …) مع Chrome/Chromium/Edge/Brave، أو المتصفح الافتراضي. أو نزّل <a href="install-linux.sh" download style="color:var(--gold2)">ملف الإعداد للينكس</a> وشغّله بـ <code>bash install-linux.sh</code>.</p>
+ </div>
+ <div class="card"><h2>💠 كروم بوك · ChromeOS</h2>
+  <ol><li>افتح المنصة في Chrome.</li><li>أيقونة التثبيت ⊕ في شريط العنوان ← «تثبيت».</li><li>يظهر التطبيق في المشغّل Launcher.</li></ol>
+ </div>
+ <div class="card"><h2>📺 التلفاز الذكي · Smart TV</h2>
+  <p>افتح متصفح التلفاز واكتب: <code>qutada.github.io/platform/#tv</code> — وضع التلفاز: الشارت فقط بخط كبير، ويعمل بالريموت: ◀ ▶ لتغيير الأصل · ▲ ▼ للفريم · OK لملء الشاشة.</p>
+  <ul><li><b>Android TV / Google TV:</b> متصفح مثل TV Bro من Google Play، ثم أضف الصفحة للمفضلة.</li><li><b>Samsung (Tizen):</b> تطبيق «Internet» ← أضف للشاشة الرئيسية.</li><li><b>LG (webOS):</b> «Web Browser» ← إضافة للصفحة الرئيسية.</li><li><b>Amazon Fire TV:</b> متصفح Silk ← إضافة للمفضلة.</li><li><b>أو</b> اعرض الجوال/الكمبيوتر على التلفاز (Chromecast · AirPlay · HDMI).</li></ul>
+ </div>
  <div class="card"><h2>📷 امسح للجوال · Scan</h2>
   <div class="qr"><img src="icons/qr.png" alt="QR"><p class="mut">امسح الرمز بكاميرا الجوال لفتح صفحة التثبيت مباشرة.<br><code>qutada.github.io/platform</code></p></div>
  </div>
 </div>
-<footer><a href="../">🌐 موقع ABU AYOUB FX</a> · <a href="https://t.me/Abu_Ayoub_Trading_Strategy_Tutor">تيليجرام</a> · <a href="https://t.me/Abu_Ayoub_QF">الاشتراك عبر الخاص @Abu_Ayoub_QF</a><br>© 2026 ABU AYOUB FX · v1.1.1</footer>
+<footer><a href="../">🌐 موقع ABU AYOUB FX</a> · <a href="https://t.me/Abu_Ayoub_Trading_Strategy_Tutor">تيليجرام</a> · <a href="https://t.me/Abu_Ayoub_QF">الاشتراك عبر الخاص @Abu_Ayoub_QF</a><br>© 2026 ABU AYOUB FX · v1.1.2</footer>
 </main>
 <script>
 {let dp=null;const b=document.getElementById('inst'),st=document.getElementById('state');
@@ -71,6 +91,7 @@ footer{text-align:center;color:var(--mut);margin-top:26px;font-size:14px}footer 
  addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;b.hidden=false});
  b.addEventListener('click',async()=>{if(!dp)return;dp.prompt();const r=await dp.userChoice.catch(()=>null);if(r&&r.outcome==='accepted'){st.textContent='✅ تم التثبيت · Installed';b.hidden=true}dp=null});
  addEventListener('appinstalled',()=>{st.textContent='✅ تم التثبيت · Installed';b.hidden=true});
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent).then(()=>{b.textContent='✓ تم النسخ'}).catch(()=>{b.textContent='انسخ يدوياً'})});
  if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});}
 </script>
 </body></html>
