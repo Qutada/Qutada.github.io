@@ -1,5 +1,5 @@
 // ABU AYOUB FX · service worker · Version: v1.2.5
-const CACHE='aafx-v1.2.8';
+const CACHE='aafx-v1.2.9';
 const SHELL=['./','index.html','install.html','icons/qr.png','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/logo-64.png','icons/apple-touch-icon.png',
  'https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
