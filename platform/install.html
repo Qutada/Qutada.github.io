@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- ABU AYOUB FX · Install page · Version: v1.2.8 -->
+<!-- ABU AYOUB FX · Install page · Version: v1.3.1 -->
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -27,7 +27,8 @@ a.btn.p,button.btn.p{background:linear-gradient(180deg,#f3d27a,#c8951f);color:#1
 ol{margin:6px 0 0;padding-inline-start:20px}li{margin:4px 0}
 .mut{color:var(--mut);font-size:14px}
 .qr{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.qr img{width:170px;height:170px;border-radius:12px;border:4px solid var(--gold2)}
-code{background:#0e131b;padding:1px 6px;border-radius:6px;direction:ltr;unicode-bidi:isolate}
+code{background:#0e131b;padding:1px 6px;border-radius:6px;direction:ltr;unicode-bidi:isolate;word-break:break-all}
+html,body{overflow-x:hidden}
 footer{text-align:center;color:var(--mut);margin-top:26px;font-size:14px}footer a{color:var(--gold2)}
 @media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr);text-align:center}.hero img{margin:auto;width:110px;height:110px}.cta{justify-content:center}}
 .phone{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:18px}
@@ -57,10 +58,13 @@ a.btn.big{display:flex;justify-content:center;width:100%;font-size:19px;padding:
  <div class="pc" id="pcA"><div class="ph"><span class="ic">🤖</span><div><b>أندرويد · Android</b><small>ملف تثبيت مباشر · Direct installer (APK · 4 MB)</small></div></div>
   <a class="btn p big" href="ABU-AYOUB-FX-Android.apk" download>⬇ تحميل التطبيق · Download app</a>
   <ol class="st"><li>اضغط الزر ← افتح الملف بعد التحميل · Tap, then open the file</li><li>يسألك أندرويد «السماح بالتثبيت من هذا المصدر» ← <b>سماح</b> ← ارجع ← <b>تثبيت</b> · Allow from this source → Install</li><li>إذا ظهر Play Protect «تطبيق غير معروف» ← <b>تثبيت على أي حال</b> · Install anyway</li></ol></div>
- <div class="pc" id="pcI"><div class="ph"><span class="ic">🍏</span><div><b>آيفون وآيباد · iPhone / iPad</b><small>ملف تثبيت بموافقتك · Installer profile</small></div></div>
-  <a class="btn p big" href="ABU-AYOUB-FX-iPhone.mobileconfig">⬇ تحميل ملف التثبيت · Download installer</a>
-  <ol class="st"><li>افتح هذه الصفحة في <b>Safari</b> واضغط الزر ← <b>سماح</b> · Open in Safari → Allow</li><li>الإعدادات ← «تم تنزيل ملف التعريف» ← <b>تثبيت</b> ← رمز الجهاز ← <b>تثبيت</b> · Settings → Profile downloaded → Install</li><li>تظهر أيقونة ABU AYOUB FX وتفتح بملء الشاشة · The icon appears on your home screen</li></ol>
-  <p class="mut">عبارة «غير موثّق · Not verified» طبيعية للملفات خارج المتجر. الملف يضيف أيقونة المنصة فقط ولا يطلب أي صلاحيات أخرى، ويُحذف من الإعدادات ← عام ← إدارة VPN والجهاز. آبل لا تسمح بتثبيت تطبيقات كاملة من خارج متجرها.</p></div>
+ <div class="pc" id="pcI"><div class="ph"><span class="ic">🍏</span><div><b>آيفون وآيباد · iPhone / iPad</b><small>من Chrome أو Safari · From Chrome or Safari</small></div></div>
+  <ol class="st" id="iosChrome"><li><b>من Chrome (الأسهل · بدون ملف):</b> افتح هذه الصفحة في Chrome ← اضغط زر المشاركة <b>⬆</b> بجانب شريط العنوان أعلى الشاشة (أو القائمة ••• ← مشاركة) ← انزل واختر <b>«إضافة إلى الشاشة الرئيسية · Add to Home Screen»</b> ← <b>إضافة · Add</b></li><li>تظهر أيقونة ABU AYOUB FX على الشاشة الرئيسية وتفتح كتطبيق · The icon opens like an app</li><li class="mut">يحتاج iOS 16.4 أو أحدث ونسخة Chrome محدّثة · Needs iOS 16.4+ and an updated Chrome</li></ol>
+  <div id="iosProfile">
+  <p style="margin:10px 0 6px"><b>أو بملف التثبيت · Or with the installer file:</b></p>
+  <a class="btn big" href="ABU-AYOUB-FX-iPhone.mobileconfig" download>⬇ تحميل ملف التثبيت · Download installer</a>
+  <ol class="st"><li>اضغط الزر ← في Chrome اختر <b>تنزيل · Download</b> (في Safari: <b>سماح</b>)</li><li>Chrome فقط: افتح تطبيق <b>الملفات · Files</b> ← <b>التنزيلات · Downloads</b> ← اضغط على ملف <code>ABU-AYOUB-FX-iPhone.mobileconfig</code></li><li><b>الإعدادات · Settings</b> ← «تم تنزيل ملف التعريف · Profile Downloaded» ← <b>تثبيت</b> ← رمز الجهاز ← <b>تثبيت</b></li></ol>
+  <p class="mut">عبارة «غير موثّق · Not verified» طبيعية للملفات خارج المتجر. الملف يضيف أيقونة المنصة فقط ولا يطلب أي صلاحيات أخرى، ويُحذف من الإعدادات ← عام ← إدارة VPN والجهاز. آبل لا تسمح بتثبيت تطبيقات كاملة من خارج متجرها.</p></div></div>
 </section>
 <div class="grid">
  <div class="card"><h2>💻 الكمبيوتر · Windows / Mac</h2>
@@ -72,7 +76,7 @@ a.btn.big{display:flex;justify-content:center;width:100%;font-size:19px;padding:
   <p><a class="btn p" href="ABU-AYOUB-FX-Android.apk" download>⬇ APK</a></p><p class="mut">أو بدون ملف · or without a file: Chrome ← القائمة ⋮ ← «تثبيت التطبيق».</p>
  </div>
  <div class="card"><h2>🍏 آيفون · iPhone / iPad</h2>
-  <p><a class="btn p" href="ABU-AYOUB-FX-iPhone.mobileconfig">⬇ ملف التثبيت · Installer</a></p><p class="mut">أو بدون ملف · or without a file: Safari ← المشاركة ⬆️ ← «إضافة إلى الشاشة الرئيسية».</p>
+  <p class="mut">Chrome أو Safari ← زر المشاركة ⬆ ← «إضافة إلى الشاشة الرئيسية» · or the installer file above.</p>
  </div>
  <div class="card"><h2>🍎 ماك · macOS</h2>
   <p>افتح <b>Terminal</b> والصق هذا السطر ثم Enter:</p>
@@ -95,7 +99,7 @@ a.btn.big{display:flex;justify-content:center;width:100%;font-size:19px;padding:
   <div class="qr"><img src="icons/qr.png" alt="QR"><p class="mut">امسح الرمز بكاميرا الجوال لفتح صفحة التثبيت مباشرة.<br><code>qutada.github.io/platform</code></p></div>
  </div>
 </div>
-<footer><a href="../">🌐 موقع ABU AYOUB FX</a> · <a href="https://t.me/Abu_Ayoub_Trading_Strategy_Tutor">تيليجرام</a> · <a href="https://t.me/Abu_Ayoub_QF">الاشتراك عبر الخاص @Abu_Ayoub_QF</a><br>© 2026 ABU AYOUB FX · v1.2.8</footer>
+<footer><a href="../">🌐 موقع ABU AYOUB FX</a> · <a href="https://t.me/Abu_Ayoub_Trading_Strategy_Tutor">تيليجرام</a> · <a href="https://t.me/Abu_Ayoub_QF">الاشتراك عبر الخاص @Abu_Ayoub_QF</a><br>© 2026 ABU AYOUB FX · v1.3.1</footer>
 </main>
 <script>
 {let dp=null;const b=document.getElementById('inst'),st=document.getElementById('state');
@@ -107,7 +111,7 @@ a.btn.big{display:flex;justify-content:center;width:100%;font-size:19px;padding:
  document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent).then(()=>{b.textContent='✓ تم النسخ'}).catch(()=>{b.textContent='انسخ يدوياً'})});
 
  {const ua=navigator.userAgent,and=/Android/i.test(ua),ios=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-  if(and)document.getElementById('pcI').hidden=true;if(ios)document.getElementById('pcA').hidden=true;
+  if(and)document.getElementById('pcI').hidden=true;if(ios)document.getElementById('pcA').hidden=true;if(/CriOS|FxiOS|EdgiOS/.test(ua))document.getElementById('iosProfile').hidden=true;
   if((and||ios)&&!standalone)document.getElementById('phone').scrollIntoView({block:'start'});}
  if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});}
 </script>
