@@ -59,6 +59,7 @@ a.btn.big{display:flex;justify-content:center;width:100%;font-size:19px;padding:
   <a class="btn p big" href="ABU-AYOUB-FX-Android.apk" download>⬇ تحميل التطبيق · Download app</a>
   <ol class="st"><li>اضغط الزر ← افتح الملف بعد التحميل · Tap, then open the file</li><li>يسألك أندرويد «السماح بالتثبيت من هذا المصدر» ← <b>سماح</b> ← ارجع ← <b>تثبيت</b> · Allow from this source → Install</li><li>إذا ظهر Play Protect «تطبيق غير معروف» ← <b>تثبيت على أي حال</b> · Install anyway</li></ol></div>
  <div class="pc" id="pcI"><div class="ph"><span class="ic">🍏</span><div><b>آيفون وآيباد · iPhone / iPad</b><small>من Chrome أو Safari · From Chrome or Safari</small></div></div>
+  <div id="gsaNote" hidden style="border:1px solid var(--gold);border-radius:10px;padding:10px;margin-bottom:10px;background:#2a2410">⚠️ أنت تفتح الصفحة من <b>تطبيق Google</b> (حرف G)، وهو لا يستطيع تثبيت التطبيقات. افتح الرابط في <b>Safari</b> (البوصلة الزرقاء 🧭) أو <b>Chrome</b>: · You're in the Google app — open this page in Safari or Chrome.<div class="row" style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn p" id="cpLink">📋 نسخ الرابط · Copy link</button><a class="btn" href="googlechromes://qutada.github.io/platform/install.html">🌐 افتح في Chrome</a></div></div>
   <ol class="st" id="iosChrome"><li><b>من Chrome (الأسهل · بدون ملف):</b> افتح هذه الصفحة في Chrome ← اضغط زر المشاركة <b>⬆</b> بجانب شريط العنوان أعلى الشاشة (أو القائمة ••• ← مشاركة) ← انزل واختر <b>«إضافة إلى الشاشة الرئيسية · Add to Home Screen»</b> ← <b>إضافة · Add</b></li><li>تظهر أيقونة ABU AYOUB FX على الشاشة الرئيسية وتفتح كتطبيق · The icon opens like an app</li><li class="mut">يحتاج iOS 16.4 أو أحدث ونسخة Chrome محدّثة · Needs iOS 16.4+ and an updated Chrome</li></ol>
   <div id="iosProfile">
   <p style="margin:10px 0 6px"><b>أو بملف التثبيت · Or with the installer file:</b></p>
@@ -111,7 +112,7 @@ a.btn.big{display:flex;justify-content:center;width:100%;font-size:19px;padding:
  document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent).then(()=>{b.textContent='✓ تم النسخ'}).catch(()=>{b.textContent='انسخ يدوياً'})});
 
  {const ua=navigator.userAgent,and=/Android/i.test(ua),ios=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-  if(and)document.getElementById('pcI').hidden=true;if(ios)document.getElementById('pcA').hidden=true;if(/CriOS|FxiOS|EdgiOS/.test(ua))document.getElementById('iosProfile').hidden=true;
+  if(and)document.getElementById('pcI').hidden=true;if(ios)document.getElementById('pcA').hidden=true;if(/CriOS|FxiOS|EdgiOS|GSA\//.test(ua))document.getElementById('iosProfile').hidden=true;if(/GSA\//.test(ua))document.getElementById('gsaNote').hidden=false;document.getElementById('cpLink').onclick=e=>{navigator.clipboard.writeText('https://qutada.github.io/platform/install.html').then(()=>e.target.textContent='✓ تم النسخ · Copied').catch(()=>{})};
   if((and||ios)&&!standalone)document.getElementById('phone').scrollIntoView({block:'start'});}
  if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});}
 </script>
