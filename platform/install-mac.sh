@@ -1,5 +1,5 @@
 #!/bin/bash
-# ABU AYOUB FX · Trading Platform · macOS Setup · Version: v1.2.2
+# ABU AYOUB FX · Trading Platform · macOS Setup · Version: v1.2.3
 # Creates "ABU AYOUB FX.app" in ~/Applications that opens the platform as an app window. No admin rights needed.
 # Run:  curl -fsSL https://qutada.github.io/platform/install-mac.sh | bash
 set -e
@@ -7,7 +7,7 @@ URL="https://qutada.github.io/platform/"
 ICON_URL="https://qutada.github.io/platform/icons/icon-512.png"
 APP="$HOME/Applications/ABU AYOUB FX.app"
 echo ""
-echo "  ABU AYOUB FX · منصة التداول · Trading Platform  v1.2.2"
+echo "  ABU AYOUB FX · منصة التداول · Trading Platform  v1.2.3"
 echo "  -----------------------------------------------------"
 BROWSER=""
 for b in "/Applications/Google Chrome.app" "/Applications/Microsoft Edge.app" "/Applications/Brave Browser.app" "/Applications/Chromium.app" "$HOME/Applications/Google Chrome.app"; do

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# ABU AYOUB FX · Trading Platform · Linux Setup · Version: v1.2.2
+# ABU AYOUB FX · Trading Platform · Linux Setup · Version: v1.2.3
 # Adds "ABU AYOUB FX" to the applications menu (and desktop) — opens the platform as an app window. No root needed.
 # Run:  curl -fsSL https://qutada.github.io/platform/install-linux.sh | bash
 set -e
@@ -8,7 +8,7 @@ ICON_URL="https://qutada.github.io/platform/icons/icon-512.png"
 DIR="$HOME/.local/share/abu-ayoub-fx"
 APPS="$HOME/.local/share/applications"
 echo ""
-echo "  ABU AYOUB FX · منصة التداول · Trading Platform  v1.2.2"
+echo "  ABU AYOUB FX · منصة التداول · Trading Platform  v1.2.3"
 echo "  -----------------------------------------------------"
 mkdir -p "$DIR" "$APPS"
 ICON="$DIR/icon.png"
