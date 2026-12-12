@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.qutada.aafx",
+        "sha256_cert_fingerprints": ["45:60:0A:4E:ED:90:AD:23:1E:01:E9:F1:0B:72:03:78:41:E7:4A:98:92:81:C5:DA:2D:EC:1F:8A:39:B4:B7:D1"]
+      }
+    }]

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- ABU AYOUB FX · Install page · Version: v1.2.5 -->
+<!-- ABU AYOUB FX · Install page · Version: v1.2.8 -->
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -30,6 +30,11 @@ ol{margin:6px 0 0;padding-inline-start:20px}li{margin:4px 0}
 code{background:#0e131b;padding:1px 6px;border-radius:6px;direction:ltr;unicode-bidi:isolate}
 footer{text-align:center;color:var(--mut);margin-top:26px;font-size:14px}footer a{color:var(--gold2)}
 @media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr);text-align:center}.hero img{margin:auto;width:110px;height:110px}.cta{justify-content:center}}
+.phone{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:18px}
+.pc{background:linear-gradient(180deg,#1a1608,#121720);border:2px solid var(--gold);border-radius:16px;padding:18px}
+.ph{display:flex;gap:12px;align-items:center;margin-bottom:12px}.ph .ic{font-size:40px}.ph b{display:block;font-size:20px;color:var(--gold2)}.ph small{color:var(--mut)}
+a.btn.big{display:flex;justify-content:center;width:100%;font-size:19px;padding:16px}
+.st{margin-top:12px}.st li{margin:6px 0}
 </style>
 </head>
 <body><main>
@@ -48,6 +53,15 @@ footer{text-align:center;color:var(--mut);margin-top:26px;font-size:14px}footer 
   <p class="mut" id="state"></p>
  </div>
 </section>
+<section class="phone" id="phone">
+ <div class="pc" id="pcA"><div class="ph"><span class="ic">🤖</span><div><b>أندرويد · Android</b><small>ملف تثبيت مباشر · Direct installer (APK · 4 MB)</small></div></div>
+  <a class="btn p big" href="ABU-AYOUB-FX-Android.apk" download>⬇ تحميل التطبيق · Download app</a>
+  <ol class="st"><li>اضغط الزر ← افتح الملف بعد التحميل · Tap, then open the file</li><li>يسألك أندرويد «السماح بالتثبيت من هذا المصدر» ← <b>سماح</b> ← ارجع ← <b>تثبيت</b> · Allow from this source → Install</li><li>إذا ظهر Play Protect «تطبيق غير معروف» ← <b>تثبيت على أي حال</b> · Install anyway</li></ol></div>
+ <div class="pc" id="pcI"><div class="ph"><span class="ic">🍏</span><div><b>آيفون وآيباد · iPhone / iPad</b><small>ملف تثبيت بموافقتك · Installer profile</small></div></div>
+  <a class="btn p big" href="ABU-AYOUB-FX-iPhone.mobileconfig">⬇ تحميل ملف التثبيت · Download installer</a>
+  <ol class="st"><li>افتح هذه الصفحة في <b>Safari</b> واضغط الزر ← <b>سماح</b> · Open in Safari → Allow</li><li>الإعدادات ← «تم تنزيل ملف التعريف» ← <b>تثبيت</b> ← رمز الجهاز ← <b>تثبيت</b> · Settings → Profile downloaded → Install</li><li>تظهر أيقونة ABU AYOUB FX وتفتح بملء الشاشة · The icon appears on your home screen</li></ol>
+  <p class="mut">عبارة «غير موثّق · Not verified» طبيعية للملفات خارج المتجر. الملف يضيف أيقونة المنصة فقط ولا يطلب أي صلاحيات أخرى، ويُحذف من الإعدادات ← عام ← إدارة VPN والجهاز. آبل لا تسمح بتثبيت تطبيقات كاملة من خارج متجرها.</p></div>
+</section>
 <div class="grid">
  <div class="card"><h2>💻 الكمبيوتر · Windows / Mac</h2>
   <p><b>الطريقة الأسهل (Chrome أو Edge):</b></p>
@@ -55,11 +69,10 @@ footer{text-align:center;color:var(--mut);margin-top:26px;font-size:14px}footer 
   <p><b>أو ملف التثبيت لويندوز:</b> نزّل <code>ABU-AYOUB-FX-Windows-Setup.cmd</code> وشغّله، فيضع اختصاراً بشعارك على سطح المكتب وقائمة ابدأ. إذا ظهر تحذير SmartScreen اختر «More info» ثم «Run anyway». لا يحتاج صلاحيات مدير.</p>
  </div>
  <div class="card"><h2>🤖 أندرويد · Android</h2>
-  <ol><li>افتح الرابط في <b>Chrome</b>.</li><li>اضغط «تثبيت التطبيق» عند ظهوره، أو القائمة ⋮ ← «إضافة إلى الشاشة الرئيسية / تثبيت».</li><li>تظهر أيقونة ABU AYOUB FX بين تطبيقاتك وتفتح بملء الشاشة.</li></ol>
+  <p><a class="btn p" href="ABU-AYOUB-FX-Android.apk" download>⬇ APK</a></p><p class="mut">أو بدون ملف · or without a file: Chrome ← القائمة ⋮ ← «تثبيت التطبيق».</p>
  </div>
  <div class="card"><h2>🍏 آيفون · iPhone / iPad</h2>
-  <ol><li>افتح الرابط في <b>Safari</b>.</li><li>اضغط زر المشاركة ⬆️.</li><li>اختر «إضافة إلى الشاشة الرئيسية» ثم «إضافة».</li></ol>
-  <p class="mut">آبل لا تسمح بتثبيت ملفات من خارج المتجر، وهذه هي الطريقة الرسمية لتطبيقات الويب.</p>
+  <p><a class="btn p" href="ABU-AYOUB-FX-iPhone.mobileconfig">⬇ ملف التثبيت · Installer</a></p><p class="mut">أو بدون ملف · or without a file: Safari ← المشاركة ⬆️ ← «إضافة إلى الشاشة الرئيسية».</p>
  </div>
  <div class="card"><h2>🍎 ماك · macOS</h2>
   <p>افتح <b>Terminal</b> والصق هذا السطر ثم Enter:</p>
@@ -82,7 +95,7 @@ footer{text-align:center;color:var(--mut);margin-top:26px;font-size:14px}footer 
   <div class="qr"><img src="icons/qr.png" alt="QR"><p class="mut">امسح الرمز بكاميرا الجوال لفتح صفحة التثبيت مباشرة.<br><code>qutada.github.io/platform</code></p></div>
  </div>
 </div>
-<footer><a href="../">🌐 موقع ABU AYOUB FX</a> · <a href="https://t.me/Abu_Ayoub_Trading_Strategy_Tutor">تيليجرام</a> · <a href="https://t.me/Abu_Ayoub_QF">الاشتراك عبر الخاص @Abu_Ayoub_QF</a><br>© 2026 ABU AYOUB FX · v1.2.5</footer>
+<footer><a href="../">🌐 موقع ABU AYOUB FX</a> · <a href="https://t.me/Abu_Ayoub_Trading_Strategy_Tutor">تيليجرام</a> · <a href="https://t.me/Abu_Ayoub_QF">الاشتراك عبر الخاص @Abu_Ayoub_QF</a><br>© 2026 ABU AYOUB FX · v1.2.8</footer>
 </main>
 <script>
 {let dp=null;const b=document.getElementById('inst'),st=document.getElementById('state');
@@ -92,6 +105,10 @@ footer{text-align:center;color:var(--mut);margin-top:26px;font-size:14px}footer 
  b.addEventListener('click',async()=>{if(!dp)return;dp.prompt();const r=await dp.userChoice.catch(()=>null);if(r&&r.outcome==='accepted'){st.textContent='✅ تم التثبيت · Installed';b.hidden=true}dp=null});
  addEventListener('appinstalled',()=>{st.textContent='✅ تم التثبيت · Installed';b.hidden=true});
  document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent).then(()=>{b.textContent='✓ تم النسخ'}).catch(()=>{b.textContent='انسخ يدوياً'})});
+
+ {const ua=navigator.userAgent,and=/Android/i.test(ua),ios=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  if(and)document.getElementById('pcI').hidden=true;if(ios)document.getElementById('pcA').hidden=true;
+  if((and||ios)&&!standalone)document.getElementById('phone').scrollIntoView({block:'start'});}
  if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});}
 </script>
 </body></html>
