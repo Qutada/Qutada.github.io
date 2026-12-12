@@ -1,7 +1,7 @@
 {
   "name": "ABU AYOUB FX · منصة التداول",
   "short_name": "ABU AYOUB FX",
-  "description": "منصة تحليل وتداول تجريبي · Charts, analysis, replay, footprint, alerts, demo trading — v1.0.7",
+  "description": "منصة تحليل وتداول تجريبي · Charts, analysis, replay, footprint, alerts, demo trading — v1.0.8",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
