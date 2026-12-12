@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   ABU AYOUB FX · Trading Platform
-  Version: v1.0.2  (2026-12-12) — PWA · footprint like the EA · VP 200 bars · replay controls
+  Version: v1.0.3  (2026-12-12) — PWA · analysis schools + setups · RSI/MACD/MFI candles
   منصة التداول الخاصة · Abu Ayoub FX
   Data: Binance public market data (free) · Charts: TradingView Lightweight Charts (Apache-2.0)
   News: ForexFactory weekly calendar feed (free)
@@ -19,7 +19,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="ABU AYOUB FX">
-<title>ABU AYOUB FX · منصة التداول v1.0.2</title>
+<title>ABU AYOUB FX · منصة التداول v1.0.3</title>
 <meta name="claude:search" content="Trading platform similar to TradingView with live crypto charts, indicators, drawing tools, replay, footprint, alerts and demo trading accounts.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -122,7 +122,7 @@ textarea.code{width:100%;min-height:300px;font:12.5px/1.5 ui-monospace,Consolas,
 }
 </style>
 <header id="top">
- <div id="brand"><img src="icons/logo-64.png" width="38" height="38" alt="ABU AYOUB FX" style="border-radius:50%"><div><b>ABU AYOUB FX</b><small>منصة التداول · Trading Platform <span class="num">v1.0.2</span></small></div></div>
+ <div id="brand"><img src="icons/logo-64.png" width="38" height="38" alt="ABU AYOUB FX" style="border-radius:50%"><div><b>ABU AYOUB FX</b><small>منصة التداول · Trading Platform <span class="num">v1.0.3</span></small></div></div>
  <input id="symIn" list="symList" value="BTCUSDT" aria-label="الرمز · Symbol"><datalist id="symList"></datalist>
  <span id="lastPx">—</span><span id="chg" class="num"></span>
  <div id="tfs" class="row"></div>
@@ -163,7 +163,7 @@ textarea.code{width:100%;min-height:300px;font:12.5px/1.5 ui-monospace,Consolas,
   </div>
  </section>
  <aside id="side">
-  <div class="tabs" id="sTabs"><button data-t="trade" class="on">تداول · Trade</button><button data-t="watch">المراقبة · Watchlist</button><button data-t="alerts">التنبيهات · Alerts</button><button data-t="mine">مؤشراتي · My indicators</button><button data-t="set">الإعدادات · Settings</button></div>
+  <div class="tabs" id="sTabs"><button data-t="trade" class="on">تداول · Trade</button><button data-t="watch">المراقبة · Watchlist</button><button data-t="alerts">التنبيهات · Alerts</button><button data-t="schools">🏫 المدارس · Schools</button><button data-t="mine">مؤشراتي · My indicators</button><button data-t="set">الإعدادات · Settings</button></div>
   <div class="tabBody" id="sBody"></div>
  </aside>
 </div>
@@ -173,9 +173,9 @@ textarea.code{width:100%;min-height:300px;font:12.5px/1.5 ui-monospace,Consolas,
 <script>
 (()=>{
 const OWNER_PUB={"kty":"EC","crv":"P-256","x":"NSfJcP49KFFsk0bPuLoeYTxJU9asfVqKLaTdaFDwvtU","y":"XUFrtqolhZdkjyOzn8GRi0Z4arqYKcq7FsGg0_m_SxA"};
-const PREM_PACK=[{"id":"p_zones","name":"ABU-AYOUB Zones · مناطق البيع والانعكاس (Demo)","g":"⭐","iv":"aqDxt2pzkp5WnUkg","ct":"BhBmuX4Ut-28Ug7FtRG0YjFhuG1LO4CwingopUT_i3zf-gbmuRiFXLyPClM1f8ocKB5poN_hEfoLecIu2CFjHl9xYFIf5JXciUZcXeXcLJKPytzVLE3GPq2qfHKkxeAsuCyjY0gpJQZj_EAX900YIiEm3_MFoXQEJAfO6t5qCDNo371SIGTRNRAU63RSYRK4G0e13UQm1zP4LLKNJ0yydCzronLp8qEhX01dVxFXIkolTNO1cgvVVEpkDmswwuWcjTu0EfDVDXE6lkWPZyvoD743UaG_qaXpheetTuO7I6hWA3l5nLBIetnQzpETiUv__HjnGXY0u80roLF267uvpSDFf8TpEJ--obU_Vq3GAcR1MLNU--GzIxOLt7aUprz5z_yzOhFcqAqs2sYRdwxy6dU6tIlkybb-o3jPPLJw2O2_O-p8mH7Dt4SuNuoFW2TfbKB4xsQz86nTr3t7TfNKw3dyjLkVi0qeCiD5jcJKiA7Oz-lsUTfnrXyjiEDyGr0yoqxjQKasBCQy2W1rtdZlyDlid3n5JU_vW08t6XbpakN8HowpSRKRijzd7B3QdnZDcgqBvqrtkbvZynBjx8iG32DF-qA926H4Eo-KaNDoZ6rLqa7Ba1Gz7WngjKT3O53BSmga6jVZYJIu3Jhv9OHBfhus60s5ajH_voVKjypIliPWVcNwOhFmeX12X08PU19IsoX9VZpGPdHIxGx4zMy4GtrIJAfwd8VcNEwu-04w67CAWVpyAYRjtbI0rYzEYbl_f4jzThF-MJ4Lrwgm8_t5fpQ04vuc3wCQ-iEunSpDqJ8Z162oqH0DbCm8182v6nlnDTmhCUkCiR3Kv7xK3tcm9KVzF3EEHH7B3Ue9T_S_u-D_f4FgBUw3kqDox8Aux-EWHkhdMLVnXhKm0Fz02dRTznz0Hf0-CzBpSt3sKL5BQ2bsNzSI6TS_1hrPj04I_hIX9Zzjim4fhNx0V0Zh5M13x0bJ8l8RMqTUQgsZM9YapkpWu8Kx51kuNQjdY5ydws4qb0kXnj_WAov5ZfNIbcnFGVb44W5GhTid3DezfG2v5hH5NaTsa433c5I-7X-vszj1FjYou4bI0iEWo3eNgh9XO9lZLD93Zd3OnV_iY5xjPvBkQbjGZ1grPaVohqAb4mo4Z7EWxvl0tA9EoK0GPBxUYc-yyKo_jqEPb0n_pWR4PP9YPNtHpXE-muPjFORN6mEUE7KIDltN"}];
-/* ===== core · v1.0.2 ===== */
-const VERSION='1.0.2';
+const PREM_PACK=[{"id":"p_zones","name":"ABU-AYOUB Zones · مناطق البيع والانعكاس (Demo)","g":"⭐","iv":"wwEP0iGJPK-Dzu3d","ct":"m413rGl9lRWFCA_visLXqofgHI0QEnLPLGQWyFTyrUcjnY_zepBIDcviLJ4ntgVHyUMfhzG4we7P-xZkuZHbIEPgTEAuZGbOR7d5MSGFuOSg9_B3aw7vL3QTHF-9lwdY2CL2itrSvKbTYZ5qJr7l4rX0qLu5WYZE09CLCV-9nyyYQw8_SSQWllyoODTKV9PfNPor85r57YT7eRPsDuko-FxaaPserW_Asxhz6VoCUoi5EJguZagU8p-mD2XUJIRTfqEnBzQLYguYKRBcisw3Q8JMGRcAf6OghWX0rAJ9-3jxKFahTsTgwYX6QJUn67VYPdzy9DGqbuLR-OTsLpTz9AALQ9b9EmFuu9ACUb-5r4YWjoHVZ30go1ikQvhpaxSs9Um6Ammw_ARSS5ROrJuIXK9u6ENmAoXfSePU8vw4wAJ5Zy96p-LYwVRq9FrtwbSg2QDqZgtMADhn_Fqmp5wklX4abrJlrDe1dhzSy6iJnhM1pLzgl-aNGdpCubZeI1MhxM85t0DXiqR_EP1ZvJHGGR2246lvH-VY52_NTJqeUcHoZbFSgMViCPub6HFmpuG9mVmbFE4a4JObqsiGoQ1gvmAkqCzAkUUgvidtWZKtihCNMY6_Y6pZZOBYvkB7XcP_rBDWuqdeD6Ifc6xq_I19lfHfy05sJnzVuso-cTPgutQznw6xe9AJm33iCEZEhdlquqibWkxBV8dcUhoiDXrtBd2wuNc67XXe5zWdmRIyQlW9ezHPfnpium6MBqHhotiJEWuYt4hQ1RnTza2Ex2cJJjUAPaIXAreKXrKKVcyzlRME_09TpWyXKyJcLgGLd4t7Zo7btyNzosKJ0r6WWnoYnzxkFUgFGW5egGKA9GOdHiK7sFtIPcPcgPC71eEMs1RuBayYhwLF-jZ-NymOZGOBojjAqdX531sbJhRMPGxzgfw81XPSRIooca_K3EHNXRibjvYtC4_h3OLpNuffhX7epEdxXirgga6XTmNpkB5Eada2RAhw1wRY_TZwKk4clJxDpy_Jk2kSGgPlPjGN90xs5Ujq-_wORHa9iR9qVHlMUPdOPgUxCIRKRx-gLEj0IWQywxjfAT8GROVJGyTwhqk0NNYYc9CJLxQglfj_QtPgGGxJqBNbEsxihg09TuUYCJKnRgNjBzaOuUbJePpmMOsNGgYgGk4a4ingueutvl5KLaTfJIM-XAofYmhkct9lPabkKwvm8IuP"}];
+/* ===== core · v1.0.3 ===== */
+const VERSION='1.0.3';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const LS={get(k,d){try{const v=localStorage.getItem('aafx_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('aafx_'+k,JSON.stringify(v))}catch(e){}}};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -208,8 +208,10 @@ function zoned(y,mo,d,h,mi,tz){const g=Date.UTC(y,mo,d,h,mi);return g-tzOff(g-tz
 function hhmm(ms,tz){const p=tzParts(ms,tz);return p.hour+':'+p.minute}
 function timeLabel(ms,tz='Europe/Berlin'){const p=tzParts(ms,tz);return`${p.hour}:${p.minute} (${period(+p.hour,+p.minute)})`}
 const realT=t=>t-TZ; // chart time -> real unix sec
+const nyOffCache=new Map();
+function nyHour(sec){const day=Math.floor(sec/86400);let o=nyOffCache.get(day);if(o==null){o=tzOff(day*864e5+432e5,'America/New_York');nyOffCache.set(day,o)}return(((sec*1000+o)/36e5)%24+24)%24}
 
-/* ===== indicator engine (Pine-like, vectorised) · v1.0.2 ===== */
+/* ===== indicator engine (Pine-like, vectorised) · v1.0.3 ===== */
 const NaNs=n=>new Array(n).fill(NaN);
 const isNum=v=>typeof v==='number'&&isFinite(v);
 function mkTA(H,L,C,V){
@@ -238,6 +240,10 @@ function mkTA(H,L,C,V){
   pivots(l=5,r=5){const o=[];for(let i=l;i<N-r;i++){let ph=true,pl=true;for(let j=1;j<=l;j++){if(H[i-j]>=H[i])ph=false;if(L[i-j]<=L[i])pl=false}for(let j=1;j<=r;j++){if(H[i+j]>H[i])ph=false;if(L[i+j]<L[i])pl=false}if(ph)o.push({i,p:H[i],t:'H'});if(pl)o.push({i,p:L[i],t:'L'})}return o},
   zigzag(dev=1.5){const o=[];if(!N)return o;let t=0,pi=0,pp=C[0];for(let i=1;i<N;i++){if(t>=0&&H[i]>=pp){pp=H[i];pi=i;t=1}else if(t<=0&&L[i]<=pp){pp=L[i];pi=i;t=-1}if(t===1&&(pp-L[i])/pp*100>=dev){o.push({i:pi,p:pp,t:'H'});t=-1;pp=L[i];pi=i}else if(t===-1&&(H[i]-pp)/pp*100>=dev){o.push({i:pi,p:pp,t:'L'});t=1;pp=H[i];pi=i}else if(t===0&&i>2){t=C[i]>C[0]?1:-1}}if(o.length&&pi!==o.at(-1).i)o.push({i:pi,p:pp,t:t===1?'H':'L',live:true});return o},
  };
+ ta.mfi=(n=14)=>{const tp=C.map((c,i)=>(H[i]+L[i]+c)/3),o=NaNs(N);for(let i=n;i<N;i++){let p=0,q=0;for(let j=i-n+1;j<=i;j++){const f=tp[j]*V[j];if(tp[j]>tp[j-1])p+=f;else if(tp[j]<tp[j-1])q+=f}o[i]=q===0?100:100-100/(1+p/q)}return o};
+ ta.willr=(n=14)=>{const hh=ta.highest(H,n),ll=ta.lowest(L,n);return C.map((c,i)=>-100*(hh[i]-c)/((hh[i]-ll[i])||1))};
+ ta.dmi=(n=14)=>{const pd=NaNs(N),md=NaNs(N);for(let i=1;i<N;i++){const u=H[i]-H[i-1],d=L[i-1]-L[i];pd[i]=u>d&&u>0?u:0;md[i]=d>u&&d>0?d:0}const tr=ta.rma(ta.tr(),n),p=ta.rma(pd,n).map((x,i)=>100*x/tr[i]),m=ta.rma(md,n).map((x,i)=>100*x/tr[i]),dx=p.map((x,i)=>100*Math.abs(x-m[i])/((x+m[i])||1));return[p,m,ta.rma(dx,n)]};
+ ta.cmf=(n=20)=>{const mf=C.map((c,i)=>((c-L[i])-(H[i]-c))/((H[i]-L[i])||1)*V[i]),a=ta.sma(mf,n),b=ta.sma(V,n);return a.map((x,i)=>x/b[i])};
  ta.macd=(s,f=12,sl=26,sg=9)=>{const a=ta.ema(s,f),b=ta.ema(s,sl),m=a.map((v,i)=>v-b[i]),g=ta.ema(m,sg);return[m,g,m.map((v,i)=>v-g[i])]};
  return ta;
 }
@@ -245,7 +251,7 @@ function runScript(code,view,params={}){
  const N=view.length,O=view.map(b=>b.open),H=view.map(b=>b.high),L=view.map(b=>b.low),C=view.map(b=>b.close),V=view.map(b=>b.volume),T=view.map(b=>b.time);
  const out={name:'Script',overlay:true,plots:[],shapes:[],hlines:[],boxes:[],lines:[],labels:[],bg:[],conds:[],inputs:[]};
  const ta=mkTA(H,L,C,V);
- const ctx={open:O,high:H,low:L,close:C,volume:V,time:T,utc:T.map(realT),buyvol:view.map(b=>b.tb||0),n:N,
+ const ctx={open:O,high:H,low:L,close:C,volume:V,time:T,utc:T.map(realT),nyh:T.map(t=>nyHour(realT(t))),tfs:tfSec(),buyvol:view.map(b=>b.tb||0),n:N,
   hl2:H.map((h,i)=>(h+L[i])/2),hlc3:H.map((h,i)=>(h+L[i]+C[i])/3),ohlc4:H.map((h,i)=>(O[i]+h+L[i]+C[i])/4),
   ta,Math,
   calc:f=>{const o=new Array(N);for(let i=0;i<N;i++)o[i]=f(i);return o},
@@ -253,6 +259,7 @@ function runScript(code,view,params={}){
   input:(t,d,o)=>{out.inputs.push({t,d,o});const v=params[t];return v===undefined||v===''?d:typeof d==='number'?+v:typeof d==='boolean'?(v===true||v==='true'):v},
   indicator:(n,o={})=>{out.name=n;out.overlay=o.overlay!==false},
   plot:(s,o={})=>out.plots.push({d:s,c:o.color||'#d4a63a',w:o.width||2,st:o.style||'line',t:o.title||'',off:o.offset||0}),
+  plotcandle:(o,h,l,c,op={})=>out.plots.push({d:c,cd:{o,h,l,c},st:'candle',t:op.title||'',off:0,up:op.up||'#22b07d',dn:op.dn||'#e5484d'}),
   plotshape:(s,o={})=>{for(let i=0;i<N;i++)if(s[i])out.shapes.push({i,pos:o.location||'above',c:typeof o.color==='object'?o.color[i]:o.color||'#d4a63a',text:o.text||'',sh:o.shape||(o.location==='below'?'arrowUp':'arrowDown')})},
   hline:(p,o={})=>out.hlines.push({p,c:o.color||'#5b6676',t:o.title||''}),
   bgcolor:(s,c)=>{for(let i=0;i<N;i++)if(s[i])out.bg.push({i,c:typeof c==='object'?c[i]:c})},
@@ -287,6 +294,16 @@ const BUILTIN={
  for(let i=2;i<n;i++){const body=Math.abs(close[i]-open[i]);if(!(body>=mult*a[i]))continue;const up=close[i]>open[i];let k=i-1;while(k>i-6&&k>0&&(up?close[k]>=open[k]:close[k]<=open[k]))k--;if(up?close[k]>=open[k]:close[k]<=open[k])continue;
   const top=high[k],bot=low[k];let e=n+10,mit=false;for(let j=i+1;j<n;j++){if(up?close[j]<bot:close[j]>top){e=j;mit=true;break}}if(!out.some(o=>o.k===k))out.push({k,top,bot,up,e,mit})}
  out.filter(o=>!o.mit).slice(-keep).forEach(o=>box(o.k,o.top,o.e,o.bot,{color:o.up?'#22b07d2a':'#e5484d2a',border:o.up?'#22b07d':'#e5484d',text:o.up?'Bull OB · طلب':'Bear OB · عرض'}));out.filter(o=>o.mit).slice(-3).forEach(o=>box(o.k,o.top,o.e,o.bot,{color:'#8a95a614',border:'#8a95a666',text:'OB ✕'}))`},
+ fibauto:{g:'الرقمي · Numeric',c:`indicator('Auto Fibonacci · فيبوناتشي تلقائي');const z=ta.zigzag(input('Deviation %',2)).filter(p=>!p.live);if(z.length>=2){const A=z.at(-2),B=z.at(-1),r=B.p-A.p;[[0,'#94a3b8'],[.236,'#e5484d'],[.382,'#f97316'],[.5,'#22b07d'],[.618,'#14b8a6'],[.705,'#d4a63a'],[.786,'#3b82f6'],[1,'#94a3b8'],[1.272,'#a855f7'],[1.618,'#e879f9']].forEach(([l,c])=>{const p=B.p-r*l;line(A.i,p,n+20,p,{color:c,width:1,text:l+' · '+p.toFixed(2)})});line(A.i,A.p,B.i,B.p,{color:'#94a3b8',dash:4})}`},
+ ictpd:{g:'ICT',c:`indicator('ICT Premium/Discount + OTE');const z=ta.zigzag(input('Deviation %',2)).filter(p=>!p.live);if(z.length>=2){const A=z.at(-2),B=z.at(-1),hi=Math.max(A.p,B.p),lo=Math.min(A.p,B.p),eq=(hi+lo)/2,up=B.p>A.p,s=Math.min(A.i,B.i);
+ box(s,hi,n+20,eq,{color:'#e5484d14',border:'#e5484d66',text:'Premium · غالي'});box(s,eq,n+20,lo,{color:'#22b07d14',border:'#22b07d66',text:'Discount · رخيص'});line(s,eq,n+20,eq,{color:'#d4a63a',dash:4,text:'EQ 50%'});
+ const o1=up?B.p-(B.p-A.p)*.62:B.p+(A.p-B.p)*.62,o2=up?B.p-(B.p-A.p)*.79:B.p+(A.p-B.p)*.79;box(B.i,Math.max(o1,o2),n+20,Math.min(o1,o2),{color:'#a855f72a',border:'#a855f7',text:'OTE 62–79%'})}`},
+ killz:{g:'ICT',c:`indicator('ICT Killzones (NY time)');bgcolor(calc(i=>tfs<=3600&&nyh[i]>=20),'#a855f714');bgcolor(calc(i=>tfs<=3600&&nyh[i]>=2&&nyh[i]<5),'#3b82f618');bgcolor(calc(i=>tfs<=3600&&nyh[i]>=7&&nyh[i]<10),'#22b07d18');bgcolor(calc(i=>tfs<=3600&&nyh[i]>=10&&nyh[i]<11),'#f59e0b22')`},
+ crt:{g:'ICT المطور · ICT+',c:`indicator('CRT · نظرية نطاق الشمعة');const H=tfs<=900?3600:tfs<=3600?14400:tfs<=14400?86400:604800;const k=calc(i=>Math.floor(utc[i]/H));let st=[];for(let i=0;i<n;i++){if(!st.length||st.at(-1).k!==k[i])st.push({k:k[i],i0:i,h:high[i],l:low[i]});else{const c=st.at(-1);c.h=Math.max(c.h,high[i]);c.l=Math.min(c.l,low[i])}}
+ if(st.length>=2){const p=st.at(-2),c=st.at(-1),m=(p.h+p.l)/2;line(p.i0,p.h,n+15,p.h,{color:'#e5484d',text:'CRT High'});line(p.i0,p.l,n+15,p.l,{color:'#22b07d',text:'CRT Low'});line(p.i0,m,n+15,m,{color:'#d4a63a',dash:4,text:'50%'});
+ if(c.l<p.l)label(c.i0+(n-c.i0)/2,c.l,'سحب سيولة القاع · Low swept',{pos:'below',color:'#22b07d'});if(c.h>p.h)label(c.i0+(n-c.i0)/2,c.h,'سحب سيولة القمة · High swept',{pos:'above',color:'#e5484d'})}`},
+ skz:{g:'SK',c:`indicator('SK System zones · مناطق SK');const sw=input('Swing',5),pv=ta.pivots(sw,sw);const hs=pv.filter(p=>p.t==='H'),ls=pv.filter(p=>p.t==='L');if(hs.length&&ls.length){const h=hs.at(-1),l=ls.at(-1),w=h.p-l.p,up=h.i>l.i;const lv=[.118,.216,.228,.382];
+ lv.forEach(x=>{const p=up?h.p-w*x:l.p+w*x;line(Math.min(h.i,l.i),p,n+20,p,{color:'#38bdf8',width:1,dash:3,text:'SK '+(x*100).toFixed(1)+'%'})});const a=up?h.p-w*.118:l.p+w*.118,b=up?h.p-w*.382:l.p+w*.382;box(Math.max(h.i,l.i),Math.max(a,b),n+20,Math.min(a,b),{color:'#38bdf81c',border:'#38bdf8',text:up?'SK شراء · Buy':'SK بيع · Sell'});line(l.i,l.p,h.i,h.p,{color:'#38bdf8',dash:4})}`},
  zz:{g:'موجي · Waves',c:`indicator('ZigZag');const z=ta.zigzag(input('Deviation %',1.5));for(let k=1;k<z.length;k++)line(z[k-1].i,z[k-1].p,z[k].i,z[k].p,{color:'#f3d27a',width:1.5});let lh=null,ll=null;for(const p of z){if(p.t==='H'){label(p.i,p.p,lh==null?'H':p.p>lh?'HH':'LH',{pos:'above',color:'#8a95a6'});lh=p.p}else{label(p.i,p.p,ll==null?'L':p.p>ll?'HL':'LL',{pos:'below',color:'#8a95a6'});ll=p.p}}`},
  elli:{g:'موجي · Waves',c:`indicator('Auto Elliott (beta)');const z=ta.zigzag(input('Deviation %',2.5));const tag=['0','1','2','3','4','5'];
  for(let s=Math.max(0,z.length-12);s+5<z.length;s++){const w=z.slice(s,s+6),up=w[1].p>w[0].p,f=v=>up?v:-v;const L1=f(w[1].p-w[0].p),L3=f(w[3].p-w[2].p),L5=f(w[5].p-w[4].p);
@@ -299,6 +316,17 @@ const BUILTIN={
  if(ll&&!ll.used&&close[i]<ll.p){ll.used=1;const t=trend===1?'CHoCH':'BOS';trend=-1;line(ll.i,ll.p,i,ll.p,{color:'#e5484d',dash:4,text:t});let k=i;while(k>0&&close[k]<=open[k])k--;box(k,high[k],Math.min(n+5,k+40),low[k],{color:'#e5484d22',border:'#e5484d',text:'OB'})}}`},
  fvg:{g:'سمارت موني · SMC/ICT',c:`indicator('Fair Value Gaps');const keep=input('Show last',12);const g=[];for(let i=2;i<n;i++){if(low[i]>high[i-2])g.push([i-2,low[i],high[i-2],1]);if(high[i]<low[i-2])g.push([i-2,low[i-2],high[i],-1])}
  g.slice(-keep).forEach(([i,a,b,d])=>{let e=n+3;for(let k=i+3;k<n;k++){if(d>0?low[k]<=b:high[k]>=a){e=k;break}}box(i,a,e,b,{color:d>0?'#22b07d26':'#e5484d26',border:d>0?'#22b07d':'#e5484d',text:'FVG'})})`},
+ rsic:{g:'مذبذبات · Oscillators',c:`indicator('RSI Candles · شموع RSI',{overlay:false});const n_=input('Length',14),r=ta.rsi(close,n_),rh=ta.rsi(high,n_),rl=ta.rsi(low,n_);const o=calc(i=>i?r[i-1]:NaN);plotcandle(o,calc(i=>Math.max(o[i],r[i],rh[i])),calc(i=>Math.min(o[i],r[i],rl[i])),r,{title:'RSI'});hline(70,{color:'#e5484d'});hline(30,{color:'#22b07d'});hline(50)`},
+ macdc:{g:'مذبذبات · Oscillators',c:`indicator('MACD Candles · شموع الماكد',{overlay:false});const f=input('Fast',12),s=input('Slow',26),[mc]=ta.macd(close,f,s,9),[mh]=ta.macd(high,f,s,9),[ml]=ta.macd(low,f,s,9),[,sg]=ta.macd(close,f,s,input('Signal',9));const o=calc(i=>i?mc[i-1]:NaN);plotcandle(o,calc(i=>Math.max(o[i],mc[i],mh[i])),calc(i=>Math.min(o[i],mc[i],ml[i])),mc,{title:'MACD'});plot(sg,{color:'#f97316',width:1,title:'Signal'});hline(0)`},
+ mfi:{g:'حجم · Volume',c:`indicator('MFI · مؤشر تدفق الأموال',{overlay:false});const m=ta.mfi(input('Length',14));plot(m,{color:'#f472b6'});hline(80,{color:'#e5484d'});hline(20,{color:'#22b07d'});alertcondition(ta.crossover(m,80),'MFI > 80');alertcondition(ta.crossunder(m,20),'MFI < 20')`},
+ mfic:{g:'حجم · Volume',c:`indicator('MFI Candles · شموع MFI',{overlay:false});const m=ta.mfi(input('Length',14));const o=calc(i=>i?m[i-1]:NaN);plotcandle(o,calc(i=>Math.max(o[i],m[i])),calc(i=>Math.min(o[i],m[i])),m,{title:'MFI'});hline(80,{color:'#e5484d'});hline(20,{color:'#22b07d'})`},
+ srsi:{g:'مذبذبات · Oscillators',c:`indicator('Stoch RSI',{overlay:false});const r=ta.rsi(close,14),hh=ta.highest(r,14),ll=ta.lowest(r,14),k=ta.sma(calc(i=>100*(r[i]-ll[i])/((hh[i]-ll[i])||1)),3);plot(k,{color:'#3b82f6',title:'K'});plot(ta.sma(k,3),{color:'#f97316',title:'D'});hline(80);hline(20)`},
+ willr:{g:'مذبذبات · Oscillators',c:`indicator('Williams %R',{overlay:false});plot(ta.willr(input('Length',14)),{color:'#a78bfa'});hline(-20,{color:'#e5484d'});hline(-80,{color:'#22b07d'})`},
+ adx:{g:'اتجاه · Trend',c:`indicator('ADX / DMI',{overlay:false});const [p,m,a]=ta.dmi(input('Length',14));plot(a,{color:'#f3d27a',width:2,title:'ADX'});plot(p,{color:'#22b07d',width:1,title:'+DI'});plot(m,{color:'#e5484d',width:1,title:'-DI'});hline(25)`},
+ mom:{g:'مذبذبات · Oscillators',c:`indicator('Momentum / ROC',{overlay:false});const l=input('Length',10);plot(calc(i=>i>=l?(close[i]/close[i-l]-1)*100:NaN),{color:'#14b8a6',title:'ROC %'});hline(0)`},
+ ao:{g:'مذبذبات · Oscillators',c:`indicator('Awesome Oscillator',{overlay:false});const a=ta.sma(hl2,5),b=ta.sma(hl2,34);plot(calc(i=>a[i]-b[i]),{style:'hist',title:'AO'})`},
+ cmf:{g:'حجم · Volume',c:`indicator('Chaikin Money Flow',{overlay:false});plot(ta.cmf(input('Length',20)),{style:'hist',title:'CMF'});hline(0)`},
+ hma:{g:'متوسطات · MAs',c:`indicator('HMA 55');const l=input('Length',55),a=ta.wma(close,Math.round(l/2)),b=ta.wma(close,l);plot(ta.wma(calc(i=>2*a[i]-b[i]),Math.round(Math.sqrt(l))),{color:'#fb923c',title:'HMA'})`},
  rsi:{g:'مذبذبات · Oscillators',c:`indicator('RSI',{overlay:false});const r=ta.rsi(close,input('Length',14));plot(r,{color:'#b39ddb'});hline(70,{color:'#e5484d'});hline(30,{color:'#22b07d'});hline(50);alertcondition(ta.crossover(r,70),'RSI > 70');alertcondition(ta.crossunder(r,30),'RSI < 30')`},
  macd:{g:'مذبذبات · Oscillators',c:`indicator('MACD',{overlay:false});const [m,s,h]=ta.macd(close,input('Fast',12),input('Slow',26),input('Signal',9));plot(h,{style:'hist',title:'Hist'});plot(m,{color:'#3b82f6',title:'MACD'});plot(s,{color:'#f97316',title:'Signal'});alertcondition(ta.crossover(m,s),'MACD cross up')`},
  stoch:{g:'مذبذبات · Oscillators',c:`indicator('Stochastic',{overlay:false});const [k,d]=ta.stoch(input('K length',14),3,3);plot(k,{color:'#3b82f6'});plot(d,{color:'#f97316'});hline(80,{color:'#e5484d'});hline(20,{color:'#22b07d'})`},
@@ -308,7 +336,7 @@ const BUILTIN={
  cvd:{g:'تدفق الأوامر · Order flow',c:`indicator('Delta / CVD',{overlay:false});const d=calc(i=>2*buyvol[i]-volume[i]);let a=0;plot(d,{style:'hist',title:'Delta'});plot(calc(i=>a+=d[i]),{color:'#f3d27a',title:'CVD'})`},
 };
 
-/* ===== chart, data, indicators rendering · v1.0.2 ===== */
+/* ===== chart, data, indicators rendering · v1.0.3 ===== */
 const LW=LightweightCharts;
 const CH_OPTS={layout:{background:{type:'solid',color:'#0b0e13'},textColor:'#8a95a6',fontFamily:'Inter,system-ui,sans-serif',fontSize:11},
  grid:{vertLines:{color:'#151b24'},horzLines:{color:'#151b24'}},rightPriceScale:{borderColor:'#232b38',minimumWidth:80},
@@ -347,11 +375,12 @@ function renderInst(inst,v){
  out.plots.forEach((pl,k)=>{
   let s=inst.ser[k];
   if(!s){const base={priceLineVisible:false,lastValueVisible:true,title:pl.t||'',priceScaleId:inst.pane?'right':'right'};
-   s=pl.st==='hist'?host.addHistogramSeries({...base,lastValueVisible:false}):host.addLineSeries({...base,color:pl.c,lineWidth:pl.w,lineType:pl.st==='step'?1:0,lineVisible:pl.st!=='dots',pointMarkersVisible:pl.st==='dots',pointMarkersRadius:1.5,crosshairMarkerVisible:false});
+   s=pl.st==='candle'?host.addCandlestickSeries({...base,upColor:pl.up,downColor:pl.dn,borderVisible:false,wickUpColor:pl.up,wickDownColor:pl.dn}):pl.st==='hist'?host.addHistogramSeries({...base,lastValueVisible:false}):host.addLineSeries({...base,color:pl.c,lineWidth:pl.w,lineType:pl.st==='step'?1:0,lineVisible:pl.st!=='dots',pointMarkersVisible:pl.st==='dots',pointMarkersRadius:1.5,crosshairMarkerVisible:false});
    s.applyOptions({priceFormat:{type:'price',precision:inst.pane?2:S.dec,minMove:inst.pane?.01:1/10**S.dec}});inst.ser[k]=s}
   const data=[];const off=pl.off||0;
   for(let i=0;i<v.length;i++){const j=i+off;if(j<0)continue;const t=j<v.length?v[j].time:futureTime(v,j);const y=pl.d[i];
-   if(pl.st==='hist')data.push(isNum(y)?{time:t,value:y,color:y>=0?'#22b07d99':'#e5484d99'}:{time:t});else data.push(isNum(y)?{time:t,value:y}:{time:t})}
+   if(pl.st==='candle'){const cd=pl.cd,ok=[cd.o[i],cd.h[i],cd.l[i],cd.c[i]].every(isNum);data.push(ok?{time:t,open:cd.o[i],high:cd.h[i],low:cd.l[i],close:cd.c[i]}:{time:t})}
+   else if(pl.st==='hist')data.push(isNum(y)?{time:t,value:y,color:y>=0?'#22b07d99':'#e5484d99'}:{time:t});else data.push(isNum(y)?{time:t,value:y}:{time:t})}
   if(off<0){/* keep times aligned */}
   try{s.setData(data)}catch(e){}
  });
@@ -418,7 +447,7 @@ function cdText(){const b=view().at(-1);if(!b||R.on)return null;const left=Math.
  return{t:'⏱ '+(d?d+'d ':'')+(d||h?p(h)+':':'')+p(m)+':'+p(s),b}}
 function fitChart(){cs.priceScale().applyOptions({autoScale:true});PANES().forEach(c=>c.priceScale('right').applyOptions({autoScale:true}));ts.fitContent();ts.scrollToRealTime()}
 
-/* ===== overlay: drawing tools, auto objects, VP, sessions · v1.0.2 ===== */
+/* ===== overlay: drawing tools, auto objects, VP, sessions · v1.0.3 ===== */
 const ov=$('#ov'),cx=ov.getContext('2d');
 function t2i(t){const v=view(),tf=tfSec();if(!v.length)return 0;let lo=0,hi=v.length-1;if(t>=v[hi].time)return hi+(t-v[hi].time)/tf;if(t<=v[0].time)return(t-v[0].time)/tf;
  while(hi-lo>1){const m=(lo+hi)>>1;if(v[m].time<=t)lo=m;else hi=m}return lo+(t-v[lo].time)/(v[hi].time-v[lo].time)}
@@ -534,6 +563,7 @@ function drawOverlay(){
   if(FP.sel){const k=Math.round(t2i(FP.sel)),q=v[k];if(q&&X(k)!=null){cx.font='16px sans-serif';cx.fillStyle='#ffc828';cx.textBaseline='bottom';cx.fillText('▼',X(k),Y(q.high)-16)}}}
  // news markers
  if(NEWS.list){NEWS.list.forEach(e=>{if(e.impact!=='High')return;const i=t2i(e.ms/1000+TZ);if(i<a-1||i>b+30)return;const x=X(i);if(x==null)return;L({x,y:0},{x,y:Hh},'#e5484d88',1,4);txt(e.country,x+3,Hh-30,'#fca5a5','left')})}
+ drawSetups(W,Hh);
  DR.forEach(d=>{const s=scr(d);if(s.some(q=>q.x==null||q.y==null))return;drawOne(d,s,d===sel)});
  if(pend.length&&S.cross){const tmp={tool,pts:[...pend,{t:i2t(ts.coordinateToLogical(S.cross.x)??0),p:cs.coordinateToPrice(S.cross.y)}]};const s=scr(tmp);if(!s.some(q=>q.x==null||q.y==null)){cx.globalAlpha=.7;if(tmp.pts.length>=TN[tool][3]||['xabcd','abcd','ew','abc','wxy'].includes(tool)){for(let k=1;k<s.length;k++)L(s[k-1],s[k],'#f3d27a',1.5,4)}else drawOne(tmp,s,true);cx.globalAlpha=1}}
  {const cd=cdText();if(cd){const y=Y(cd.b.close),sw=ch.priceScale('right').width();if(y!=null){cx.font='700 11px Inter';const w=cx.measureText(cd.t).width+10,x=W-sw-w-2;cx.fillStyle=cd.b.close>=cd.b.open?'#22b07d':'#e5484d';cx.fillRect(x,y+3,w,17);cx.fillStyle='#fff';cx.textAlign='left';cx.textBaseline='middle';cx.fillText(cd.t,x+5,y+12)}}}
@@ -562,7 +592,7 @@ function sq9Modal(){const p=S.last||view().at(-1)?.close||0;modal(`<h3>□9 مر
 function sq9Levels(p){const r=Math.sqrt(p),o=[];for(let k=-8;k<=8;k++){if(!k)continue;const v=(r+k*0.25)**2;o.push({deg:k*45,v})}return o}
 function sq9Calc(){const p=+$('#s9p').value;if(!(p>0))return;const L=sq9Levels(p);$('#s9o').innerHTML=`<table><tr><th>الزاوية · Angle</th><th>المستوى · Level</th><th>نوع · Type</th></tr>${L.map(x=>`<tr><td class="num">${x.deg>0?'+':''}${x.deg}°</td><td class="num">${fp(x.v)}</td><td>${x.deg>0?'<span class=dn>مقاومة · R</span>':'<span class=up>دعم · S</span>'}</td></tr>`).join('')}</table>`}
 
-/* ===== demo trading, replay, footprint · v1.0.2 ===== */
+/* ===== demo trading, replay, footprint · v1.0.3 ===== */
 const T={accs:LS.get('accs',null),cur:LS.get('curAcc',null)};
 const newAcc=(name,bal)=>({id:uid(),name,init:bal,bal,pos:[],ord:[],hist:[]});
 if(!T.accs||!T.accs.length){T.accs=[newAcc('حساب تجريبي 1 · Demo 1',10000)]}
@@ -652,7 +682,7 @@ function fpClick(i,p){const v=view(),k=Math.round(i),b=v[k];if(!b)return false;c
 setInterval(()=>{if(FP.on&&FP.sel&&FP.sel===S.bars.at(-1)?.time)fpTable(FP.sel)},4000);
 function toggleFP(){FP.on=!FP.on;$('#bFp').classList.toggle('on',FP.on);if(!FP.on){FP.sel=null;$('#fpTbl').hidden=true}else toast('👣 الفوت برينت مفعّل: الدلتا فوق/تحت الشموع · انقر على أي شمعة لإظهار/إخفاء جدولها · Click a candle for its footprint table',7000)}
 
-/* ===== alerts, webhook, Telegram, news, sessions bar · v1.0.2 ===== */
+/* ===== alerts, webhook, Telegram, news, sessions bar · v1.0.3 ===== */
 let ALERTS=LS.get('alerts',[]),ALOG=LS.get('alog',[]);
 const saveA=()=>{LS.set('alerts',ALERTS);LS.set('alog',ALOG.slice(0,200))};
 function sendOut(text,extra={}){
@@ -707,7 +737,7 @@ function renderSess(){const now=Date.now(),bp=tzParts(now,'Europe/Berlin'),d0=zo
  $('#clocks').innerHTML=`<span>🇩🇪 برلين <b class="num">${be.hour}:${be.minute}</b> (${period(+be.hour,+be.minute)})</span>`+(sy===sa?`<span>🇸🇾🇸🇦 سوريا/السعودية <b class="num">${sa}</b></span>`:`<span>🇸🇾 سوريا <b class="num">${sy}</b></span><span>🇸🇦 السعودية <b class="num">${sa}</b></span>`)+`<span>🇦🇪 الإمارات <b class="num">${ae}</b></span>`}
 setInterval(renderSess,20000);
 
-/* ===== custom + premium indicators, licensing · v1.0.2 ===== */
+/* ===== custom + premium indicators, licensing · v1.0.3 ===== */
 let CUSTOM=LS.get('custom',[]);const saveC=()=>LS.set('custom',CUSTOM);
 let PREM=[];let LIC=null;
 const b64u={enc:b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),dec:s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');s+='='.repeat((4-s.length%4)%4);return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}};
@@ -746,7 +776,80 @@ function edSave(id){const name=$('#edN').value.trim()||'Custom',code=$('#edC').v
  let c=CUSTOM.find(x=>x.id===id);if(c){c.name=name;c.code=code}else{c={id:'c_'+uid(),name,code};CUSTOM.push(c)}saveC();
  const inst=INST.find(i=>i.id===c.id);if(inst){unmount(inst);inst.out=null}else INST.push({id:c.id,p:{},ser:[],pls:[],out:null});saveInst();S.indDirty=true;closeModal();renderSide()}
 
-/* ===== UI panels, events, init · v1.0.2 ===== */
+/* ===== analysis schools + trade setups · v1.0.3 ===== */
+// Each school: its own elements (indicators) + its own setup (buy/sell · entry zone · SL · up to 3 targets),
+// with separate show/hide for buy, sell, entry, SL and targets.
+const SCHOOLS=[
+ {id:'classic',n:'الكلاسيكي · Classic',c:'#94a3b8',parts:['sr','piv','lrc'],d:'دعوم ومقاومات، بيفوت، قنوات سعرية'},
+ {id:'smc',n:'SMC · سمارت موني',c:'#f97316',parts:['smc','ob','fvg'],d:'هيكل السوق BOS/CHoCH، أوردر بلوك، فجوات'},
+ {id:'ict',n:'ICT',c:'#a855f7',parts:['ictpd','fvg','killz'],d:'Premium/Discount، منطقة OTE، Killzones، السيولة'},
+ {id:'ictadv',n:'ICT المطور · ICT+ (CRT)',c:'#e879f9',parts:['crt','fvg'],d:'نظرية نطاق الشمعة CRT: سحب سيولة شمعة الفريم الأكبر ثم العودة'},
+ {id:'num',n:'الرقمي · Numeric',c:'#d4a63a',parts:['fibauto'],d:'فيبوناتشي المنطقة الذهبية + أهداف مربع التسعة لجان'},
+ {id:'sk',n:'SK System',c:'#38bdf8',parts:['skz'],d:'مستويات تصحيح SK (11.8 · 21.6 · 22.8 · 38.2%) كما في البوت'},
+ {id:'wave',n:'الموجي · Elliott',c:'#22d3ee',parts:['zz','elli'],d:'دخول الموجة 3 من تصحيح الموجة 2'},
+ {id:'wavadv',n:'الموجي المطور · Harmonic+',c:'#14b8a6',parts:['harm','fibauto'],d:'منطقة الانعكاس PRZ للنماذج التوافقية القادمة'},
+];
+let SCH=Object.assign({},...SCHOOLS.map(s=>({[s.id]:{el:false,buy:false,sell:false,en:true,sl:true,tp:true}})),LS.get('schools',{}));
+const saveSch=()=>LS.set('schools',SCH);
+let SETUPS={};
+function zz(v,ta){const c=v.at(-1).close,a=ta.atr(14).at(-1)||c*.01,dev=Math.max(.3,Math.min(8,2.5*a/c*100));return ta.zigzag(dev).filter(p=>!p.live)}
+function mkSetup(dir,e1,e2,sl,tps,why,i){const e=(e1+e2)/2,r=Math.abs(e-sl);if(!(r>0))return null;tps=tps.filter(t=>dir>0?t>e:t<e).slice(0,3);if(!tps.length)tps=[e+dir*1.5*r];return{dir,e1:Math.max(e1,e2),e2:Math.min(e1,e2),sl,tps,why,i,rr:Math.abs(tps.at(-1)-e)/r}}
+const SETUPF={
+ classic(v,ta,a){const pv=ta.pivots(8,8),w=a*.35,Z=[];for(const p of pv){let z=Z.find(q=>Math.abs(q.p-p.p)<=w*2);if(z){z.t++;z.p=(z.p*(z.t-1)+p.p)/z.t}else Z.push({p:p.p,t:1,i:p.i})}
+  const px=v.at(-1).close,C=v.map(b=>b.close),e50=ta.ema(C,50).at(-1),e200=ta.ema(C,200).at(-1),up=e50>e200,S=Z.filter(z=>z.t>=2&&z.p<px).sort((x,y)=>y.p-x.p),R=Z.filter(z=>z.t>=2&&z.p>px).sort((x,y)=>x.p-y.p);
+  return{buy:S[0]&&mkSetup(1,S[0].p+w,S[0].p,S[0].p-w-.3*a,R.map(z=>z.p),`دعم لُمس ${S[0].t} مرات · ${up?'مع الاتجاه (EMA50>EMA200)':'عكس الاتجاه — حذر'}`,S[0].i),
+   sell:R[0]&&mkSetup(-1,R[0].p,R[0].p-w,R[0].p+w+.3*a,S.map(z=>z.p),`مقاومة لُمست ${R[0].t} مرات · ${!up?'مع الاتجاه (EMA50<EMA200)':'عكس الاتجاه — حذر'}`,R[0].i)}},
+ smc(v,ta,a){const H=v.map(b=>b.high),L=v.map(b=>b.low),C=v.map(b=>b.close),O=v.map(b=>b.open),n=v.length,pv=ta.pivots(5,5);let lh=null,ll=null,tr=0;
+  for(let i=0;i<n;i++){for(const p of pv)if(p.i+5===i){p.t==='H'?lh={...p,u:0}:ll={...p,u:0}}if(lh&&!lh.u&&C[i]>lh.p){lh.u=1;tr=1}if(ll&&!ll.u&&C[i]<ll.p){ll.u=1;tr=-1}}
+  const at=ta.atr(14),obs=[];for(let i=2;i<n;i++){if(!(Math.abs(C[i]-O[i])>=1.5*at[i]))continue;const u=C[i]>O[i];let k=i-1;while(k>i-6&&k>0&&(u?C[k]>=O[k]:C[k]<=O[k]))k--;if(u?C[k]>=O[k]:C[k]<=O[k])continue;let m=false;for(let j=i+1;j<n;j++)if(u?C[j]<L[k]:C[j]>H[k]){m=true;break}if(!m)obs.push({k,u,t:H[k],b:L[k]})}
+  const px=C[n-1],hs=pv.filter(p=>p.t==='H'),ls=pv.filter(p=>p.t==='L'),bo=obs.filter(o=>o.u&&o.t<px).at(-1),so=obs.filter(o=>!o.u&&o.b>px).at(-1);
+  return{buy:tr===1&&bo&&mkSetup(1,bo.t,(bo.t+bo.b)/2,bo.b-.2*a,[hs.at(-1)?.p,bo.t+2*(bo.t-bo.b+.2*a),bo.t+3*(bo.t-bo.b+.2*a)].filter(isNum).sort((x,y)=>x-y),'الهيكل صاعد (BOS/CHoCH) · دخول من أوردر بلوك طلب غير مكسور · الهدف الأول سيولة آخر قمة',bo.k),
+   sell:tr===-1&&so&&mkSetup(-1,(so.t+so.b)/2,so.b,so.t+.2*a,[ls.at(-1)?.p,so.b-2*(so.t-so.b+.2*a),so.b-3*(so.t-so.b+.2*a)].filter(isNum).sort((x,y)=>y-x),'الهيكل هابط · دخول من أوردر بلوك عرض غير مكسور · الهدف الأول سيولة آخر قاع',so.k)}},
+ ict(v,ta,a){const z=zz(v,ta);if(z.length<2)return{};const A=z.at(-2),B=z.at(-1),r=B.p-A.p,px=v.at(-1).close,up=r>0;
+  const o1=B.p-r*.62,o2=B.p-r*.79,sl=A.p-Math.sign(r)*.15*a,tps=[B.p,B.p+r*.27,B.p+r*.62],why=`نطاق التداول من ${fp(A.p)} إلى ${fp(B.p)} · دخول OTE 62–79% في منطقة ${up?'الخصم Discount':'العلاوة Premium'} · الأهداف: السيولة ثم امتداد −0.27 و−0.62`;
+  if(up&&px>A.p)return{buy:mkSetup(1,o1,o2,sl,tps,why,A.i)};if(!up&&px<A.p)return{sell:mkSetup(-1,o1,o2,sl,tps,why,A.i)};return{}},
+ ictadv(v,ta,a){const tf=tfSec(),HT=tf<=900?3600:tf<=3600?14400:tf<=14400?86400:604800,st=[];v.forEach((b,i)=>{const k=Math.floor(realT(b.time)/HT);if(!st.length||st.at(-1).k!==k)st.push({k,i0:i,h:b.high,l:b.low});else{const c=st.at(-1);c.h=Math.max(c.h,b.high);c.l=Math.min(c.l,b.low)}});
+  if(st.length<2)return{};const p=st.at(-2),c=st.at(-1),px=v.at(-1).close,m=(p.h+p.l)/2,rg=p.h-p.l,o={},lbl={3600:'H1',14400:'H4',86400:'D1',604800:'W1'}[HT];
+  if(c.l<p.l&&px>p.l)o.buy=mkSetup(1,p.l+.15*rg,p.l,c.l-.2*a,[m,p.h,p.h+.5*rg],`CRT ${lbl}: سُحبت سيولة قاع الشمعة السابقة ثم عاد السعر داخل نطاقها · الوقف تحت ذيل السحب`,p.i0);
+  if(c.h>p.h&&px<p.h)o.sell=mkSetup(-1,p.h,p.h-.15*rg,c.h+.2*a,[m,p.l,p.l-.5*rg],`CRT ${lbl}: سُحبت سيولة قمة الشمعة السابقة ثم عاد السعر داخل نطاقها · الوقف فوق ذيل السحب`,p.i0);return o},
+ num(v,ta,a){const z=zz(v,ta);if(z.length<2)return{};const A=z.at(-2),B=z.at(-1),r=B.p-A.p,px=v.at(-1).close,up=r>0,L9=sq9Levels(B.p).map(x=>x.v).filter(x=>up?x>B.p:x<B.p).sort((x,y)=>up?x-y:y-x);
+  const why=`المنطقة الذهبية فيبوناتشي 0.618–0.705 للموجة ${fp(A.p)} → ${fp(B.p)} · الوقف خلف 100% · الأهداف: القمة/القاع ثم مستويات مربع التسعة لجان`;
+  const s=mkSetup(up?1:-1,B.p-r*.618,B.p-r*.705,A.p-Math.sign(r)*.15*a,[B.p,...L9.slice(0,2)],why,A.i);if(up&&px>A.p)return{buy:s};if(!up&&px<A.p)return{sell:s};return{}},
+ sk(v,ta,a){const pv=ta.pivots(5,5),hs=pv.filter(p=>p.t==='H'),ls=pv.filter(p=>p.t==='L');if(!hs.length||!ls.length)return{};const h=hs.at(-1),l=ls.at(-1),w=h.p-l.p;if(!(w>0))return{};const RR=2;
+  if(h.i>l.i){const e1=h.p-w*.118,e2=h.p-w*.382,sl=l.p-.2*a,e=(e1+e2)/2;return{buy:mkSetup(1,e1,e2,sl,[h.p,e+RR*(e-sl),h.p+w*.618],'SK: القمة أحدث من القاع (حركة صاعدة) · شراء معلّق عند تصحيح 11.8–38.2% · الوقف خلف القاع الهيكلي · الهدف 2R كما في البوت',l.i)}}
+  const e1=l.p+w*.382,e2=l.p+w*.118,sl=h.p+.2*a,e=(e1+e2)/2;return{sell:mkSetup(-1,e1,e2,sl,[l.p,e-RR*(sl-e),l.p-w*.618],'SK: القاع أحدث من القمة (حركة هابطة) · بيع معلّق عند تصحيح 11.8–38.2% · الوقف خلف القمة الهيكلية · الهدف 2R كما في البوت',h.i)}},
+ wave(v,ta,a){const z=zz(v,ta);if(z.length<2)return{};const P0=z.at(-2),P1=z.at(-1),w1=P1.p-P0.p,px=v.at(-1).close,ret=(P1.p-px)/w1,up=w1>0;if(ret<.236||ret>.95)return{};
+  const e1=P1.p-w1*.5,e2=P1.p-w1*.618,e=(e1+e2)/2,why=`الموجة 1 من ${fp(P0.p)} إلى ${fp(P1.p)} · السعر في تصحيح الموجة 2 (${(ret*100).toFixed(0)}%) · دخول 50–61.8% لركوب الموجة 3 · الوقف خلف بداية الموجة 1`;
+  const s=mkSetup(up?1:-1,e1,e2,P0.p-Math.sign(w1)*.15*a,[P1.p,e+w1*1.618,e+w1*2.618],why,P0.i);return up?{buy:s}:{sell:s}},
+ wavadv(v,ta,a){const z=zz(v,ta);if(z.length<4)return{};const[X,A,B,C]=z.slice(-4),xa=Math.abs(A.p-X.p),ab=Math.abs(B.p-A.p),bc=Math.abs(C.p-B.p),r1=ab/xa,r2=bc/ab,bull=A.p>X.p;
+  const P=[['Gartley',.618,.618,.786],['Bat',.382,.5,.886],['Butterfly',.786,.786,1.27],['Crab',.382,.618,1.618],['Deep Crab',.886,.886,1.618]];
+  for(const[nm,a1,a2,xd]of P){if(r1<a1-.06||r1>a2+.06||r2<.382-.05||r2>.886+.05)continue;const D=bull?A.p-xa*xd:A.p+xa*xd,D2=bull?A.p-xa*(xd+.1):A.p+xa*(xd+.1),ad=Math.abs(A.p-D),px=v.at(-1).close;if(bull?px<D2:px>D2)continue;
+   const sl=bull?Math.min(X.p,D2)-.3*a:Math.max(X.p,D2)+.3*a,dir=bull?1:-1,tps=[D+dir*ad*.382,D+dir*ad*.618,A.p];
+   const s=mkSetup(dir,D,D2,sl,tps,`نموذج ${nm} قيد التكوّن (XABCD) · AB=${r1.toFixed(3)} XA · BC=${r2.toFixed(3)} AB · منطقة الانعكاس PRZ عند ${xd} من XA · الأهداف 0.382 و0.618 من AD ثم A`,X.i);return bull?{buy:s}:{sell:s}}return{}},
+};
+function computeSetups(){const v=view();if(v.length<60){SETUPS={};return}const H=v.map(b=>b.high),L=v.map(b=>b.low),C=v.map(b=>b.close),V=v.map(b=>b.volume),ta=mkTA(H,L,C,V),a=ta.atr(14).at(-1)||C.at(-1)*.01;
+ SETUPS={};for(const s of SCHOOLS){if(!SCH[s.id].buy&&!SCH[s.id].sell&&sideTab!=='schools')continue;try{SETUPS[s.id]=SETUPF[s.id](v,ta,a)||{}}catch(e){SETUPS[s.id]={}}}
+ if(sideTab==='schools')renderSchoolCards()}
+function drawSetups(W,Hh){const v=view();if(!v.length)return;const last=v.length-1,sw=ch.priceScale('right').width(),xr=W-sw-4;
+ for(const s of SCHOOLS){const o=SCH[s.id],st=SETUPS[s.id];if(!st)continue;for(const k of['buy','sell']){const q=st[k];if(!q||!o[k])continue;
+  const x1=Math.max(0,X(Math.max(q.i,last-40))??0),x2=Math.min(xr,X(last+18)??xr),yE1=Y(q.e1),yE2=Y(q.e2),ySL=Y(q.sl);if(yE1==null||ySL==null)continue;const tag=`${s.n.split(' · ')[0]} ${q.dir>0?'▲ شراء':'▼ بيع'}`;
+  if(o.en){cx.fillStyle=s.c+'33';cx.fillRect(x1,yE1,x2-x1,yE2-yE1);cx.strokeStyle=s.c;cx.lineWidth=1.5;cx.strokeRect(x1,yE1,x2-x1,yE2-yE1);txt(`${tag} · دخول ${fp(q.e2)}–${fp(q.e1)}`,x1+4,(yE1+yE2)/2,s.c,'left')}
+  if(o.sl){L({x:x1,y:ySL},{x:x2,y:ySL},'#e5484d',1.5,5);txt(`${tag} · SL ${fp(q.sl)}`,x2-4,ySL+(q.dir>0?10:-10),'#ff8a8f','right')}
+  if(o.tp)q.tps.forEach((t,j)=>{const y=Y(t);if(y==null)return;L({x:x1,y},{x:x2,y},'#22b07d',1.2,3);txt(`${tag} · TP${j+1} ${fp(t)}`,x2-4,y+(q.dir>0?-10:10),'#5eead4','right')})}}}
+const MINLOT={BTCUSDT:'0.1'};
+function setupMsg(s,q){const now=Date.now(),sy=hhmm(now,'Asia/Damascus'),sa=hhmm(now,'Asia/Riyadh'),buy=q.dir>0,nm=NAMES[S.sym]||S.sym;
+ return `${buy?'🟢 تحليل لصفقة شراء':'🔴 تحليل لصفقة بيع'} · ${nm}\n📚 المدرسة: ${s.n} · الفريم ${S.tf}\n🕒 برلين ${timeLabel(now)}${sy===sa?` | سوريا/السعودية ${sa}`:` | سوريا ${sy} | السعودية ${sa}`} | الإمارات ${hhmm(now,'Asia/Dubai')}\n📍 الدخول: ${fp(q.e2)} – ${fp(q.e1)}\n🛑 الوقف: ${fp(q.sl)}\n(يتفعّل الوقف بإغلاق شمعة ساعة ${buy?'تحت':'فوق'} المستوى)\n${q.tps.map((t,j)=>`🎯 الهدف ${j+1}: ${fp(t)}`).join('\n')}\n⚖️ R:R ${q.rr.toFixed(2)}\n💼 الإلتزام بإدارة رأس المال عقد ${MINLOT[S.sym]||'0.01'} لكل 500$`}
+function renderSchoolCards(){const B=$('#sBody');if(!B||sideTab!=='schools')return;if(B.contains(document.activeElement)&&document.activeElement.tagName==='INPUT')return;
+ B.innerHTML=`<p class="mut" style="font-size:12px;margin:0 0 6px">لكل مدرسة عناصرها وست اب خاص بها · Each school has its own elements and setup. هذه تحليلات آلية للمساعدة وليست توصية.</p>`+SCHOOLS.map(s=>{const o=SCH[s.id],st=SETUPS[s.id]||{},chip=(k,l)=>`<label class="row" style="gap:3px;font-size:12px"><input type="checkbox" data-sch="${s.id}|${k}" ${o[k]?'checked':''}>${l}</label>`;
+  const card=k=>{const q=st[k];if(!q)return`<div class="mut" style="font-size:12px">${k==='buy'?'▲ لا ست اب شراء حالياً · No buy setup':'▼ لا ست اب بيع حالياً · No sell setup'}</div>`;
+   return`<div style="border-inline-start:3px solid ${q.dir>0?'var(--up)':'var(--dn)'};padding:4px 8px;margin:4px 0;background:#0e131b;border-radius:6px;font-size:12.5px"><b class="${q.dir>0?'up':'dn'}">${q.dir>0?'▲ شراء · Buy':'▼ بيع · Sell'}</b> <span class="mut">R:R ${q.rr.toFixed(2)}</span><div class="num">دخول ${fp(q.e2)} – ${fp(q.e1)} · <span class="dn">SL ${fp(q.sl)}</span></div><div class="num up">${q.tps.map((t,j)=>'TP'+(j+1)+' '+fp(t)).join(' · ')}</div><div class="mut" style="font-size:11.5px">${esc(q.why)}</div>
+   <div class="row" style="margin-top:4px"><button data-schord="${s.id}|${k}" style="padding:3px 8px;font-size:12px">📥 أمر تجريبي · Demo order</button><button data-schsend="${s.id}|${k}" style="padding:3px 8px;font-size:12px">📤 إرسال · Send</button></div></div>`};
+  return`<div class="card" style="border-color:${s.c}66"><h4 style="color:${s.c}">${s.n}</h4><div class="mut" style="font-size:11.5px;margin-bottom:4px">${s.d}</div>
+  <div class="row" style="gap:10px">${chip('el','🧩 العناصر · Elements')}${chip('buy','▲ شراء · Buy')}${chip('sell','▼ بيع · Sell')}</div><div class="row" style="gap:10px">${chip('en','📍 دخول · Entry')}${chip('sl','🛑 وقف · SL')}${chip('tp','🎯 أهداف · Targets')}</div>${card('buy')}${card('sell')}</div>`}).join('')}
+function schToggle(id,k,on){SCH[id][k]=on;saveSch();if(k==='el'){const s=SCHOOLS.find(x=>x.id===id);s.parts.forEach(p=>{const used=SCHOOLS.some(o=>o.id!==id&&SCH[o.id].el&&o.parts.includes(p));if(on)toggleInd(p,true);else if(!used)toggleInd(p,false)})}computeSetups()}
+setInterval(()=>{if(SCHOOLS.some(s=>SCH[s.id].buy||SCH[s.id].sell)||sideTab==='schools')computeSetups()},3000);
+
+/* ===== UI panels, events, init · v1.0.3 ===== */
 let sideTab='trade',botTab='pos';
 const nameOf=id=>{const b=BUILTIN[id];if(b){const m=b.c.match(/indicator\('([^']+)'/);return m?m[1]:id}return CUSTOM.find(x=>x.id===id)?.name||PREM.find(x=>x.id===id)?.name||id};
 function renderSide(){const B=$('#sBody');$$('#sTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===sideTab));
@@ -771,6 +874,7 @@ function renderSide(){const B=$('#sBody');$$('#sTabs button').forEach(b=>b.class
   <p class="mut" style="font-size:12px">الاشتراك الشهري أو السنوي عبر الخاص فقط · Subscribe via private message: <a href="https://t.me/Abu_Ayoub_QF" target="_blank" rel="noopener">@Abu_Ayoub_QF</a></p></div>
   <div class="card"><h4>🧩 مؤشراتي الخاصة · My custom indicators</h4>${CUSTOM.map(c=>`<div class="row li"><label class="row" style="flex:1"><input type="checkbox" data-ind="${c.id}" ${INST.some(i=>i.id===c.id)?'checked':''}> ${esc(c.name)}</label><button data-a="edOpen" data-id="${c.id}">✏️</button></div>`).join('')||'<p class="mut">لا يوجد بعد · None yet</p>'}
   <button data-a="edOpen" data-id="" style="width:100%;margin-top:6px">➕ مؤشر جديد / تحويل من Pine · New / convert from Pine</button></div>`}
+ else if(sideTab==='schools'){B.innerHTML='';computeSetups();renderSchoolCards()}
  else if(sideTab==='set'){const c=S.cfg;B.innerHTML=`<div class="card"><h4>✈️ تيليجرام · Telegram</h4><label class="f">توكن البوت · Bot token<input id="cTok" class="num" value="${esc(c.tgTok)}"></label><label class="f">معرّف المجموعة · Chat ID<input id="cChat" class="num" value="${esc(c.tgChat)}"></label><label class="f">رقم الموضوع (اختياري) · Topic thread ID<input id="cTh" class="num" value="${esc(c.tgThread)}"></label>
   <label class="row" style="margin-top:6px"><input type="checkbox" id="cTr" ${c.tgTrades?'checked':''}> إرسال الصفقات التجريبية للمجموعة · Post demo trades</label></div>
   <div class="card"><h4>🔗 ويب هوك · Webhook</h4><label class="f">الرابط · URL (POST JSON)<input id="cHook" class="num" value="${esc(c.hook)}" placeholder="https://..."></label></div>
@@ -815,6 +919,10 @@ document.addEventListener('click',async e=>{const t=e.target.closest('button,[da
  if(d.wdel){S.watch=S.watch.filter(s=>s!==d.wdel);LS.set('watch',S.watch);openWatch();return renderWatch()}
  if(d.ind!==undefined&&t.type==='checkbox')return toggleInd(d.ind,t.checked);
  if(d.iset)return indSet(d.iset);
+ if(d.sch&&t.type==='checkbox'){const[id,k]=d.sch.split('|');return schToggle(id,k,t.checked)}
+ if(d.schord||d.schsend){const[id,k]=(d.schord||d.schsend).split('|'),s=SCHOOLS.find(x=>x.id===id),q=SETUPS[id]?.[k];if(!q)return;
+  if(d.schsend){sendOut(setupMsg(s,q),{type:'setup',school:id});return toast('📤 أُرسل الست اب · Setup sent'+(S.cfg.tgTok||S.cfg.hook?'':' — أضف تيليجرام/ويب هوك من الإعدادات'))}
+  const e=(q.e1+q.e2)/2,cur=px(S.sym);return placeOrder({side:q.dir,type:(q.dir>0?e<cur:e>cur)?'limit':'stop',qty:$('#qQty').value,price:e,sl:q.sl,tp:q.tps.at(-1),lev:10})}
  if(d.al){const a=ALERTS.find(x=>x.id===d.al);a.on=t.checked;a.prev=undefined;saveA();return refreshAlertLines()}
  if(d.aldel){ALERTS=ALERTS.filter(x=>x.id!==d.aldel);saveA();refreshAlertLines();return renderSide()}
  const A=acc();
