@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   ABU AYOUB FX · Trading Platform
-  Version: v1.1.3  (2026-12-12) — PWA · flexible indicator panes (drag up/down)
+  Version: v1.1.4  (2026-12-12) — PWA · crosshair synced across indicator panes
   منصة التداول الخاصة · Abu Ayoub FX
   Data: Binance public market data (free) · Charts: TradingView Lightweight Charts (Apache-2.0)
   News: ForexFactory weekly calendar feed (free)
@@ -19,7 +19,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="ABU AYOUB FX">
-<title>ABU AYOUB FX · منصة التداول v1.1.3</title>
+<title>ABU AYOUB FX · منصة التداول v1.1.4</title>
 <meta name="claude:search" content="Trading platform similar to TradingView with live crypto charts, indicators, drawing tools, replay, footprint, alerts and demo trading accounts.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -134,7 +134,7 @@ body.tv #wrap{grid-template-columns:minmax(0,1fr)!important;height:calc(100vh - 
 }
 </style>
 <header id="top">
- <div id="brand"><img src="icons/logo-64.png" width="38" height="38" alt="ABU AYOUB FX" style="border-radius:50%"><div><b>ABU AYOUB FX</b><small>منصة التداول · Trading Platform <span class="num">v1.1.3</span></small></div></div>
+ <div id="brand"><img src="icons/logo-64.png" width="38" height="38" alt="ABU AYOUB FX" style="border-radius:50%"><div><b>ABU AYOUB FX</b><small>منصة التداول · Trading Platform <span class="num">v1.1.4</span></small></div></div>
  <div style="position:relative"><input id="symIn" value="BTCUSDT" autocomplete="off" aria-label="الرمز · Symbol"><div id="symPop" hidden></div></div><datalist id="symList"></datalist>
  <span id="lastPx">—</span><span id="chg" class="num"></span>
  <div id="tfs" class="row"></div>
@@ -186,9 +186,9 @@ body.tv #wrap{grid-template-columns:minmax(0,1fr)!important;height:calc(100vh - 
 <script>
 (()=>{
 const OWNER_PUB={"kty":"EC","crv":"P-256","x":"NSfJcP49KFFsk0bPuLoeYTxJU9asfVqKLaTdaFDwvtU","y":"XUFrtqolhZdkjyOzn8GRi0Z4arqYKcq7FsGg0_m_SxA"};
-const PREM_PACK=[{"id":"p_zones","name":"ABU-AYOUB Zones · مناطق البيع والانعكاس (Demo)","g":"⭐","iv":"aBtEE_eTxlSgwc0r","ct":"SauNbM2mi0s-oSCG4Q1p7-9DlsmICssD22ycyzsfdmNco965vuImploLayW9Ej_FEhTq_hoEHE9EVmvlGSkM0S6E4UdlQi3efX9yunPPgyTLXDL0vVXT-9M-G501ba5sL_FxOw3mR40o6RKeuvLDzKyK2E9mgkGPFkzy2fpJkW0GITkpDEEMa9PiP_U3D009XHClVqvjA52YglIOfe4-Tn-xttzez17M71K1tQsVR96dYvXXiDP3FDptdaWRw-7dF6h5DlFV0YOWrvuxipJTDewj4fHZ2us2QSQqVCeAMyLB1ZytBfkcVke4ZA19GssMYsMP3qRQIhegucvbjPzyO99LYmNgKmp7KV6e5QmcF28X2eEUlgoDmdwqvxO33ty4ExpXM86cTBdcpZvROoo2jSFHFoA_tYQuDGiuSJDtF8_hzTr9H5M_6TPd8qpKnvGF-U1u1IKmdUt-x7oAN5M9-KBKGLQ9IQmQL86QKE3-I43gt5asn68ZxAwCl1eILZK3BIXiJA53zpKoX95s21Ifk7LKfycGnbI4d-iM8WEpLaK3b918OjiQUWw5sAFH4H1hucrWTZMIu18TtdUAvkVHySzmxpEfVL-KJ1Jl-gLx_-sLMxTJgxoiCWvTc_l-DAe6X8jUgwzpLav9PG463WVLgIgVth7czBfWMbUwmqcnvA_WUtWDv14cmJXeV3RvavQCZI_2nexJq1dMUcln6X8ZY19FkH_cjbInKQg2aAixK2U2eqFWsQO6G4G31arbTf-6EtVbYno1gsg97ZZNlgOEXG_brdf4fuPPkHlln3k72DyX0E6cTEO8BO_22ufRCsjkNJ9WJexVI191F4bvPueQev6-wKzKd02AUQkCy2l9_bebQ0yoNXvT68kVbuwQuxXP8hUSm_QLPsB9ovZSA6bmvmh8WzYnlRrKJPp3CK93araENxrW2HUQ_UhxjrI9MOhFVx0SnPDJIqCE2XvHkI7E8QwrBY1CXDAwoj0Kb5AWoxG3jWM8hsAFZIC2LXwqdqvsS_t0aPM1mim_ugRJNFatN7p8txBufMauaBgcXUHG1qUzDDNFAph-dV2ecw7QGEdgLqCJp-pNb5hHwnH91sqBB_tB7YH0GB-F-JZ4pZVsvbQm6ndfz5VgsvcJsu4_sPhGaSNx7r1Mx59IEtCZrH4RroYlkFHyzYQxp6J8asjUIdx4JbFvATh1pteWnqFCpReaFlDYb8XZ"}];
-/* ===== core · v1.1.3 ===== */
-const VERSION='1.1.3';
+const PREM_PACK=[{"id":"p_zones","name":"ABU-AYOUB Zones · مناطق البيع والانعكاس (Demo)","g":"⭐","iv":"d815JNPPRFj5kvc2","ct":"5zp5WMHUkAdy4HMgiO67k7nn89GbQuJ-ikARpRtqE7aZGLKlKyCgP2njEbDbosSoFAvQxyFdYYqJQvzZgenmpPV3x7l2tugVV3ZFIkcr45YgYTmaI-to-ds6xv-DHG41dS072ThNk_q6YVC_sVThxQzBtX6tSFp4zeXKz-yXgjeUPvPVbaMaVv1IC7lrK2h2kEIreatVin19d1ggPS5D_lUV_Bvz9-VFrUsHgu8shuTw4B2IF16g8CbQn5spMLaPxlDr-3R1CSn0YJ-fILsZ2zByvK9LNNYL5qKkW-XmGSYFwWL1Fvb23CB6lbyO-riwzAoLVbtMNdd1Az4tIJWd3aGtUwr2LnJJbs5h-D0QLdBWd4VN8TIYAVrJKULl-ys1e8eNx53X15nWy0-002jkRqQh_XOw1G-6ddrkOMEOqhyC3zRnlrrBI5_i9sD9xSDQnlVIObqmkBDhJZzhvd3VczackXsktX5Mi8F5oM-m11OL1XeKZtYcKsXJLENuqCrO8cfjKXE6ILpZn2b9Hxu-IHAjiwPNrKUAPE5AN1J4sLK-p6DTOhUPtHcLWSviRROM7o6WuDp7idKjseqDlfoLUciH7CzoJ6UR7YEoGEvl55vp0p-R1CIHozBQf4I6ObBJLJ1G30o5QP07fDD_5vubIuiPVuP4pjMTnpdSuQmrWrsFV1LFB-n9Zs-Yhgabl0UOpK5o-6MY_E5sq5b1Wqgij58LNYfkKitY5Sro9Qm5yaWQKxPTxYMEoV2p1DEoCGMoBjP0D0qZ7hkhs6h0ShNHpSbeQErb0tCEFhFYSzQDLGvkiXMlpl_9iBI4XbeSz79Qf0olk1fDK5C7f2YNgOghutyZ6fdnAlyZBMi50kxPtVEsx7eIAcquFOFUJrm6DfnVUh66uuurbMGM0oaOQCv5ZuA2W1jm7bbyXM9WcIt5w4wH9xJ489XRCFn5Bn_S1ikTZhDQarLDnnLyM2t6iTcG5-vt5GLS1qCiLXJM5AJJA8bSNFWejc5ebawoVmB1dcp5q4JFi2il4Y3ICuU-Yhj5dyXzM5xymdayD2l37T60o9tKrXh_d40xIPxLWtgStzoWGXvdX8S5uiKWHRAr55s0gT2AttYoMpTpv_rQETT0bF7MoQIgZu1uwnKHss4B5e1zXTIlvWUGDgqe22WQQbOsTpOI3A48iEcqhtTTd-g-84RbYnXSje-zTzNFG2pfFDz7cB9VT1j9"}];
+/* ===== core · v1.1.4 ===== */
+const VERSION='1.1.4';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const LS={get(k,d){try{const v=localStorage.getItem('aafx_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('aafx_'+k,JSON.stringify(v))}catch(e){}}};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -224,7 +224,7 @@ const realT=t=>t-TZ; // chart time -> real unix sec
 const nyOffCache=new Map();
 function nyHour(sec){const day=Math.floor(sec/86400);let o=nyOffCache.get(day);if(o==null){o=tzOff(day*864e5+432e5,'America/New_York');nyOffCache.set(day,o)}return(((sec*1000+o)/36e5)%24+24)%24}
 
-/* ===== indicator engine (Pine-like, vectorised) · v1.1.3 ===== */
+/* ===== indicator engine (Pine-like, vectorised) · v1.1.4 ===== */
 const NaNs=n=>new Array(n).fill(NaN);
 const isNum=v=>typeof v==='number'&&isFinite(v);
 function mkTA(H,L,C,V){
@@ -354,7 +354,7 @@ const BUILTIN={
  cvd:{g:'تدفق الأوامر · Order flow',c:`indicator('Delta / CVD',{overlay:false});const d=calc(i=>2*buyvol[i]-volume[i]);let a=0;plot(d,{style:'hist',title:'Delta'});plot(calc(i=>a+=d[i]),{color:'#f3d27a',title:'CVD'})`},
 };
 
-/* ===== chart, data, indicators rendering · v1.1.3 ===== */
+/* ===== chart, data, indicators rendering · v1.1.4 ===== */
 const LW=LightweightCharts;
 const CH_OPTS={layout:{background:{type:'solid',color:'#0b0e13'},textColor:'#8a95a6',fontFamily:'Inter,system-ui,sans-serif',fontSize:11},
  grid:{vertLines:{color:'#151b24'},horzLines:{color:'#151b24'}},rightPriceScale:{borderColor:'#232b38',minimumWidth:80},
@@ -388,7 +388,7 @@ function makePane(inst){const d=document.createElement('div');const t=document.c
   rz.addEventListener('pointermove',mv);rz.addEventListener('pointerup',up)});
  rz.addEventListener('dblclick',()=>{d.style.height='140px';paneH[inst.id]=140;LS.set('paneH',paneH);fitPanes()});
  requestAnimationFrame(fitPanes);
- const c=LW.createChart(d,{...CH_OPTS,layout:{...CH_OPTS.layout,attributionLogo:false},timeScale:{...CH_OPTS.timeScale,visible:false}});inst.pane={el:d,ch:c,title:t};
+ const c=LW.createChart(d,{...CH_OPTS,layout:{...CH_OPTS.layout,attributionLogo:false},timeScale:{...CH_OPTS.timeScale,visible:false}});inst.pane={el:d,ch:c,title:t};c.subscribeCrosshairMove(p=>syncCross(c,p));
  c.timeScale().subscribeVisibleLogicalRangeChange(r=>{if(syncing||!r)return;syncing=true;ts.setVisibleLogicalRange(r);PANES().forEach(p=>p!==c&&p.timeScale().setVisibleLogicalRange(r));syncing=false});
  const r=ts.getVisibleLogicalRange();if(r)c.timeScale().setVisibleLogicalRange(r);
 }
@@ -478,7 +478,14 @@ function cdText(){const b=view().at(-1);if(!b||R.on)return null;const left=Math.
  return{t:'⏱ '+(d?d+'d ':'')+(d||h?p(h)+':':'')+p(m)+':'+p(s),b}}
 function fitChart(){cs.priceScale().applyOptions({autoScale:true});PANES().forEach(c=>c.priceScale('right').applyOptions({autoScale:true}));ts.fitContent();ts.scrollToRealTime()}
 
-/* ===== overlay: drawing tools, auto objects, VP, sessions · v1.1.3 ===== */
+/* ---- ✛ one crosshair across the chart and every indicator pane ---- */
+let xSync=false;
+function syncCross(src,p){if(xSync)return;xSync=true;try{const all=[{c:ch,s:cs},...INST.filter(i=>i.pane&&i.ser[0]).map(i=>({c:i.pane.ch,s:i.ser[0]}))];
+ for(const{c,s}of all){if(c===src)continue;try{if(!p||!p.point||p.time==null||p.logical==null){c.clearCrosshairPosition();continue}
+  let d=s.dataByIndex?s.dataByIndex(Math.round(p.logical),-1):null;const val=d?(d.value??d.close):null;c.setCrosshairPosition(isNum(val)?val:0,p.time,s)}catch(e){}}}finally{xSync=false}}
+ch.subscribeCrosshairMove(p=>syncCross(ch,p));
+
+/* ===== overlay: drawing tools, auto objects, VP, sessions · v1.1.4 ===== */
 const ov=$('#ov'),cx=ov.getContext('2d');
 function t2i(t){const v=view(),tf=tfSec();if(!v.length)return 0;let lo=0,hi=v.length-1;if(t>=v[hi].time)return hi+(t-v[hi].time)/tf;if(t<=v[0].time)return(t-v[0].time)/tf;
  while(hi-lo>1){const m=(lo+hi)>>1;if(v[m].time<=t)lo=m;else hi=m}return lo+(t-v[lo].time)/(v[hi].time-v[lo].time)}
@@ -662,7 +669,7 @@ function endDrag(ev){if(!drag)return;const r=mc.getBoundingClientRect(),moved=dr
 mc.addEventListener('pointerup',endDrag,true);mc.addEventListener('pointercancel',endDrag,true);
 function drawHandles(){if(!sel)return;const s=scr(sel);s.forEach(q=>{if(q.x==null||q.y==null)return;cx.fillStyle='#0b0e13';cx.strokeStyle='#f3d27a';cx.lineWidth=2;cx.beginPath();cx.arc(q.x,q.y,5,0,7);cx.fill();cx.stroke()})}
 
-/* ===== demo trading, replay, footprint · v1.1.3 ===== */
+/* ===== demo trading, replay, footprint · v1.1.4 ===== */
 const T={accs:LS.get('accs',null),cur:LS.get('curAcc',null)};
 const newAcc=(name,bal)=>({id:uid(),name,init:bal,bal,pos:[],ord:[],hist:[]});
 if(!T.accs||!T.accs.length){T.accs=[newAcc('حساب تجريبي 1 · Demo 1',10000)]}
@@ -789,7 +796,7 @@ function tEnd(){if(!tdrag)return;const{m,price}=tdrag;tdrag=null;hint('');ch.app
 mc.addEventListener('pointerup',tEnd,true);mc.addEventListener('pointercancel',tEnd,true);
 function suggestFor(p){const l=smartLevels(p.side,p.entry);if(!l)return toast('لا توجد بيانات كافية · Not enough data');if(!p.sl)p.sl=l.sl;if(!p.tps||!p.tps.length){p.tps=l.tps;p.tp=l.tps.at(-1)}saveT();refreshTradeLines();renderBottom();toast(`🧠 SL ${fp(p.sl)} · 🎯 ${p.tps.map(fp).join(' · ')}<br><small>${esc(l.src)}</small>`,7000)}
 
-/* ===== alerts, webhook, Telegram, news, sessions bar · v1.1.3 ===== */
+/* ===== alerts, webhook, Telegram, news, sessions bar · v1.1.4 ===== */
 let ALERTS=LS.get('alerts',[]),ALOG=LS.get('alog',[]);
 const saveA=()=>{LS.set('alerts',ALERTS);LS.set('alog',ALOG.slice(0,200))};
 function sendOut(text,extra={}){
@@ -844,7 +851,7 @@ function renderSess(){const now=Date.now(),bp=tzParts(now,'Europe/Berlin'),d0=zo
  $('#clocks').innerHTML=`<span>🇩🇪 برلين <b class="num">${be.hour}:${be.minute}</b> (${period(+be.hour,+be.minute)})</span>`+(sy===sa?`<span>🇸🇾🇸🇦 سوريا/السعودية <b class="num">${sa}</b></span>`:`<span>🇸🇾 سوريا <b class="num">${sy}</b></span><span>🇸🇦 السعودية <b class="num">${sa}</b></span>`)+`<span>🇦🇪 الإمارات <b class="num">${ae}</b></span>`}
 setInterval(renderSess,20000);
 
-/* ===== custom + premium indicators, licensing · v1.1.3 ===== */
+/* ===== custom + premium indicators, licensing · v1.1.4 ===== */
 let CUSTOM=LS.get('custom',[]);const saveC=()=>LS.set('custom',CUSTOM);
 let PREM=[];let LIC=null;
 const b64u={enc:b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),dec:s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');s+='='.repeat((4-s.length%4)%4);return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}};
@@ -883,7 +890,7 @@ function edSave(id){const name=$('#edN').value.trim()||'Custom',code=$('#edC').v
  let c=CUSTOM.find(x=>x.id===id);if(c){c.name=name;c.code=code}else{c={id:'c_'+uid(),name,code};CUSTOM.push(c)}saveC();
  const inst=INST.find(i=>i.id===c.id);if(inst){unmount(inst);inst.out=null}else INST.push({id:c.id,p:{},ser:[],pls:[],out:null});saveInst();S.indDirty=true;closeModal();renderSide()}
 
-/* ===== analysis schools + trade setups · v1.1.3 ===== */
+/* ===== analysis schools + trade setups · v1.1.4 ===== */
 // Each school: its own elements (indicators) + its own setup (buy/sell · entry zone · SL · up to 3 targets),
 // with separate show/hide for buy, sell, entry, SL and targets.
 const SCHOOLS=[
@@ -984,7 +991,7 @@ function smartLevels(side,entry){const v=view();if(v.length<60||!(entry>0))retur
  for(const m of[1.5,2.5,4]){if(tps.length>=3)break;const x=entry+side*m*risk;if(!tps.some(y=>side>0?y>=x-.6*a:y<=x+.6*a))tps.push(x)}tps.sort((x,y)=>side>0?x-y:y-x);
  const out={sl,tps:tps.slice(0,3),rr:Math.abs(tps.at(-1)-entry)/risk,src:'هيكل السوق · Structure'};smartCache={k:key,v:out};return out}
 
-/* ===== themes + languages · v1.1.3 ===== */
+/* ===== themes + languages · v1.1.4 ===== */
 const THEMES={
  dark:{n:'داكن · Dark',bg:'#0b0e13',pn:'#121720',pn2:'#171d28',ln:'#232b38',ink:'#dfe5ee',mut:'#8a95a6',inp:'#0e131b',grid:'#151b24'},
  light:{g2:'#8a6100',on:'#fbefcf',n:'فاتح · Light',bg:'#ffffff',pn:'#f5f7fa',pn2:'#eef1f5',ln:'#d5dbe4',ink:'#141a23',mut:'#5b6676',inp:'#ffffff',grid:'#eef1f5'},
@@ -1043,7 +1050,7 @@ function themeLangCard(){return`<div class="card"><h4>🎨 السمة واللغ
  <label class="f">اللغة · Language<select id="cLang">${Object.entries(LANGS).map(([k,n])=>`<option value="${k}" ${k===LANG?'selected':''}>${n}</option>`).join('')}</select></label></div>
  <div class="row" style="margin-top:6px;gap:4px">${Object.entries(THEMES).filter(([k])=>k!=='system').map(([k,t])=>`<button data-theme="${k}" title="${t.n}" style="width:26px;height:26px;padding:0;border-radius:50%;background:${t.bg};border:2px solid ${k===THEME?'var(--gold)':t.ln}"></button>`).join('')}</div></div>`}
 
-/* ===== UI panels, events, init · v1.1.3 ===== */
+/* ===== UI panels, events, init · v1.1.4 ===== */
 let sideTab='trade',botTab='pos';
 const nameOf=id=>{const b=BUILTIN[id];if(b){const m=b.c.match(/indicator\('([^']+)'/);return m?m[1]:id}return CUSTOM.find(x=>x.id===id)?.name||PREM.find(x=>x.id===id)?.name||id};
 function renderSide(){const B=$('#sBody');$$('#sTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===sideTab));
