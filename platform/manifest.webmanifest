@@ -1,7 +1,7 @@
 {
   "name": "ABU AYOUB FX · منصة التداول",
   "short_name": "ABU AYOUB FX",
-  "description": "منصة تحليل وتداول تجريبي · Charts, analysis, replay, footprint, alerts, demo trading — v1.0.9",
+  "description": "منصة تحليل وتداول تجريبي · Charts, analysis, replay, footprint, alerts, demo trading — v1.1.0",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -11,8 +11,40 @@
   "lang": "ar",
   "dir": "rtl",
   "icons": [
-    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
-    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
-    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "id": "/platform/",
+  "categories": [
+    "finance",
+    "productivity",
+    "business"
+  ],
+  "prefer_related_applications": false,
+  "shortcuts": [
+    {
+      "name": "تثبيت · Install",
+      "url": "./install.html",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
   ]
 }

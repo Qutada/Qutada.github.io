@@ -1,6 +1,6 @@
-// ABU AYOUB FX · service worker · Version: v1.0.9
-const CACHE='aafx-v1.0.9';
-const SHELL=['./','index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/logo-64.png','icons/apple-touch-icon.png',
+// ABU AYOUB FX · service worker · Version: v1.1.0
+const CACHE='aafx-v1.1.0';
+const SHELL=['./','index.html','install.html','icons/qr.png','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/logo-64.png','icons/apple-touch-icon.png',
  'https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
