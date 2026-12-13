@@ -1,4 +1,4 @@
-/* ticker.js · v1.1 (يتحرك من اليمين لليسار · الضغط على عاجل يطوي/يفتح الشريط) · v1.0 · 2026-12-13
+/* ticker.js · v1.2 (الأخبار بلغة متصفح الزائر) · v1.1 (يتحرك من اليمين لليسار · الضغط على عاجل يطوي/يفتح الشريط) · v1.0 · 2026-12-13
    📰 شريط الأخبار الاقتصادية والعاجلة — في كل صفحات الموقع تحت الشريط العلوي الثابت
    البيانات من بوت الإدارة/الأخبار: ?site=feed (العواجل · نبض الأخبار · نتائج الأخبار وأثرها على الذهب) و ?cal=week (التقويم الاقتصادي)
    يتحدث كل 60 ثانية · العدّ التنازلي للخبر القادم كل ثانية · يتوقف عند مرور الماوس */
@@ -37,19 +37,20 @@ body.tk-on{padding-top:40px} body.tk-on .hero,body.tk-on .page-header{scroll-mar
 @media(max-width:700px){.tk{height:34px;font-size:12px}.tk-next{display:none}.tk-lbl{padding:0 10px 0 8px}body.tk-on{padding-top:34px}}
 `;
   let FEED = null, CAL = [], el = null;
+  const LANG = ((navigator.languages && navigator.languages[0]) || navigator.language || 'ar').toLowerCase();   // 🌐 لغة متصفح الزائر
   function items() {
     const out = [], now = Date.now();
     ((FEED && FEED.brk) || []).slice(0, 10).forEach(x => {
       const g = x.g != null ? (x.g > 0 ? `<span class="up">🥇 الذهب ⬆</span>` : x.g < 0 ? `<span class="dn">🥇 الذهب ⬇</span>` : '') : '';
-      out.push(`<span class="tk-it"><span class="b brk">⚡ عاجل</span>${x.tag ? `<small>${esc(TAG[x.tag] || x.tag)}</small>` : ''}<span dir="auto">${esc(x.t)}</span>${g}<small>${ago(x.at)}</small></span>`);
+      out.push(`<span class="tk-it"><span class="b brk">⚡ عاجل</span>${x.tag ? `<small>${esc(TAG[x.tag] || x.tag)}</small>` : ''}<span dir="auto" title="${esc(x.t)}">${esc(x.tr || x.t)}</span>${g}<small>${ago(x.at)}</small></span>`);
     });
     if (FEED && FEED.pulse != null) { const p = FEED.pulse; out.push(`<span class="tk-it"><span class="b pl">📡 نبض الأخبار</span><span class="${p >= 0.3 ? 'up' : p <= -0.3 ? 'dn' : ''}"><bdi dir="ltr">${p > 0 ? '+' : ''}${p.toFixed(2)}</bdi> ${p >= 0.3 ? 'إيجابي للذهب' : p <= -0.3 ? 'سلبي للذهب' : 'محايد'}</span></span>`); }
     ((FEED && FEED.news) || []).slice().sort((a, b) => b.t - a.t).slice(0, 6).forEach(x => {
       const mv = x.g15 && x.g0 ? x.g15 - x.g0 : null;
-      out.push(`<span class="tk-it"><span class="b ok">✅ صدر</span>${FLAG[x.cur] || ''} <b>${esc(x.title)}</b><small>الفعلي</small><bdi dir="ltr">${esc(x.ac || '—')}</bdi><small>المتوقع</small><bdi dir="ltr">${esc(x.fc || '—')}</bdi>${mv != null ? `<span class="${mv >= 0 ? 'up' : 'dn'}">🥇 <bdi dir="ltr">${mv >= 0 ? '+' : ''}${(mv * 10).toFixed(1)} Pips</bdi></span>` : ''}<small>${ago(x.t)}</small></span>`);
+      out.push(`<span class="tk-it"><span class="b ok">✅ صدر</span>${FLAG[x.cur] || ''} <b dir="auto" title="${esc(x.title)}">${esc(x.tr || x.title)}</b><small>الفعلي</small><bdi dir="ltr">${esc(x.ac || '—')}</bdi><small>المتوقع</small><bdi dir="ltr">${esc(x.fc || '—')}</bdi>${mv != null ? `<span class="${mv >= 0 ? 'up' : 'dn'}">🥇 <bdi dir="ltr">${mv >= 0 ? '+' : ''}${(mv * 10).toFixed(1)} Pips</bdi></span>` : ''}<small>${ago(x.t)}</small></span>`);
     });
     CAL.filter(e => e.t > now - 6e4 && e.t < now + 36 * 36e5 && /High|Medium/.test(e.imp)).slice(0, 10).forEach(e => {
-      out.push(`<span class="tk-it"><span class="b ${e.imp === 'High' ? 'hi' : 'md'}">${e.imp === 'High' ? '🔴 قوي' : '🟠 متوسط'}</span>${FLAG[e.cur] || ''} <b>${esc(e.title)}</b><small>${hm(e.t)} برلين</small>${e.fc ? `<small>المتوقع</small><bdi dir="ltr">${esc(e.fc)}</bdi>` : ''}${e.pv ? `<small>السابق</small><bdi dir="ltr">${esc(e.pv)}</bdi>` : ''}</span>`);
+      out.push(`<span class="tk-it"><span class="b ${e.imp === 'High' ? 'hi' : 'md'}">${e.imp === 'High' ? '🔴 قوي' : '🟠 متوسط'}</span>${FLAG[e.cur] || ''} <b dir="auto" title="${esc(e.title)}">${esc(e.tr || e.title)}</b><small>${hm(e.t)} برلين</small>${e.fc ? `<small>المتوقع</small><bdi dir="ltr">${esc(e.fc)}</bdi>` : ''}${e.pv ? `<small>السابق</small><bdi dir="ltr">${esc(e.pv)}</bdi>` : ''}</span>`);
     });
     if (!out.length) out.push('<span class="tk-it"><span class="b md">📰</span>لا أخبار عاجلة الآن — تابع التقويم الاقتصادي وأثر الأخبار على الذهب في صفحة الأخبار</span>');
     return out;
@@ -62,11 +63,11 @@ body.tk-on{padding-top:40px} body.tk-on .hero,body.tk-on .page-header{scroll-mar
     tickNext();
   }
   function tickNext() { const n = el.querySelector('.tk-next'), e = nextEv(); if (!e) { n.style.display = 'none'; return; }
-    n.style.display = ''; n.innerHTML = `⏱ القادم: ${FLAG[e.cur] || ''} <b>${esc(e.title.length > 28 ? e.title.slice(0, 28) + '…' : e.title)}</b><em>${cd(e.t)}</em>`; }
+    n.style.display = ''; n.innerHTML = `⏱ القادم: ${FLAG[e.cur] || ''} <b dir="auto">${(t => esc(t.length > 30 ? t.slice(0, 30) + '…' : t))(e.tr || e.title)}</b><em>${cd(e.t)}</em>`; }
   function place() { const nav = document.querySelector('.nav'); el.style.top = (nav ? nav.getBoundingClientRect().height : 0) + 'px'; }
   async function load() {
-    try { FEED = await get(BOT + '?site=feed', 'aafx_feed', 60000); } catch (e) {}
-    try { const c = await get(BOT + '?cal=week', 'aafx_cal', 120000); CAL = (c && c.ev) || []; } catch (e) {}
+    try { FEED = await get(BOT + '?site=feed&lang=' + encodeURIComponent(LANG), 'aafx_tkf_' + LANG, 60000); } catch (e) {}
+    try { const c = await get(BOT + '?cal=week&lang=' + encodeURIComponent(LANG), 'aafx_tkc_' + LANG, 120000); CAL = (c && c.ev) || []; } catch (e) {}
     draw();
   }
   function boot() {
@@ -79,7 +80,7 @@ body.tk-on{padding-top:40px} body.tk-on .hero,body.tk-on .page-header{scroll-mar
     try { if (localStorage.getItem('aafx_tk_col') === '1') setCol(true); } catch (e) {}
     lbl.addEventListener('click', () => setCol(!el.classList.contains('col')));   // الضغط على «عاجل · LIVE» يطوي الشريط ويُبقي «القادم» والوقت · ضغطة أخرى تعيده
     el.querySelector('.tk-rail').innerHTML = '<span class="tk-it">⏳ جاري جلب الأخبار من بوت الأخبار...</span>';
-    load(); setInterval(() => { try { sessionStorage.removeItem('aafx_feed'); } catch (e) {} load(); }, 60000); setInterval(tickNext, 1000);
+    load(); setInterval(() => { try { sessionStorage.removeItem('aafx_tkf_' + LANG); } catch (e) {} load(); }, 60000); setInterval(tickNext, 1000);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
