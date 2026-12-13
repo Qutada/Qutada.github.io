@@ -78,7 +78,7 @@ function absSignal(ABS, bars, sym, tf) {
     rr: risk > 0 && tps.length ? Math.round(Math.abs(tps.at(-1) - (hi + lo) / 2) / risk * 100) / 100 : 0, ma: null };
 }
 
-/* 🛡 v1.3 إدارة الصفقة (نفس قواعد المنصة v1.5.2): قبل TP1 الوقف بإغلاق شمعة الفريم خلفه ·
+/* 🛡 v1.4 (المتابعة من بداية الإعداد لا من لحظة الاكتشاف) · v1.3 إدارة الصفقة (نفس قواعد المنصة v1.5.2): قبل TP1 الوقف بإغلاق شمعة الفريم خلفه ·
    عند TP1 ✅ جني 75% + الوقف إلى الدخول + السبريد · بعدها الخروج فور ملامسة الدخول ويُحسب الـ75% ربحاً */
 const MG_PART = 0.75;
 const PIP = { XAUUSD: 0.1, XAGUSD: 0.002, BTCUSD: 10, ETHUSD: 10, US30: 10, NAS100: 10, USOIL: 0.1 };
@@ -99,7 +99,7 @@ function tradeMgmt(q, v, sp) {
 }
 function mgSet(sig, bars, A) {
   if (sig.m && ['sl', 'be', 'tp'].includes(sig.m.st)) return;                 // انتهت — تبقى كما هي
-  const v = bars.filter(b => b.time * 1000 > sig.t); if (!v.length) return;
+  const v = bars.filter(b => b.time * 1000 >= (sig.s || sig.t)); if (!v.length) return;
   const sp = v.at(-1).close * 0.0002, m = tradeMgmt(sig, v, sp);
   sig.m = { st: m.st, stg: m.stg || 0, pp: m.pnl != null ? Math.round(m.pnl / (PIP[A] || 1) * 10) / 10 : 0 };
 }
@@ -107,18 +107,18 @@ function mgSet(sig, bars, A) {
 (async () => {
   let prev = {}; try { prev = JSON.parse(fs.readFileSync(OUT, 'utf8')); } catch (e) {}
   const ABS = await absLoad().catch(e => { console.log('ABS load failed: ' + e.message); return null; });
-  const now = Date.now(), res = { v: '1.3', t: now, assets: {} };
+  const now = Date.now(), res = { v: '1.4', t: now, assets: {} };
   for (const [A, [ysym, ar]] of Object.entries(ASSETS)) {
     const P = (prev.assets && prev.assets[A]) || {}, seen = Object.assign({}, P.seen || {});
     for (const k in seen) if (now - seen[k].t > 24 * 36e5) delete seen[k];
     let last = P.last || null, px = null, cnt = 0, errs = [];
     const tfs = Object.assign({}, P.tfs || {});
-    for (const k in tfs) if (now - tfs[k].t > 48 * 36e5) delete tfs[k];           // إشارات أقدم من 48 ساعة تُحذف
+    for (const k in tfs) if (now - tfs[k].t > 48 * 36e5 || (/^[^|]+$/.test(k))) delete tfs[k];   // + مفاتيح v1.3 القديمة           // إشارات أقدم من 48 ساعة تُحذف
     for (const [tf, iv, rg, n] of TFS) {
       let bars; try { bars = agg(await yahoo(ysym, iv, rg), n, 14400); } catch (e) { errs.push(tf + ': ' + e.message); continue; }
       if (bars.length) px = bars.at(-1).close;
-      for (const kk in tfs) if (kk === tf || kk === tf + '|abs') mgSet(tfs[kk], bars, A);
-      const found = scanBars(bars.slice(-400), tf);
+      const VV = bars.slice(-400), found = scanBars(VV, tf);
+      const sOf = q => VV[Math.min(VV.length - 1, Math.max((q.i | 0) + 1, VV.length - 60))].time * 1000;   // بداية الإعداد كما في المنصة
       if (ABS && ABS_TFS.includes(tf)) {                                   // 🎯 ABS LTF
         const a = absSignal(ABS, bars.slice(-400), A, tf);
         if (a) { const key = `${tf}|abs|${a.k}|${a.sl}`; if (!seen[key]) { seen[key] = { t: now, m: a.sl };
@@ -127,12 +127,13 @@ function mgSet(sig, bars, A) {
       cnt += found.length;
       for (const f of found) {
         const key = `${tf}|${f.sid}|${f.k}`, r = seen[key];
-        if (r && now - r.t <= 6 * 36e5 && Math.abs(f.mid - r.m) <= 2 * f.a) continue;   // ليست جديدة
+        if (r && now - r.t <= 6 * 36e5 && Math.abs(f.mid - r.m) <= 2 * f.a) { const o = tfs[key]; if (o && !o.s) { o.s = sOf(f.q); delete o.m; } continue; }   // ليست جديدة
         seen[key] = { t: now, m: r6(f.mid) };
-        const sig = { t: now, tf, sid: f.sid, sn: f.sn, k: f.k, e1: r6(f.q.e1), e2: r6(f.q.e2), sl: r6(f.q.sl), tps: f.q.tps.map(r6), rr: Math.round(f.q.rr * 100) / 100, ma: f.q.ma || null };
-        if (!tfs[tf] || sig.t > tfs[tf].t || (sig.t === tfs[tf].t && sig.rr > tfs[tf].rr)) tfs[tf] = sig;
+        const sig = { t: now, s: sOf(f.q), tf, sid: f.sid, sn: f.sn, k: f.k, e1: r6(f.q.e1), e2: r6(f.q.e2), sl: r6(f.q.sl), tps: f.q.tps.map(r6), rr: Math.round(f.q.rr * 100) / 100, ma: f.q.ma || null };
+        tfs[key] = sig;                                                    // v1.4: كل مدرسة/اتجاه/فريم على حدة
         if (!last || sig.t > last.t || (sig.t === last.t && TF_RANK[sig.tf] > TF_RANK[last.tf])) last = sig;
       }
+      for (const kk in tfs) if (kk.split('|')[0] === tf) mgSet(tfs[kk], bars, A);
     }
     if (last) { const L = Object.values(tfs).find(x => x.t === last.t && x.tf === last.tf && x.sid === last.sid && x.k === last.k); if (L) last = L; }
     res.assets[A] = { ar, px: px != null ? r6(px) : (P.px || null), last, tfs, active: cnt, seen, err: errs.length ? errs : undefined };
