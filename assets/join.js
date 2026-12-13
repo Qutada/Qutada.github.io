@@ -77,7 +77,17 @@
     const st = document.createElement('style'); st.textContent = `.jn-nav{display:flex;gap:8px}.nav-cta.jn-in{background:transparent;color:#f4dc96;border:1px solid rgba(220,185,97,.6)}.nav-cta.jn-up{background:linear-gradient(135deg,#46e0a8,#1f9d70);color:#06140e}.nav-cta.jn-user{background:rgba(70,224,168,.12);color:#46e0a8;border:1px solid rgba(70,224,168,.5)}@media(max-width:900px){.jn-nav .nav-cta.jn-in{display:none}}`;
     document.head.appendChild(st);
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', navBtns); else navBtns();
+  /* 🏠 بطاقة الانضمام في الرئيسية: للمسجّل تُظهر اسمه بدل زر التسجيل */
+  function heroCard() {
+    const R = get().reg, c = document.querySelector('.join-card'); if (!c || !R) return;
+    const b = c.querySelector('.jc-btn'), l = c.querySelector('.jc-login'), n = String(R.n).replace(/[<>&"]/g, '');
+    if (b) b.outerHTML = `<div class="jc-me">👤 أهلاً <b>${n}</b> — حسابك المجاني مفعّل ✅</div><a class="button primary jc-btn" href="platform/" target="_blank" rel="noopener">🚀 افتح المنصة · Open platform ↗</a>`;
+    if (l) l.outerHTML = `<a class="jc-login" href="trades.html">📈 شاهد الإشارات والصفقات الجارية ↗</a>`;
+    const st = document.createElement('style'); st.textContent = `.jc-me{text-align:center;background:rgba(70,224,168,.1);border:1px solid rgba(70,224,168,.45);color:#e9fff6;border-radius:12px;padding:10px;margin:8px 0 10px;font-size:14.5px}.jc-me b{color:#46e0a8}`;
+    document.head.appendChild(st);
+  }
+  const boot = () => { navBtns(); heroCard(); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
   window.AAFXJoin = { open, isReg };
   document.addEventListener('click', e => {
     const l = e.target.closest('[data-jnlogin]'); if (l) { e.preventDefault(); open(isReg() ? '' : 'login'); return; }
