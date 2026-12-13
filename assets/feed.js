@@ -189,14 +189,19 @@ function renderTrades(el) {
      <div class="tc-meta"><span class="tc-badge">+${x.pips} Pips · ${esc(ST[x.st] || x.lbl || '')}</span><b>${A.ic} ${esc(A.ar)} · ${x.dir === 'SELL' ? 'بيع' : 'شراء'} · ${esc(x.tf || '')}</b><small>${dayStr(x.t)} · ${tz(x.t, 'Europe/Berlin').s} برلين</small></div></a>`; }).join('');
 }
 function renderSummary(el) {
+  SIGU.length = 0;
   const ana = (FEED && FEED.ana) || {}, day = (FEED && FEED.day) || {};
   const sg = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(Math.round(v * 10) / 10);
   const avg = o => o && o.n ? o.pp / o.n : 0;
   let N = 0, P = 0; ORDER.forEach(k => { const d = day[k]; if (!d) return; ['wl', 'ea'].forEach(x => { N += d[x].n; P += d[x].pp; }); });
   const tot = N ? P / N : 0;
+  /* 📊 v1.3 حصيلة إشارات اليوم لكل الأصول (من ماسح المدارس + ABS) — تتحدث مع كل فحص */
+  const sigOf = k => { const SA = SIGS && SIGS.assets && SIGS.assets[k]; if (!SA || SA.closed || !SA.tfs) return []; const T = SA.tfs; return Object.keys(T).filter(q => q.endsWith('|bn') || !T[q + '|bn']).map(q => T[q]).filter(L => L.m && L.m.st !== 'wait'); };
+  const SG = {}; let gN = 0, gP = 0, gO = 0; ORDER.forEach(k => { const L = sigOf(k); const pp = L.reduce((a, x) => a + (x.m.pp || 0), 0), o = L.filter(x => x.m.st === 'open').length; SG[k] = { n: L.length, pp, o }; gN += L.length; gP += pp; gO += o; });
   el.innerHTML = `<div class="fcard">${head('🧾 ملخص صفقات اليوم', dayStr(Date.now()) + ' · حساب ديمو · خلاصة التحليل على فريمات متعددة')}
    ${isReg() && !LICV && regOk() ? `<div class="fc-trial">🎁 الإشارات مجانية لك لمدة 14 يوماً بعد التسجيل · متبقٍّ ${({ 1: 'يوم واحد', 2: 'يومان' })[regLeft()] || regLeft() + ' أيام'} — <a href="pricing.html">الباقات ↗</a></div>` : ''}
-   <div class="fc-total"><b class="${tot > 0 ? 'up' : tot < 0 ? 'dn' : 'mid'}" dir="ltr">${sg(tot)} <small>Pips</small></b><span>متوسط نقاط صفقات اليوم · ${N} صفقة (قائمة المراقبة + بوت التداول على حساب ديمو)</span></div>
+   <div class="fc-total"><b class="${gP > 0 ? 'up' : gP < 0 ? 'dn' : 'mid'}" dir="ltr">${sg(gP)} <small>Pips</small></b><span>📡 حصيلة إشارات اليوم الحالية · ${gN} صفقة مفعّلة (⚡ ${gO} جارية · ✅ ${gN - gO} منتهية)${gN ? ' · متوسط ' + sg(gP / gN) + ' Pips لكل صفقة' : ''} · <i class="fc-live">● تحديث لحظي</i></span>
+   <small class="fc-demo">🧪 حساب الديمو (قائمة المراقبة + بوت التداول): ${N ? '<bdi dir="ltr">' + sg(tot) + ' Pips</bdi> متوسط · ' + N + ' صفقة' : 'لا صفقات اليوم'}</small></div>
    <div class="fc-sum">${ORDER.map(k => { const a = ana[k], A = AS[k], d = a ? dir(a.final) : ['—', 'mid'], D = day[k] || { wl: { n: 0, pp: 0 }, ea: { n: 0, pp: 0 } };
       const chips = a ? Object.keys(a.tf || {}).map(t => `<i class="${a.tf[t] >= 0.15 ? 'up' : a.tf[t] <= -0.15 ? 'dn' : 'mid'}">${t}</i>`).join('') : '';
       const n = D.wl.n + D.ea.n, av = n ? (D.wl.pp + D.ea.pp) / n : 0;
@@ -219,7 +224,7 @@ function renderSummary(el) {
         : LL.length ? `<div class="fc-sigs">${sumLine(LL)}${LS2.map(sigLine).join('')}${!reg && LL.length > 1 ? lock(`${LL.length - 1} إشارة أخرى على فريمات أخرى للمسجّلين · معاينة مجانية: متبقٍّ ${({ 1: 'يوم واحد', 2: 'يومان' })[guestLeft()] || guestLeft() + ' أيام'}`) : ''}</div>` : '';
       const op = D.open ? `<small class="fc-open">⏳ صفقة ${D.open.side === 'b' ? 'شراء' : 'بيع'} جارية <bdi dir="ltr">${sg(D.open.pp)} Pips</bdi></small>` : '';
       return `<div class="fc-srow"><span class="fc-sa">${A.ic} ${A.ar}<small>${k}</small></span><span class="fc-sd ${d[1]}">${d[0]}</span><span class="fc-stf">${chips}</span>
-        <span class="fc-sw"><b class="${av > 0 ? 'up' : av < 0 ? 'dn' : 'mid'}"><bdi dir="ltr">${n ? sg(av) + ' Pips' : '—'}</bdi></b><span class="fc-src">${src('📋 المراقبة', D.wl)}${src('🤖 البوت', D.ea)}</span>${op}</span>${sgl}</div>`; }).join('')}</div>
+        <span class="fc-sw">${(() => { const v = n ? av : (SG[k] && SG[k].n ? SG[k].pp : null); return `<b class="${v > 0 ? 'up' : v < 0 ? 'dn' : 'mid'}"><bdi dir="ltr">${v != null ? sg(v) + ' Pips' : '—'}</bdi></b>`; })()}<span class="fc-src">${SG[k] && SG[k].n ? `<em class="${SG[k].pp > 0 ? 'up' : SG[k].pp < 0 ? 'dn' : 'mid'}">📡 الإشارات: <bdi dir="ltr">${sg(SG[k].pp)}</bdi> (${SG[k].n})</em>` : ''}${src('📋 المراقبة', D.wl)}${src('🤖 البوت', D.ea)}</span>${op}</span>${sgl}</div>`; }).join('')}</div>
    <p class="fc-note">📡 إشارات مدارس التحليل (الكلاسيكي · الأموال الذكية SMC · ICT · الرقمي · SK · الموجي · الزمني · التوافقي) و 🎯 مؤشر ABS LTF — فحص كل 5 دقائق على فريمات M15 وما فوق<br>متوسط النقاط لكل صفقة من الدخول حتى الإغلاق · قائمة المراقبة: حساب ديمو يدخل تلقائياً على مناطق التحليل يجني 75% عند الهدف الأول وينقل الوقف للدخول + السبريد، والوقف قبلها بإغلاق شمعة الفريم · البوت: حسابات ديمو بوت التداول</p>
    ${foot}</div>`;
 }
@@ -251,10 +256,32 @@ function reqBox(el) {
 }
 window.AAFXFeed = { reqBox, feed, cal, renderAnalysis, renderNews, renderTrades, renderSummary,
   async boot(o) {
-    try { LICV = await licCheck(); await Promise.all([feed(), o.news ? cal().catch(() => {}) : null, o.summary && (regOk() || (!isReg() && guestOk())) ? sigs() : null]); } catch (e) { Object.values(o).forEach(id => { const el = $(id); if (el) el.innerHTML = '<div class="fcard fc-empty">تعذّر الاتصال ببوت الإدارة الآن — حاول بعد قليل</div>'; }); return; }
+    try { LICV = await licCheck(); await Promise.all([feed(), o.news ? cal().catch(() => {}) : null, o.summary ? sigs() : null]); } catch (e) { Object.values(o).forEach(id => { const el = $(id); if (el) el.innerHTML = '<div class="fcard fc-empty">تعذّر الاتصال ببوت الإدارة الآن — حاول بعد قليل</div>'; }); return; }
     if (o.analysis && $(o.analysis)) renderAnalysis($(o.analysis));
     if (o.news && $(o.news)) renderNews($(o.news), o.impact && $(o.impact));
     if (o.trades && $(o.trades)) renderTrades($(o.trades));
-    if (o.summary && $(o.summary)) renderSummary($(o.summary));
+    if (o.summary && $(o.summary)) { renderSummary($(o.summary)); liveSum($(o.summary)); }
   } };
+/* ⚡ v1.3 تحديث لحظي: أسعار الكريبتو من Binance كل 5 ثوانٍ ← نقاط الصفقات الجارية تُحسب فوراً بنفس قواعد الإدارة،
+   وملف الإشارات يُعاد جلبه كل 60 ثانية (الماسح يعمل كل 5 دقائق) */
+const LIVE_BN = { BTCUSD: 'BTCUSDT', ETHUSD: 'ETHUSDT' };
+function liveApply(k, px) {
+  const SA = SIGS && SIGS.assets && SIGS.assets[k]; if (!SA || !SA.tfs || !(px > 0)) return;
+  SA.px = px; const pip = SPIP[k] || 1;
+  Object.values(SA.tfs).forEach(L => { const m = L.m; if (!m || m.st !== 'open' || !L.tps || !L.tps.length) return;
+    const d = L.k === 'buy' ? 1 : -1, e = d > 0 ? L.e1 : L.e2, t1 = L.tps[0];
+    const v = m.stg ? 0.75 * (t1 - e) * d + 0.25 * (px - e) * d : (px - e) * d; m.pp = Math.round(v / pip * 10) / 10; });
+}
+function liveSum(el) {
+  if (liveSum.on) return; liveSum.on = 1;
+  const redraw = () => { if (document.getElementById('ucModal')?.classList.contains('on')) return; const y = scrollY; renderSummary(el); scrollTo(0, y); };
+  const tick = async () => {
+    if (document.hidden || !SIGS) return;
+    try { const syms = Object.values(LIVE_BN), r = await fetch('https://data-api.binance.vision/api/v3/ticker/price?symbols=' + encodeURIComponent(JSON.stringify(syms)));
+      if (!r.ok) return; const j = await r.json(), P = {}; j.forEach(x => P[x.symbol] = +x.price);
+      for (const k in LIVE_BN) liveApply(k, P[LIVE_BN[k]]); redraw(); } catch (e) {}
+  };
+  setInterval(tick, 5000); setTimeout(tick, 800);
+  setInterval(async () => { try { sessionStorage.removeItem('aafx_sigs'); await sigs(); redraw(); tick(); } catch (e) {} }, 60000);
+}
 })();
