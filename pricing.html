@@ -24,7 +24,7 @@
   <meta name="twitter:image" content="https://qutada.github.io/assets/og-share.jpg">
   <!-- /SEO -->
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/site.css?v=10">
+  <link rel="stylesheet" href="assets/site.css?v=15">
 </head>
 <body>
 
@@ -159,6 +159,10 @@
         </select>
       </div>
       <div class="form-group">
+        <label>مدة الاشتراك · Offers</label>
+        <div class="offer-grid" id="offerGrid"></div>
+      </div>
+      <div class="form-group">
         <label>بريد التفعيل (اختياري)</label>
         <input type="email" id="modalEmailInput" placeholder="your-email@example.com">
       </div>
@@ -183,10 +187,26 @@
     }
     function copyPay(b, id) { id = id || 'payAddr'; const a = document.getElementById(id).textContent.trim(); (navigator.clipboard ? navigator.clipboard.writeText(a) : Promise.reject()).then(() => { b.textContent = '✅ تم النسخ · Copied'; setTimeout(() => b.textContent = '📋 نسخ العنوان · Copy', 2000); }).catch(() => { const r = document.createRange(); r.selectNode(document.getElementById(id)); getSelection().removeAllRanges(); getSelection().addRange(r); }); }
     function closeActivationModal() { document.getElementById('activationModal').classList.remove('active'); }
+    /* 🏷 عروض المدة: شهري · 3 أشهر −5% · 6 أشهر −10% · سنوي −20% */
+    const PRICES = { 'الباقة الشاملة': 600, 'خبير التداول الآلي': 450, 'قائمة المراقبة والتداول الآلي': 350, 'بوت التحليل الآلي AI': 200, 'حزمة مؤشرات AAFX': 200, 'الشارت والتداول اليدوي': 0 };
+    const OFFERS = [{ k: 1, d: 0, n: 'شهر واحد', e: 'Monthly' }, { k: 3, d: 5, n: '3 أشهر', e: '3 months' }, { k: 6, d: 10, n: '6 أشهر', e: '6 months' }, { k: 12, d: 20, n: 'سنة كاملة', e: 'Yearly' }];
+    let OFF_I = 0;
+    const r2 = x => Math.round(x * 100) / 100;
+    function offerOf(i) { const m = PRICES[document.getElementById('modalServiceSelect').value] || 0, o = OFFERS[i], pm = r2(m * (1 - o.d / 100)), tot = r2(pm * o.k); return { m, pm, tot, save: r2(m * o.k - tot) }; }
+    function curOffer() { return offerOf(OFF_I); }
+    function renderOffers() {
+      const g = document.getElementById('offerGrid'); if (!g) return;
+      if (!(PRICES[document.getElementById('modalServiceSelect').value] > 0)) { g.innerHTML = '<div class="offer free">🎁 هذه الخدمة مجانية — لا حاجة لاختيار مدة</div>'; return; }
+      g.innerHTML = OFFERS.map((o, i) => { const v = offerOf(i); return `<button type="button" class="offer${i === OFF_I ? ' on' : ''}${o.k === 12 ? ' best' : ''}" onclick="OFF_I=${i};updateModalText()">
+        ${o.d ? `<span class="off-tag">خصم ${o.d}%</span>` : ''}${o.k === 12 ? '<span class="off-best">⭐ الأوفر</span>' : ''}
+        <b>${o.n}</b><small>${o.e}</small><strong>${v.tot}$</strong><em>${o.k > 1 ? v.pm + '$ / شهرياً' : 'يتجدد شهرياً'}</em>${v.save ? `<i>توفّر ${v.save}$</i>` : '<i>&nbsp;</i>'}</button>`; }).join('');
+    }
     function updateModalText() {
       const service = document.getElementById('modalServiceSelect').value;
       const email = document.getElementById('modalEmailInput').value || '[بريدك الإلكتروني]';
-      const text = `السلام عليكم، أرغب بطلب تفعيل خدمة (${service}) في برنامج Abu Ayoub FX Pro.\nبريد التفعيل: ${email}\nطريقة الدفع: USDT عبر شبكة ترون TRC20 إلى العنوان TSqaDB5GANWxRdAB8paNwFwhFzPamh5Rqn\nرقم العملية (TxID): [ألصق رقم العملية هنا]`;
+      renderOffers();
+      const o = curOffer(), off = OFFERS[OFF_I];
+      const text = `السلام عليكم، أرغب بطلب تفعيل خدمة (${service}) في برنامج Abu Ayoub FX Pro.\nمدة الاشتراك: ${off.n}${off.d ? ' (خصم ' + off.d + '%)' : ''}${o.m ? ' — المبلغ: ' + o.tot + '$ (' + o.pm + '$ شهرياً)' : ''}\nبريد التفعيل: ${email}\nطريقة الدفع: USDT عبر شبكة ترون TRC20 إلى العنوان TSqaDB5GANWxRdAB8paNwFwhFzPamh5Rqn\nرقم العملية (TxID): [ألصق رقم العملية هنا]`;
       document.getElementById('modalTextarea').value = text;
       const encodedText = encodeURIComponent(text);
       document.getElementById('modalTgBtn').href = `https://t.me/Abu_Ayoub_QF?text=${encodedText}`;
