@@ -38,7 +38,7 @@
 .lv-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#dcb961,#46e0a8);animation:lvBar 4s linear infinite}
 @keyframes lvBar{to{width:100%}}
 .lv-min .lv-msg,.lv-min .lv-cta,.lv-min .lv-res{display:none}
-@media(max-width:600px){.lv-wrap{left:10px;bottom:10px;width:260px}.lv-card{padding:10px 12px}.lv-msg{font-size:12.5px;min-height:38px}.lv-res .lv-row strong{font-size:14px}}
+@media(max-width:600px){.lv-res{display:none}.lv-wrap{left:10px;bottom:10px;width:260px}.lv-card{padding:10px 12px}.lv-msg{font-size:12.5px;min-height:38px}.lv-res .lv-row strong{font-size:14px}}
 `;
   function stats(j) {
     const A = [], hot = [];
