@@ -1,4 +1,5 @@
-/* scan.cjs · v1.0 · 2026-12-13
+/* scan.cjs · v1.1 · 2026-12-13
+   v1.1: آخر إشارة لكل فريم أيضاً (tfs) ← إذا وُجدت إشارات على أكثر من فريم للأصل نفسه تُعرض كلها تحته
    📡 ماسح إشارات المدارس لموقع ABU AYOUB FX — يعمل على GitHub Actions كل 15 دقيقة
    لكل أصل من أصول الموقع وكل فريم من 15 دقيقة وما فوق (15m · 30m · 1h · 4h · 1d) يشغّل مدارس التحليل نفسها التي في المنصة
    ويحفظ آخر إشارة مكتشفة لكل أصل (المدرسة · الاتجاه · الفريم · الدخول · الوقف · الأهداف · الوقت) في signals.json
@@ -47,11 +48,13 @@ const r6 = x => Math.round(x * 1e6) / 1e6;
 
 (async () => {
   let prev = {}; try { prev = JSON.parse(fs.readFileSync(OUT, 'utf8')); } catch (e) {}
-  const now = Date.now(), res = { v: '1.0', t: now, assets: {} };
+  const now = Date.now(), res = { v: '1.1', t: now, assets: {} };
   for (const [A, [ysym, ar]] of Object.entries(ASSETS)) {
     const P = (prev.assets && prev.assets[A]) || {}, seen = Object.assign({}, P.seen || {});
     for (const k in seen) if (now - seen[k].t > 24 * 36e5) delete seen[k];
     let last = P.last || null, px = null, cnt = 0, errs = [];
+    const tfs = Object.assign({}, P.tfs || {});
+    for (const k in tfs) if (now - tfs[k].t > 48 * 36e5) delete tfs[k];           // إشارات أقدم من 48 ساعة تُحذف
     for (const [tf, iv, rg, n] of TFS) {
       let bars; try { bars = agg(await yahoo(ysym, iv, rg), n, 14400); } catch (e) { errs.push(tf + ': ' + e.message); continue; }
       if (bars.length) px = bars.at(-1).close;
@@ -62,10 +65,11 @@ const r6 = x => Math.round(x * 1e6) / 1e6;
         if (r && now - r.t <= 6 * 36e5 && Math.abs(f.mid - r.m) <= 2 * f.a) continue;   // ليست جديدة
         seen[key] = { t: now, m: r6(f.mid) };
         const sig = { t: now, tf, sid: f.sid, sn: f.sn, k: f.k, e1: r6(f.q.e1), e2: r6(f.q.e2), sl: r6(f.q.sl), tps: f.q.tps.map(r6), rr: Math.round(f.q.rr * 100) / 100, ma: f.q.ma || null };
+        if (!tfs[tf] || sig.t > tfs[tf].t || (sig.t === tfs[tf].t && sig.rr > tfs[tf].rr)) tfs[tf] = sig;
         if (!last || sig.t > last.t || (sig.t === last.t && TF_RANK[sig.tf] > TF_RANK[last.tf])) last = sig;
       }
     }
-    res.assets[A] = { ar, px: px != null ? r6(px) : (P.px || null), last, active: cnt, seen, err: errs.length ? errs : undefined };
+    res.assets[A] = { ar, px: px != null ? r6(px) : (P.px || null), last, tfs, active: cnt, seen, err: errs.length ? errs : undefined };
     console.log(A, 'active', cnt, 'last', last ? `${last.tf} ${last.sid} ${last.k}` : '-', errs.join(' | '));
   }
   fs.writeFileSync(OUT, JSON.stringify(res));
