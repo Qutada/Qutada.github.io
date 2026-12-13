@@ -42,19 +42,24 @@
     .scan-show:hover { transform: translateY(-6px); box-shadow: 0 0 55px rgba(220,185,97,.3), 0 24px 60px rgba(0,0,0,.65); }
     .scan-show img { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; transform: none !important; }
     .scan-show .sl { position: absolute; inset: 0; display: block; }
-    .scan-show .s1 { width: 100%; height: 100%; object-fit: cover; animation: slA 16s infinite; }
-    .scan-show .s2 { opacity: 0; animation: slB 16s infinite; transform-origin: 0% 42%; }
-    .scan-show .s2 img { width: 100%; height: 100%; object-fit: cover; }
-    .scan-show .hl { position: absolute; left: .6%; top: 23%; width: 17%; height: 50%; border: 2px solid #f4dc96; border-radius: 10px;
-      box-shadow: 0 0 0 2000px rgba(0,0,0,.35), 0 0 25px rgba(244,220,150,.7); animation: hlP 16s infinite; }
+    .scan-show .s1 { width: 100%; height: 100%; object-fit: cover; animation: slA 24s infinite; }
+    .scan-show .s2 { opacity: 0; animation: slB 24s infinite; transform-origin: 0% 42%; }
+    .scan-show .s3 { opacity: 0; animation: slC 24s infinite; transform-origin: 64% 56%; }
+    .scan-show .s2 img, .scan-show .s3 img { width: 100%; height: 100%; object-fit: cover; }
+    .scan-show .hl, .scan-show .hl3 { position: absolute; border: 2px solid #f4dc96; border-radius: 10px; box-shadow: 0 0 0 2000px rgba(0,0,0,.35), 0 0 25px rgba(244,220,150,.7); opacity: 0; }
+    .scan-show .hl { left: .6%; top: 23%; width: 17%; height: 50%; animation: hlB 24s infinite; }
+    .scan-show .hl3 { left: 51.5%; top: 27%; width: 23.5%; height: 60%; animation: hlC 24s infinite; }
     .sl-tag { position: absolute; top: 10px; right: 10px; z-index: 3; background: linear-gradient(135deg, #f4dc96, #c9a24a); color: #1a1204; font-size: 12.5px;
       font-weight: 900; border-radius: 30px; padding: 4px 12px; opacity: 0; }
-    .sl-tag.t1 { animation: slA 16s infinite; } .sl-tag.t2 { animation: tgB 16s infinite; }
-    @keyframes slA { 0%, 42% { opacity: 1; } 50%, 92% { opacity: 0; } 100% { opacity: 1; } }
-    @keyframes slB { 0%, 42% { opacity: 0; transform: scale(1); } 50% { opacity: 1; transform: scale(1); } 62%, 86% { opacity: 1; transform: scale(1.9); } 94% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1); } }
-    @keyframes tgB { 0%, 46% { opacity: 0; } 52%, 92% { opacity: 1; } 100% { opacity: 0; } }
-    @keyframes hlP { 0%, 50% { opacity: 0; } 58%, 88% { opacity: 1; } 94%, 100% { opacity: 0; } }
-    @media (prefers-reduced-motion: reduce) { .scan-show .sl, .sl-tag, .scan-show .hl { animation: none; } .scan-show .s2, .sl-tag.t2 { opacity: 0; } .sl-tag.t1 { opacity: 1; } }
+    .sl-tag.t1 { animation: slA 24s infinite; } .sl-tag.t2 { animation: tgB 24s infinite; } .sl-tag.t3 { animation: tgC 24s infinite; }
+    @keyframes slA { 0%, 28% { opacity: 1; } 33%, 95% { opacity: 0; } 100% { opacity: 1; } }
+    @keyframes slB { 0%, 28% { opacity: 0; transform: scale(1); } 33% { opacity: 1; transform: scale(1); } 42%, 57% { opacity: 1; transform: scale(1.9); } 63% { opacity: 1; transform: scale(1); } 66%, 100% { opacity: 0; transform: scale(1); } }
+    @keyframes slC { 0%, 61% { opacity: 0; transform: scale(1); } 66% { opacity: 1; transform: scale(1); } 74%, 90% { opacity: 1; transform: scale(1.45); } 96% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1); } }
+    @keyframes tgB { 0%, 30% { opacity: 0; } 35%, 61% { opacity: 1; } 64%, 100% { opacity: 0; } }
+    @keyframes tgC { 0%, 63% { opacity: 0; } 68%, 95% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes hlB { 0%, 33% { opacity: 0; } 40%, 58% { opacity: 1; } 62%, 100% { opacity: 0; } }
+    @keyframes hlC { 0%, 66% { opacity: 0; } 73%, 91% { opacity: 1; } 95%, 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .scan-show .sl, .sl-tag, .scan-show .hl, .scan-show .hl3 { animation: none; } .scan-show .s2, .scan-show .s3, .sl-tag.t2, .sl-tag.t3 { opacity: 0; } .sl-tag.t1 { opacity: 1; } }
     .scan-shot a:hover img { transform: translateY(-6px) scale(1.01); box-shadow: 0 0 55px rgba(220,185,97,.3), 0 24px 60px rgba(0,0,0,.65); }
     .scan-cap { text-align: center; color: var(--muted); font-size: 13.5px; margin-top: 12px; } .scan-cap a { color: var(--gold-light); font-weight: 800; }
     .split:has(.scan-shot) { grid-template-columns: 1fr 1.35fr; }
@@ -194,10 +199,12 @@
           <a class="scan-show" href="platform/?join=1" title="افتح المنصة · Open the platform">
             <img class="sl s1" src="assets/platform-scanner.jpg" alt="منصة ABU AYOUB FX — قائمة الإشارات النشطة على شارت البيتكوين" loading="lazy">
             <span class="sl s2"><img src="assets/platform-schools.jpg" alt="إشارات المدارس · School signals — فحص الأصول كل 20 ثانية" loading="lazy"><i class="hl"></i></span>
+            <span class="sl s3"><img src="assets/platform-smc.jpg" alt="مثال: إشارة شراء من مدرسة الأموال الذكية SMC على البيتكوين" loading="lazy"><i class="hl3"></i></span>
             <b class="sl-tag t1">📡 القائمة الآن · Active signals</b>
             <b class="sl-tag t2">🏫 إشارات المدارس · School signals</b>
+            <b class="sl-tag t3">🧠 مثال: إشارة الأموال الذكية · SMC signal</b>
           </a>
-          <p class="scan-cap">📡 إشارات مدارس التحليل (ICT · SMC · الكلاسيكي · الرقمي) من الفحص التلقائي كل 20 ثانية — مباشرة على شارت المنصة · <a href="platform/?join=1">جرّبها مجاناً ↗</a></p>
+          <p class="scan-cap">📡 إشارات مدارس التحليل (ICT · الأموال الذكية SMC · الكلاسيكي · الرقمي) مع الدخول والأهداف والوقف على الشارت من الفحص التلقائي كل 20 ثانية — مباشرة على شارت المنصة · <a href="platform/?join=1">جرّبها مجاناً ↗</a></p>
         </div>
       </div>
     </div>
