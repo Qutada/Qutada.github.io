@@ -41,6 +41,11 @@ let SIGS = null;
 const sigs = () => getJSON('https://raw.githubusercontent.com/Qutada/Qutada.github.io/data/signals.json', 'aafx_sigs', 120000).then(d => SIGS = d).catch(() => null);
 // 🔒 الإشارات للمسجّلين فقط: التسجيل المجاني في المنصة (نفس الموقع) يُحفظ في aafx_promo · signals for registered users only
 const isReg = () => { try { const p = JSON.parse(localStorage.getItem('aafx_promo') || 'null'); return !!(p && p.reg); } catch (e) { return false; } };
+// 👀 غير المسجّل: إشارة واحدة (الأحدث) لكل أصل لمدة 3 أيام من أول زيارة، ثم يُطلب التسجيل · guests: 1 signal per asset for 3 days, then sign-up
+const GUEST_DAYS = 3;
+const guestStart = () => { try { let t = +localStorage.getItem('aafx_site_first'); if (!t) { t = Date.now(); localStorage.setItem('aafx_site_first', String(t)); } return t; } catch (e) { return Date.now(); } };
+const guestOk = () => Date.now() - guestStart() < GUEST_DAYS * 864e5;
+const guestLeft = () => Math.max(1, Math.ceil((GUEST_DAYS * 864e5 - (Date.now() - guestStart())) / 864e5));
 const TFL = { '15m': 'M15', '30m': 'M30', '1h': 'H1', '4h': 'H4', '1d': 'D1' }, TFR = { '15m': 1, '30m': 2, '1h': 3, '4h': 4, '1d': 5 };
 const ago = t => { const m = Math.max(0, Math.round((Date.now() - t) / 60000)); return m < 60 ? 'منذ ' + m + ' د' : m < 1440 ? 'منذ ' + Math.floor(m / 60) + ' س' : 'منذ ' + Math.floor(m / 1440) + ' يوم'; };
 const cal = () => getJSON(BOT + '?cal=week', 'aafx_cal', 120000).then(d => CAL = (d && d.ev) || []);
@@ -149,7 +154,11 @@ function renderSummary(el) {
       const src = (lbl, o) => `<em class="${avg(o) > 0 ? 'up' : avg(o) < 0 ? 'dn' : 'mid'}">${lbl}: <bdi dir="ltr">${o.n ? sg(avg(o)) : '—'}</bdi>${o.n ? ' (' + o.n + ')' : ''}</em>`;
       const SA = SIGS && SIGS.assets && SIGS.assets[k];
       const LL = SA ? (SA.tfs ? Object.values(SA.tfs) : (SA.last ? [SA.last] : [])).sort((x, y) => y.t - x.t || (TFR[y.tf] || 0) - (TFR[x.tf] || 0)) : [];
-      const sgl = !isReg() ? `<div class="fc-sigs"><a class="fc-sig fc-lock" href="platform/?join=1" target="_blank" rel="noopener">🔒 إشارات المدارس على كل الفريمات متاحة للمسجّلين فقط — <b>سجّل مجاناً ↗</b></a></div>` : LL.length ? `<div class="fc-sigs">${LL.map((L, i) => `<span class="fc-sig ${L.k === 'buy' ? 'b' : 's'}">📡 ${i ? '' : 'آخر إشارة: '}<b>${L.k === 'buy' ? '🟢 شراء' : '🔴 بيع'}</b> · <b>${TFL[L.tf] || L.tf}</b> · ${String(L.sn).split(' · ')[0]} · <bdi dir="ltr">${fmt(L.e2)} – ${fmt(L.e1)}</bdi> · 🛑 <bdi dir="ltr">${fmt(L.sl)}</bdi> · 🎯 <bdi dir="ltr">${fmt(L.tps[0])}</bdi> · <small>${ago(L.t)}</small></span>`).join('')}</div>` : '';
+      const reg = isReg(), LS2 = reg ? LL : LL.slice(0, 1);
+      const sigLine = (L, i) => `<span class="fc-sig ${L.k === 'buy' ? 'b' : 's'}">📡 ${i ? '' : 'آخر إشارة: '}<b>${L.k === 'buy' ? '🟢 شراء' : '🔴 بيع'}</b> · <b>${TFL[L.tf] || L.tf}</b> · ${String(L.sn).split(' · ')[0]} · <bdi dir="ltr">${fmt(L.e2)} – ${fmt(L.e1)}</bdi> · 🛑 <bdi dir="ltr">${fmt(L.sl)}</bdi> · 🎯 <bdi dir="ltr">${fmt(L.tps[0])}</bdi> · <small>${ago(L.t)}</small></span>`;
+      const lock = txt => `<a class="fc-sig fc-lock" href="platform/?join=1" target="_blank" rel="noopener">🔒 ${txt} — <b>سجّل مجاناً ↗</b></a>`;
+      const sgl = !reg && !guestOk() ? `<div class="fc-sigs">${lock('انتهت فترة المعاينة المجانية (3 أيام) — إشارات المدارس على كل الفريمات للمسجّلين فقط')}</div>`
+        : LL.length ? `<div class="fc-sigs">${LS2.map(sigLine).join('')}${!reg && LL.length > 1 ? lock(`${LL.length - 1} إشارة أخرى على فريمات أخرى للمسجّلين · معاينة مجانية: متبقٍّ ${({ 1: 'يوم واحد', 2: 'يومان' })[guestLeft()] || guestLeft() + ' أيام'}`) : ''}</div>` : '';
       const op = D.open ? `<small class="fc-open">⏳ صفقة ${D.open.side === 'b' ? 'شراء' : 'بيع'} جارية <bdi dir="ltr">${sg(D.open.pp)} Pips</bdi></small>` : '';
       return `<div class="fc-srow"><span class="fc-sa">${A.ic} ${A.ar}<small>${k}</small></span><span class="fc-sd ${d[1]}">${d[0]}</span><span class="fc-stf">${chips}</span>
         <span class="fc-sw"><b class="${av > 0 ? 'up' : av < 0 ? 'dn' : 'mid'}"><bdi dir="ltr">${n ? sg(av) + ' Pips' : '—'}</bdi></b><span class="fc-src">${src('📋 المراقبة', D.wl)}${src('🤖 البوت', D.ea)}</span>${op}</span>${sgl}</div>`; }).join('')}</div>
@@ -159,7 +168,7 @@ function renderSummary(el) {
 
 window.AAFXFeed = { feed, cal, renderAnalysis, renderNews, renderTrades, renderSummary,
   async boot(o) {
-    try { await Promise.all([feed(), o.news ? cal().catch(() => {}) : null, o.summary && isReg() ? sigs() : null]); } catch (e) { Object.values(o).forEach(id => { const el = $(id); if (el) el.innerHTML = '<div class="fcard fc-empty">تعذّر الاتصال ببوت الإدارة الآن — حاول بعد قليل</div>'; }); return; }
+    try { await Promise.all([feed(), o.news ? cal().catch(() => {}) : null, o.summary && (isReg() || guestOk()) ? sigs() : null]); } catch (e) { Object.values(o).forEach(id => { const el = $(id); if (el) el.innerHTML = '<div class="fcard fc-empty">تعذّر الاتصال ببوت الإدارة الآن — حاول بعد قليل</div>'; }); return; }
     if (o.analysis && $(o.analysis)) renderAnalysis($(o.analysis));
     if (o.news && $(o.news)) renderNews($(o.news), o.impact && $(o.impact));
     if (o.trades && $(o.trades)) renderTrades($(o.trades));
