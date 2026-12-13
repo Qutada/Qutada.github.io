@@ -546,3 +546,6 @@ section[id], .pro-sec .sec { scroll-margin-top: 90px; }
 
 .fc-sigs { grid-column: 1 / -1; display: grid; gap: 4px; }
 .fc-sigs .fc-sig { grid-column: auto; }
+
+.fc-lock { display: block; text-align: center; border-inline-start-color: var(--gold) !important; color: var(--gold-light) !important; text-decoration: none; }
+.fc-lock:hover { background: rgba(220,185,97,.1); }
