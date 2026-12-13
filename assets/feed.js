@@ -130,13 +130,21 @@ function renderTrades(el) {
      <div class="tc-meta"><span class="tc-badge">+${x.pips} Pips · ${esc(ST[x.st] || x.lbl || '')}</span><b>${A.ic} ${esc(A.ar)} · ${x.dir === 'SELL' ? 'بيع' : 'شراء'} · ${esc(x.tf || '')}</b><small>${dayStr(x.t)} · ${tz(x.t, 'Europe/Berlin').s} برلين</small></div></a>`; }).join('');
 }
 function renderSummary(el) {
-  const ana = (FEED && FEED.ana) || {}, wins = (FEED && FEED.wins) || {};
-  const tot = ORDER.reduce((s, k) => s + (wins[k] || 0), 0);
-  el.innerHTML = `<div class="fcard">${head('🧾 ملخص صفقات اليوم', dayStr(Date.now()) + ' · خلاصة التحليل على فريمات متعددة')}
-   <div class="fc-total"><b>${tot}</b><span>صفقة رابحة اليوم على أصول الموقع</span></div>
-   <div class="fc-sum">${ORDER.map(k => { const a = ana[k], A = AS[k], d = a ? dir(a.final) : ['—', 'mid'];
+  const ana = (FEED && FEED.ana) || {}, day = (FEED && FEED.day) || {};
+  const sg = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(Math.round(v * 10) / 10);
+  const avg = o => o && o.n ? o.pp / o.n : 0;
+  let N = 0, P = 0; ORDER.forEach(k => { const d = day[k]; if (!d) return; ['wl', 'ea'].forEach(x => { N += d[x].n; P += d[x].pp; }); });
+  const tot = N ? P / N : 0;
+  el.innerHTML = `<div class="fcard">${head('🧾 ملخص صفقات اليوم', dayStr(Date.now()) + ' · حساب ديمو · خلاصة التحليل على فريمات متعددة')}
+   <div class="fc-total"><b class="${tot > 0 ? 'up' : tot < 0 ? 'dn' : 'mid'}" dir="ltr">${sg(tot)} <small>Pips</small></b><span>متوسط نقاط صفقات اليوم · ${N} صفقة (قائمة المراقبة + بوت التداول على حساب ديمو)</span></div>
+   <div class="fc-sum">${ORDER.map(k => { const a = ana[k], A = AS[k], d = a ? dir(a.final) : ['—', 'mid'], D = day[k] || { wl: { n: 0, pp: 0 }, ea: { n: 0, pp: 0 } };
       const chips = a ? Object.keys(a.tf || {}).map(t => `<i class="${a.tf[t] >= 0.15 ? 'up' : a.tf[t] <= -0.15 ? 'dn' : 'mid'}">${t}</i>`).join('') : '';
-      return `<div class="fc-srow"><span class="fc-sa">${A.ic} ${A.ar}<small>${k}</small></span><span class="fc-sd ${d[1]}">${d[0]}</span><span class="fc-stf">${chips}</span><span class="fc-sw"><b>${wins[k] || 0}</b> رابحة</span></div>`; }).join('')}</div>
+      const n = D.wl.n + D.ea.n, av = n ? (D.wl.pp + D.ea.pp) / n : 0;
+      const src = (lbl, o) => `<em class="${avg(o) > 0 ? 'up' : avg(o) < 0 ? 'dn' : 'mid'}">${lbl}: <bdi dir="ltr">${o.n ? sg(avg(o)) : '—'}</bdi>${o.n ? ' (' + o.n + ')' : ''}</em>`;
+      const op = D.open ? `<small class="fc-open">⏳ صفقة ${D.open.side === 'b' ? 'شراء' : 'بيع'} جارية <bdi dir="ltr">${sg(D.open.pp)} Pips</bdi></small>` : '';
+      return `<div class="fc-srow"><span class="fc-sa">${A.ic} ${A.ar}<small>${k}</small></span><span class="fc-sd ${d[1]}">${d[0]}</span><span class="fc-stf">${chips}</span>
+        <span class="fc-sw"><b class="${av > 0 ? 'up' : av < 0 ? 'dn' : 'mid'}"><bdi dir="ltr">${n ? sg(av) + ' Pips' : '—'}</bdi></b><span class="fc-src">${src('📋 المراقبة', D.wl)}${src('🤖 البوت', D.ea)}</span>${op}</span></div>`; }).join('')}</div>
+   <p class="fc-note">متوسط النقاط لكل صفقة من الدخول حتى الإغلاق · قائمة المراقبة: حساب ديمو يدخل تلقائياً على مناطق التحليل ويخرج عند الهدف الأول أو الوقف · البوت: حسابات ديمو بوت التداول</p>
    ${foot}</div>`;
 }
 
