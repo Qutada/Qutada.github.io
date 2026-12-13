@@ -1,4 +1,5 @@
-/* scan.cjs · v1.2 · 2026-12-13
+/* scan.cjs · v1.7 · 2026-12-13 — v1.7: 🟡 Binance مصدر إضافي للبيتكوين والإيثيريوم (نفس شموع المنصة) · v1.6 عطلة نهاية الأسبوع · v1.5 وقف متحرك · v1.4 كل مدرسة على حدة
+   v1.2 · 2026-12-13
    v1.2: ➕ إشارات مؤشر ABS LTF (دخول 1/2 · وقف · أهداف) على فريمات 15m · 1h · 4h — يُفك تشفير المؤشر من حزمة المنصة بمفتاح
          سري في GitHub Secrets (AAFX_PACK_KEY) فلا يظهر كود المؤشر في المستودع · بدون المفتاح تُتخطّى ABS وتبقى المدارس
    v1.1: آخر إشارة لكل فريم أيضاً (tfs) ← إذا وُجدت إشارات على أكثر من فريم للأصل نفسه تُعرض كلها تحته
@@ -27,6 +28,15 @@ async function yahoo(sym, interval, range) {
       j.timestamp.forEach((t, k) => { if ([q.open[k], q.high[k], q.low[k], q.close[k]].every(x => x != null)) out.push({ time: t, open: q.open[k], high: q.high[k], low: q.low[k], close: q.close[k], volume: q.volume[k] || 0 }); });
       return out;
     } catch (e) { if (i === 2) throw e; await new Promise(r => setTimeout(r, 1500 * (i + 1))); }
+  }
+}
+/* 🟡 Binance (data-api.binance.vision — بيانات السوق العامة، نفس مصدر المنصة) */
+const BN = { BTCUSD: 'BTCUSDT', ETHUSD: 'ETHUSDT' }, BN_TF = { '15m': '15m', '30m': '30m', '1h': '1h', '4h': '4h', '1d': '1d' };
+async function binance(sym, iv) {
+  for (const host of ['https://data-api.binance.vision', 'https://api.binance.com']) {
+    try { const r = await fetch(`${host}/api/v3/klines?symbol=${sym}&interval=${iv}&limit=1000`); if (!r.ok) throw new Error('HTTP ' + r.status);
+      const j = await r.json(); return j.map(k => ({ time: Math.floor(k[0] / 1000), open: +k[1], high: +k[2], low: +k[3], close: +k[4], volume: +k[5] })); }
+    catch (e) { if (host.includes('api.binance.com')) throw e; }
   }
 }
 function agg(bars, n, sec) {                                              // 1h → 4h (UTC-aligned)
@@ -115,7 +125,7 @@ function mktClosed(t) { const d = new Date(t), w = d.getUTCDay(), h = d.getUTCHo
 (async () => {
   let prev = {}; try { prev = JSON.parse(fs.readFileSync(OUT, 'utf8')); } catch (e) {}
   const ABS = await absLoad().catch(e => { console.log('ABS load failed: ' + e.message); return null; });
-  const now = Date.now(), res = { v: '1.6', t: now, assets: {} };
+  const now = Date.now(), res = { v: '1.7', t: now, assets: {} };
   for (const [A, [ysym, ar]] of Object.entries(ASSETS)) {
     const P0 = (prev.assets && prev.assets[A]) || {};
     if (!CRYPTO.test(A) && mktClosed(now)) { res.assets[A] = Object.assign({}, P0, { ar, closed: 1 }); console.log(A, 'market closed'); continue; }   // 🔒 عطلة نهاية الأسبوع
@@ -125,25 +135,30 @@ function mktClosed(t) { const d = new Date(t), w = d.getUTCDay(), h = d.getUTCHo
     const tfs = Object.assign({}, P.tfs || {});
     for (const k in tfs) if (now - tfs[k].t > 48 * 36e5 || (/^[^|]+$/.test(k))) delete tfs[k];   // + مفاتيح v1.3 القديمة           // إشارات أقدم من 48 ساعة تُحذف
     for (const [tf, iv, rg, n] of TFS) {
-      let bars; try { bars = agg(await yahoo(ysym, iv, rg), n, 14400); } catch (e) { errs.push(tf + ': ' + e.message); continue; }
-      if (bars.length) px = bars.at(-1).close;
+      const SRC = [['', () => yahoo(ysym, iv, rg).then(x => agg(x, n, 14400))]];
+      if (BN[A]) SRC.push(['|bn', () => binance(BN[A], BN_TF[tf])]);       // 🟡 v1.7 Binance مصدر إضافي للكريبتو (نفس بيانات المنصة)
+      for (const [sx, getB] of SRC) {
+      let bars; try { bars = await getB(); } catch (e) { errs.push(tf + sx + ': ' + e.message); continue; }
+      if (bars.length && !sx) px = bars.at(-1).close;
       const VV = bars.slice(-400), found = scanBars(VV, tf);
       const sOf = q => VV[Math.min(VV.length - 1, Math.max((q.i | 0) + 1, VV.length - 60))].time * 1000;   // بداية الإعداد كما في المنصة
       if (ABS && ABS_TFS.includes(tf)) {                                   // 🎯 ABS LTF
         const a = absSignal(ABS, bars.slice(-400), A, tf);
-        if (a) { const key = `${tf}|abs|${a.k}|${a.sl}`; if (!seen[key]) { seen[key] = { t: now, m: a.sl };
-          tfs[tf + '|abs'] = a; if (!last || a.t > last.t) last = a; } else if (!tfs[tf + '|abs']) tfs[tf + '|abs'] = a; cnt++; }
+        if (a) { if (sx) a.src = 'bn'; const key = `${tf}|abs|${a.k}|${a.sl}${sx}`, kt = tf + '|abs' + sx; if (!seen[key]) { seen[key] = { t: now, m: a.sl };
+          tfs[kt] = a; if (!last || a.t > last.t) last = a; } else if (!tfs[kt]) tfs[kt] = a; cnt++; }
       }
       cnt += found.length;
       for (const f of found) {
-        const key = `${tf}|${f.sid}|${f.k}`, r = seen[key];
+        const key = `${tf}|${f.sid}|${f.k}${sx}`, r = seen[key];
         if (r && now - r.t <= 6 * 36e5 && Math.abs(f.mid - r.m) <= 2 * f.a) { const o = tfs[key]; if (o && !o.s) { o.s = sOf(f.q); delete o.m; } continue; }   // ليست جديدة
         seen[key] = { t: now, m: r6(f.mid) };
         const sig = { t: now, s: sOf(f.q), tf, sid: f.sid, sn: f.sn, k: f.k, e1: r6(f.q.e1), e2: r6(f.q.e2), sl: r6(f.q.sl), tps: f.q.tps.map(r6), rr: Math.round(f.q.rr * 100) / 100, ma: f.q.ma || null };
-        tfs[key] = sig;                                                    // v1.4: كل مدرسة/اتجاه/فريم على حدة
+        if (sx) sig.src = 'bn';
+        tfs[key] = sig;                                                    // v1.4: كل مدرسة/اتجاه/فريم/مصدر على حدة
         if (!last || sig.t > last.t || (sig.t === last.t && TF_RANK[sig.tf] > TF_RANK[last.tf])) last = sig;
       }
-      for (const kk in tfs) if (kk.split('|')[0] === tf) mgSet(tfs[kk], bars, A);
+      for (const kk in tfs) if (kk.split('|')[0] === tf && kk.endsWith('|bn') === !!sx) mgSet(tfs[kk], bars, A);
+      }
     }
     if (last) { const L = Object.values(tfs).find(x => x.t === last.t && x.tf === last.tf && x.sid === last.sid && x.k === last.k); if (L) last = L; }
     res.assets[A] = { ar, px: px != null ? r6(px) : (P.px || null), last, tfs, active: cnt, seen, err: errs.length ? errs : undefined };
