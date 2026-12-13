@@ -1,4 +1,4 @@
-/* ticker.js · v1.0 · 2026-12-13
+/* ticker.js · v1.1 (يتحرك من اليمين لليسار · الضغط على عاجل يطوي/يفتح الشريط) · v1.0 · 2026-12-13
    📰 شريط الأخبار الاقتصادية والعاجلة — في كل صفحات الموقع تحت الشريط العلوي الثابت
    البيانات من بوت الإدارة/الأخبار: ?site=feed (العواجل · نبض الأخبار · نتائج الأخبار وأثرها على الذهب) و ?cal=week (التقويم الاقتصادي)
    يتحدث كل 60 ثانية · العدّ التنازلي للخبر القادم كل ثانية · يتوقف عند مرور الماوس */
@@ -24,14 +24,15 @@
 .tk-next{flex-shrink:0;display:flex;align-items:center;gap:8px;padding:0 14px;border-inline-start:1px solid rgba(220,185,97,.25);background:rgba(220,185,97,.07);white-space:nowrap;text-decoration:none;color:inherit}
 .tk-next b{color:#f4dc96} .tk-next em{font-style:normal;font-family:ui-monospace,monospace;color:#fff;background:#b3122b;border-radius:6px;padding:1px 7px;font-weight:800}
 .tk-vp{flex:1;overflow:hidden;position:relative;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
-.tk-rail{position:absolute;top:0;bottom:0;right:0;display:flex;align-items:center;white-space:nowrap;will-change:transform;animation:tkRun var(--d,80s) linear infinite}
+.tk-rail{position:absolute;top:0;bottom:0;left:0;direction:ltr;display:flex;align-items:center;white-space:nowrap;will-change:transform;animation:tkRun var(--d,80s) linear infinite}
 .tk:hover .tk-rail{animation-play-state:paused}
-@keyframes tkRun{from{transform:translateX(0)}to{transform:translateX(50%)}}
-.tk-it{display:inline-flex;align-items:center;gap:7px;padding:0 18px;border-inline-end:1px solid rgba(220,185,97,.18)}
+@keyframes tkRun{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-it{direction:rtl;display:inline-flex;align-items:center;gap:7px;padding:0 18px;border-inline-end:1px solid rgba(220,185,97,.18)}
 .tk-it .b{font-size:10.5px;font-weight:900;border-radius:5px;padding:1px 6px;letter-spacing:.3px}
 .tk-it .b.brk{background:#e5484d;color:#fff} .tk-it .b.hi{background:#ff8a3d;color:#1a0c04} .tk-it .b.md{background:#e7c26a;color:#1a1408} .tk-it .b.ok{background:#46e0a8;color:#06140e} .tk-it .b.pl{background:#2b6cb0;color:#fff}
 .tk-it small{color:#b3a98f;font-size:11px} .tk-it .up{color:#46e0a8;font-weight:800} .tk-it .dn{color:#ff6b6b;font-weight:800} .tk-it bdi{font-family:ui-monospace,monospace}
-.tk-x{flex-shrink:0;background:none;border:0;color:#8f866f;cursor:pointer;padding:0 10px;font-size:13px} .tk-x:hover{color:#fff}
+.tk-lbl{cursor:pointer;border:0;font:inherit;font-weight:900} .tk-lbl small{font-size:10px;opacity:.8;font-weight:600}
+.tk.col{left:auto;right:0;width:auto;border-bottom-left-radius:10px;border-inline-start:1px solid rgba(220,185,97,.35)} .tk.col .tk-vp{display:none}
 body.tk-on{padding-top:40px} body.tk-on .hero,body.tk-on .page-header{scroll-margin-top:150px}
 @media(max-width:700px){.tk{height:34px;font-size:12px}.tk-next{display:none}.tk-lbl{padding:0 10px 0 8px}body.tk-on{padding-top:34px}}
 `;
@@ -69,13 +70,14 @@ body.tk-on{padding-top:40px} body.tk-on .hero,body.tk-on .page-header{scroll-mar
     draw();
   }
   function boot() {
-    try { if (+localStorage.getItem('aafx_tk_hide') > Date.now()) return; } catch (e) {}
     const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
     el = document.createElement('div'); el.className = 'tk'; el.setAttribute('role', 'marquee');
-    el.innerHTML = `<a class="tk-lbl" href="news.html"><i></i>عاجل · LIVE</a><a class="tk-next" href="news.html"></a><div class="tk-vp"><div class="tk-rail"></div></div><button class="tk-x" title="إخفاء لمدة ساعة" aria-label="إخفاء">✕</button>`;
+    el.innerHTML = `<button class="tk-lbl" type="button" title="إخفاء/إظهار شريط الأخبار · Toggle"><i></i>عاجل · LIVE <small>▾</small></button><a class="tk-next" href="news.html"></a><div class="tk-vp"><div class="tk-rail"></div></div>`;
     document.body.appendChild(el); document.body.classList.add('tk-on'); place();
     addEventListener('resize', place); setTimeout(place, 600);
-    el.querySelector('.tk-x').addEventListener('click', () => { el.remove(); document.body.classList.remove('tk-on'); try { localStorage.setItem('aafx_tk_hide', String(Date.now() + 36e5)); } catch (e) {} });
+    const lbl = el.querySelector('.tk-lbl'), setCol = c => { el.classList.toggle('col', c); lbl.querySelector('small').textContent = c ? '▸' : '▾'; try { localStorage.setItem('aafx_tk_col', c ? '1' : ''); } catch (e) {} };
+    try { if (localStorage.getItem('aafx_tk_col') === '1') setCol(true); } catch (e) {}
+    lbl.addEventListener('click', () => setCol(!el.classList.contains('col')));   // الضغط على «عاجل · LIVE» يطوي الشريط ويُبقي «القادم» والوقت · ضغطة أخرى تعيده
     el.querySelector('.tk-rail').innerHTML = '<span class="tk-it">⏳ جاري جلب الأخبار من بوت الأخبار...</span>';
     load(); setInterval(() => { try { sessionStorage.removeItem('aafx_feed'); } catch (e) {} load(); }, 60000); setInterval(tickNext, 1000);
   }
