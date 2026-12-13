@@ -5,18 +5,20 @@
   <meta name="theme-color" content="#000000">
   <link rel="icon" href="logo.png">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>المنصة والجداول | Abu Ayoub FX</title>
+  <title>المنصة وقائمة المراقبة | Abu Ayoub FX</title>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/site.css?v=3">
+  <link rel="stylesheet" href="assets/site.css?v=4">
   <style>
     /* Watermark Chart Section */
     .chart-wm-section {
       position: relative;
       isolation: isolate;
-      background: linear-gradient(rgba(10,12,16,0.91), rgba(10,12,16,0.91)), url('assets/bg-watermark.jpg') center/cover fixed;
+      background: #000;
       border-top: 1px solid var(--panel-border);
       border-bottom: 1px solid var(--panel-border);
     }
+    .chart-wm-section::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+      background: url('assets/logo.png') center/min(560px,70vw) no-repeat; opacity: .07; }
   </style>
 </head>
 <body>
@@ -30,7 +32,7 @@
       <ul class="nav-links">
         <li><a href="index.html">🏠 الرئيسية<span class="en"> · Home</span></a></li>
         <li><a href="pricing.html">💎 الاشتراكات<span class="en"> · Plans</span></a></li>
-        <li><a href="tables.html" class="active">📊 المنصة والجداول<span class="en"> · Tools</span></a></li>
+        <li><a href="tables.html" class="active">📊 المنصة وقائمة المراقبة والفحص<span class="en"> · Watchlist</span></a></li>
         <li><a href="news.html">📰 الأخبار<span class="en"> · News</span></a></li>
         <li><a href="academy.html">🎓 الأكاديمية<span class="en"> · Academy</span></a></li>
         <li><a href="trades.html">📈 الصفقات<span class="en"> · Trades</span></a></li>
@@ -137,19 +139,19 @@
     <div class="container">
       <div class="split">
         <div>
-          <div class="eyebrow">وحدة الإشارات والجداول</div>
-          <h2 class="section-title">الجداول التي ترى السوق<br><em>من زوايا متعددة.</em></h2>
-          <p class="section-copy" style="text-align:right">جداول واضحة لكل زوج وفريم، ومتابعة اتجاه الإشارة وحالة السوق والصفقة، مع خيارات مراقبة أو تداول يدوي أو تنفيذ آلي.</p>
+          <div class="eyebrow">قائمة المراقبة والفحص · Watchlist &amp; Scanner</div>
+          <h2 class="section-title">قائمة المراقبة والفحص<br><em>التي ترى السوق من زوايا متعددة.</em></h2>
+          <p class="section-copy" style="text-align:right">قوائم المراقبة والفحص التي تبحث لك عن فرص دخول السوق على أسواق مختلفة ومن وجهات نظر محسوبة — فحص دقيق ومتأنٍّ لكل إطار زمني وأصل.</p>
           <ul class="feature-list">
             <li><span class="num">01</span><span><b>اختيار الزوج والفريم:</b> الذهب، الفضة، الناسداك، الداوجونز، النفط، البيتكوين والإيثيريوم.</span></li>
             <li><span class="num">02</span><span><b>إعداد اللوت لكل فريم:</b> تخصيص إدارة المخاطر وتأمين الأرباح.</span></li>
             <li><span class="num">03</span><span><b>عرض نقاط وأداء الصفقات:</b> متابعة الأرباح وحالة الاتجاه لحظياً.</span></li>
             <li><span class="num">04</span><span><b>ربط مباشر مع MT5:</b> إرسال الأوامر والتداول اليدوي مباشرة من الشارت.</span></li>
           </ul>
-          <a class="button primary" style="margin-top:20px" href="pricing.html">طلب تفعيل الجداول ↗</a>
+          <a class="button primary" style="margin-top:20px" href="pricing.html">قائمة الفحص والمراقبة ↗</a>
         </div>
         <div class="preview-box">
-          <img src="assets/bot/update.jpg" alt="لوحة الجداول وإشارات التداول">
+          <img src="assets/bot/update.jpg" alt="قائمة المراقبة وإشارات التداول">
         </div>
       </div>
     </div>

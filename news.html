@@ -7,7 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>الأخبار والتحليلات | Abu Ayoub FX</title>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/site.css?v=3">
+  <link rel="stylesheet" href="assets/site.css?v=4">
 </head>
 <body>
 
@@ -20,7 +20,7 @@
       <ul class="nav-links">
         <li><a href="index.html">🏠 الرئيسية<span class="en"> · Home</span></a></li>
         <li><a href="pricing.html">💎 الاشتراكات<span class="en"> · Plans</span></a></li>
-        <li><a href="tables.html">📊 المنصة والجداول<span class="en"> · Tools</span></a></li>
+        <li><a href="tables.html">📊 المنصة وقائمة المراقبة والفحص<span class="en"> · Watchlist</span></a></li>
         <li><a href="news.html" class="active">📰 الأخبار<span class="en"> · News</span></a></li>
         <li><a href="academy.html">🎓 الأكاديمية<span class="en"> · Academy</span></a></li>
         <li><a href="trades.html">📈 الصفقات<span class="en"> · Trades</span></a></li>
@@ -31,7 +31,7 @@
 
   <div class="page-header container">
     <div class="eyebrow">الأخبار والتحليلات</div>
-    <h1 class="page-title">السوق لا ينتظر<br><em>خليك مستعد قبل الخبر.</em></h1>
+    <h1 class="page-title">الأسواق لا تنام<br><em>اعرف كيف تغتنم أوقات الأخبار لتنمّي استثماراتك.</em></h1>
     <p class="page-copy">تقويم اقتصادي حي، أثر الفيدرالي عبر CME FedWatch، وتحليلات مجانية يومية متعددة الفريمات — كلها في مكان واحد.</p>
   </div>
 
@@ -54,16 +54,22 @@
           <div class="nc-foot"><span>Powered by Abu Ayoub FX NewsBot</span><span>Europe/Berlin</span></div>
         </div>
         <div>
-          <div class="eyebrow">تقارير ومواعيد الأخبار</div>
-          <h2 class="section-title">خليك مستعد<br><em>قبل صدور الخبر.</em></h2>
-          <ul class="feature-list">
-            <li><span class="num">✓</span><span><b>متابعة الأحداث الاقتصادية:</b> تحديث حي من المصدر الرسمي.</span></li>
-            <li><span class="num">✓</span><span><b>إشعار استباقي قبل الخبر:</b> تنبيه يسبق الموعد للتأمين أو إغلاق الصفقات.</span></li>
-            <li><span class="num">✓</span><span><b>تحليل أثر الخبر:</b> قراءة استباقية للاتجاه المعتاد على الذهب والدولار.</span></li>
-            <li><span class="num">✓</span><span><b>اضغط على أي خبر</b> لعرض تفاصيله الكاملة وتأثيره المتوقع.</span></li>
-          </ul>
+          <div class="eyebrow">بطاقة تحديث الخبر · News update</div>
+          <div id="newsCards" class="fc-stack"><div class="fcard fc-empty">⏳ جاري جلب آخر الأخبار من بوت الأخبار...</div></div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- News impact follow-up -->
+  <section style="padding-top: 10px;">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">بطاقة متابعة أثر الخبر · News impact</div>
+        <h2 class="section-title">كيف تحرّك الذهب<br><em>بعد صدور الخبر.</em></h2>
+        <p class="section-copy">يسجّل بوت الإدارة سعر الذهب لحظة صدور كل خبر قوي، ثم بعد 15 دقيقة وبعد ساعة — لتعرف حجم الحركة بالـ Pips.</p>
+      </div>
+      <div id="newsImpact" class="fc-grid"><div class="fcard fc-empty">⏳ جاري الجلب...</div></div>
     </div>
   </section>
 
@@ -77,26 +83,7 @@
       </div>
 
       <div class="split">
-        <div class="analysis-panel">
-          <div class="analysis-asset">
-            <div class="aa-icon" id="aaIcon">XAU</div>
-            <div>
-              <h4 id="aaName">الذهب — XAUUSD</h4>
-              <small id="aaFocus">أصل اليوم المبرمج للتحليل التناوبي</small>
-            </div>
-          </div>
-          <ul class="tf-list">
-            <li><span class="tf-name">إطار 1 أسبوع (W1)</span><span class="tf-val" id="tfW1">الاتجاه العام</span></li>
-            <li><span class="tf-name">إطار 1 يوم (D1)</span><span class="tf-val" id="tfD1">السيولة اليومية</span></li>
-            <li><span class="tf-name">إطار 4 ساعات (H4)</span><span class="tf-val" id="tfH4">بنية السوق</span></li>
-            <li><span class="tf-name">إطار 1 ساعة (H1)</span><span class="tf-val" id="tfH1">مناطق الدخول</span></li>
-            <li><span class="tf-name">إطار 15 دقيقة (M15)</span><span class="tf-val" id="tfM15">التأكيد والتوقيت</span></li>
-          </ul>
-          <div class="fed-box">
-            <h4>🏛 أداة تتبع الفائدة — CME FedWatch</h4>
-            <p id="fedSummary">توقعات الفيدرالي: تثبيت الفائدة مع ترجيح مسار التهدئة — يدعم استقرار أصول الملاذ الآمن.</p>
-          </div>
-        </div>
+        <div id="anaCard"><div class="fcard fc-empty">⏳ جاري جلب تحليل اليوم من بوت الإدارة...</div></div>
         <div>
           <h3 style="font-size:26px;font-weight:800;margin-bottom:14px;color:var(--gold-light)">كيف يعمل التحليل التناوبي؟</h3>
           <p style="color:var(--muted);font-size:14px;line-height:1.9;margin-bottom:18px">
@@ -160,7 +147,7 @@
 /* ───────── التقويم الاقتصادي الحي 🗓 ───────── */
 const FEED = 'https://nfs.faireconomy.media/ff_calendar_thisweek.json';
 const IMP = { High: '#FF4D4D', Medium: '#FF9F43', Low: '#F2C94C', Holiday: '#C9A2FF' };
-const DICT = {
+window.DICT = {
   'Non-Farm Employment Change':'الوظائف غير الزراعية','Unemployment Rate':'معدل البطالة',
   'Unemployment Claims':'طلبات إعانة البطالة','CPI y/y':'مؤشر أسعار المستهلك السنوي',
   'CPI m/m':'مؤشر أسعار المستهلك الشهري','Core CPI m/m':'مؤشر أسعار المستهلك الأساسي الشهري',
@@ -273,21 +260,8 @@ async function loadCal() {
 loadCal();
 setInterval(loadCal, 120000);
 
-/* ───────── التحليل التناوبي اليومي ───────── */
-const ASSETS = [
-  { key:'XAU', name:'الذهب — XAUUSD', focus:'مستويات السيولة ومناطق الطلب والعرض.' },
-  { key:'SLV', name:'الفضة — XAGUSD', focus:'حركة المعادن الثمينة والارتباط بالذهب.' },
-  { key:'BTC', name:'البيتكوين — BTCUSD', focus:'حركة السيولة الرقمية ومستويات الاختراق.' },
-  { key:'ETH', name:'الإيثيريوم — ETHUSD', focus:'العقود الذكية واتجاهات السوق الرقمي.' },
-  { key:'YM',  name:'داو جونز — US30s', focus:'الأسهم القيادية والمؤشرات الصناعية.' },
-  { key:'NQ',  name:'ناسداك — US100s', focus:'أداء أسهم التكنولوجيا وعوائد السندات.' },
-  { key:'OIL', name:'النفط — USOILs', focus:'بيانات المخزونات والتوترات الجيوسياسية.' }
-];
-const dayIdx = Math.floor(Date.now() / 86400000) % ASSETS.length;
-const a = ASSETS[dayIdx];
-document.getElementById('aaIcon').textContent = a.key;
-document.getElementById('aaName').textContent = a.name;
-document.getElementById('aaFocus').textContent = a.focus;
 </script>
+<script src="assets/feed.js?v=1"></script>
+<script>AAFXFeed.boot({ news: '#newsCards', impact: '#newsImpact', analysis: '#anaCard' });</script>
 </body>
 </html>

@@ -1,0 +1,151 @@
+/* ===================================================================
+   feed.js · v1.0 · 2026-12-13
+   Live cards from the ABU AYOUB FX management bot (?site=feed) and the
+   economic calendar (?cal=week): news update · news impact · daily
+   multi-timeframe analysis (rotating) · winning trade updates · day summary
+   =================================================================== */
+(() => {
+const BOT = 'https://script.google.com/macros/s/AKfycbzKmNdppq-e_VoHG47yG-zosu6m7g4_jSLLf4F1DcNI3QAYh0z00bs8GatwuMchN-a7/exec';
+const AS = {
+  XAUUSD: { ar: 'الذهب', ic: '🥇', pip: 0.1 }, XAGUSD: { ar: 'الفضة', ic: '🥈', pip: 0.01 }, BTCUSD: { ar: 'البيتكوين', ic: '₿', pip: 10 },
+  ETHUSD: { ar: 'الإيثيريوم', ic: 'Ξ', pip: 1 }, US30: { ar: 'داو جونز', ic: '🏛', pip: 1 }, NAS100: { ar: 'ناسداك 100', ic: '💻', pip: 1 }, USOIL: { ar: 'النفط WTI', ic: '🛢', pip: 0.01 }
+};
+const ORDER = Object.keys(AS);
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const img = id => 'https://lh3.googleusercontent.com/d/' + id + '=w1400';
+const imgAlt = id => 'https://drive.google.com/thumbnail?id=' + id + '&sz=w1400';
+const fmt = (v, ref) => { const n = Number(v); if (!isFinite(n)) return '—'; const d = Math.abs(ref || n) >= 1000 ? 2 : Math.abs(ref || n) >= 10 ? 2 : 4; return n.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }); };
+
+/* times: Berlin first, then Syria/Saudi (one cell while equal), UAE · 24h + period label */
+function period(h, m) { const x = h * 60 + m; return x >= 1 && x <= 90 ? 'بعد منتصف الليل' : x <= 719 ? 'صباحاً' : x <= 875 ? 'ظهراً' : x <= 1080 ? 'عصراً' : 'مساءً'; }
+function tz(t, zone) { const p = new Intl.DateTimeFormat('en-GB', { timeZone: zone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date(t)); const h = +p.find(x => x.type === 'hour').value, m = +p.find(x => x.type === 'minute').value; return { s: String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0'), p: period(h, m) }; }
+function times(t) {
+  const b = tz(t, 'Europe/Berlin'), sy = tz(t, 'Asia/Damascus'), sa = tz(t, 'Asia/Riyadh'), ae = tz(t, 'Asia/Dubai');
+  const cell = (f, n, x) => `<span class="fc-time"><small>${f} ${n}</small><b>${x.s}</b><i>(${x.p})</i></span>`;
+  return `<div class="fc-times">${cell('🇩🇪', 'برلين', b)}${sy.s === sa.s ? cell('🇸🇾🇸🇦', 'سوريا · السعودية', sy) : cell('🇸🇾', 'سوريا', sy) + cell('🇸🇦', 'السعودية', sa)}${cell('🇦🇪', 'الإمارات', ae)}</div>`;
+}
+const dayStr = t => new Intl.DateTimeFormat('ar', { timeZone: 'Europe/Berlin', weekday: 'long', day: 'numeric', month: 'long' }).format(new Date(t));
+const head = (title, sub) => `<div class="fc-head"><img src="assets/logo.png" alt=""><div><b>${title}</b><small>${sub}</small></div><span class="fc-brand">ABU AYOUB FX</span></div>`;
+const foot = '<div class="fc-foot">تحليل تعليمي وليس توصية · التداول ينطوي على مخاطر عالية · t.me/Abu_Ayoub_Trading_Strategy_Tutor</div>';
+
+let FEED = null, CAL = null;
+async function getJSON(u, key, ttl) {
+  try { const c = JSON.parse(sessionStorage.getItem(key) || 'null'); if (c && Date.now() - c.t < ttl) return c.d; } catch (e) {}
+  const r = await fetch(u); if (!r.ok) throw new Error(r.status); const d = await r.json();
+  try { sessionStorage.setItem(key, JSON.stringify({ t: Date.now(), d })); } catch (e) {}
+  return d;
+}
+const feed = () => getJSON(BOT + '?site=feed', 'aafx_feed', 60000).then(d => FEED = d);
+const cal = () => getJSON(BOT + '?cal=week', 'aafx_cal', 120000).then(d => CAL = (d && d.ev) || []);
+
+/* ---------- direction helpers ---------- */
+function dir(v) { v = Number(v) || 0; return v >= 0.15 ? ['صاعد · شراء مرجّح', 'up'] : v <= -0.15 ? ['هابط · بيع مرجّح', 'dn'] : ['محايد / تذبذب', 'mid']; }
+const pct = v => (v >= 0 ? '+' : '−') + Math.abs(Math.round(v * 100)) + '%';
+const TFN = { MN: 'شهري', W1: 'أسبوعي', D1: 'يومي', H4: '4 ساعات', H1: 'ساعة', M30: '30 دقيقة', M15: '15 دقيقة' };
+
+/* ---------- 📊 analysis card (daily rotation) ---------- */
+function anaCard(sym, a) {
+  const A = AS[sym], d = dir(a.final), px = Number(a.price) || 0;
+  const tfs = Object.keys(a.tf || {}).map(k => { const v = a.tf[k], w = Math.min(100, Math.abs(v) * 100); return `<div class="fc-tf"><span>${TFN[k] || k}<small>${k}</small></span><div class="fc-bar"><i class="${v >= 0 ? 'up' : 'dn'}" style="width:${Math.max(4, w)}%"></i></div><b class="${v >= 0.15 ? 'up' : v <= -0.15 ? 'dn' : 'mid'}">${pct(v)}</b></div>`; }).join('');
+  const zs = a.zones || [];
+  const near = side => zs.filter(z => z.side === side).sort((x, y) => Math.abs((x.lo + x.hi) / 2 - px) - Math.abs((y.lo + y.hi) / 2 - px))[0];
+  const zb = near('b'), zsell = near('s');
+  const zone = (z, side) => z ? `<div class="fc-zone ${side}"><h5>${side === 'b' ? '🟢 منطقة شراء' : '🔴 منطقة بيع'} <small>${TFN[z.tf] || z.tf}</small></h5>
+     <div class="fc-row"><span>الدخول</span><b>${fmt(z.lo, px)} – ${fmt(z.hi, px)}</b></div>
+     <div class="fc-row"><span>الهدف الأول</span><b>${fmt(z.tp1, px)}</b></div><div class="fc-row"><span>الهدف الثاني</span><b>${fmt(z.tp2, px)}</b></div>
+     <div class="fc-row"><span>وقف الخسارة</span><b class="dn">${fmt(z.sl, px)}</b></div><p>يُفعّل الوقف بإغلاق شمعة ساعة ${side === 'b' ? 'أسفل' : 'أعلى'} المستوى</p></div>` : '';
+  const vmin = /BTC|ETH/.test(sym) ? '0.01' : /US30|NAS/.test(sym) ? '0.1' : '0.01';
+  return `<div class="fcard">${head(A.ic + ' خلاصة التحليل · ' + A.ar + ' <small>' + sym + '</small>', 'تحليل متعدد الفريمات من بوت الإدارة · ' + dayStr(a.t * 1000))}
+    <div class="fc-big ${d[1]}"><span>الاتجاه المرجّح</span><b>${d[0]}</b><em>${pct(a.final)}</em><small>السعر عند التحليل ${fmt(px)}</small></div>
+    <div class="fc-tfs">${tfs}</div>
+    <div class="fc-zones">${zone(zb, 'b')}${zone(zsell, 's')}</div>
+    <div class="fc-mm">الإلتزام بإدارة رأس المال عقد ${vmin} لكل 500$</div>
+    ${times(a.t * 1000)}${foot}</div>`;
+}
+function renderAnalysis(el) {
+  const ana = (FEED && FEED.ana) || {};
+  let i = Math.floor(Date.now() / 86400000) % ORDER.length, sym = ORDER[i];
+  for (let k = 0; k < ORDER.length && !ana[sym]; k++) sym = ORDER[(i + k) % ORDER.length];
+  const draw = s => {
+    el.innerHTML = (ana[s] ? anaCard(s, ana[s]) : '<div class="fcard fc-empty">لا يوجد تحليل محفوظ لهذا الأصل بعد</div>')
+      + `<div class="fc-chips">${ORDER.filter(k => ana[k]).map(k => `<button data-s="${k}" class="${k === s ? 'on' : ''}">${AS[k].ic} ${AS[k].ar}${k === ORDER[i] ? ' · أصل اليوم' : ''}</button>`).join('')}</div>`;
+    el.querySelectorAll('.fc-chips button').forEach(b => b.onclick = () => draw(b.dataset.s));
+  };
+  if (!Object.keys(ana).length) { el.innerHTML = '<div class="fcard fc-empty">تعذّر جلب التحليل الآن — حاول لاحقاً</div>'; return; }
+  draw(sym);
+}
+
+/* ---------- 📰 news update + impact ---------- */
+const DICT = () => (window.DICT || {});
+const tr = t => DICT()[t] || t;
+const num = v => { const m = String(v || '').replace(/,/g, '').match(/-?\d+(\.\d+)?/); return m ? parseFloat(m[0]) * (/K$/i.test(v) ? 1e3 : /M$/i.test(v) ? 1e6 : /B$/i.test(v) ? 1e9 : 1) : null; };
+function verdict(e) {
+  const a = num(e.ac), f = num(e.fc != null && e.fc !== '' ? e.fc : e.pv);
+  if (a == null || f == null || a === f) return a == null ? ['⏳ بانتظار صدور القيمة الفعلية', 'mid'] : ['= مطابق للتوقعات — أثر محدود متوقّع', 'mid'];
+  let good = a > f; if (/unemploy|claims|jobless/i.test(e.title)) good = !good;
+  const cur = e.cur || e.country;
+  if (cur === 'USD') return good ? ['💵 إيجابي للدولار ← ضغط هبوطي معتاد على الذهب', 'dn'] : ['💵 سلبي للدولار ← دعم صعودي معتاد للذهب', 'up'];
+  return good ? ['إيجابي لعملة ' + cur, 'up'] : ['سلبي لعملة ' + cur, 'dn'];
+}
+function newsCard(e, released) {
+  const v = verdict(e);
+  return `<div class="fcard">${head('📰 ' + (released ? 'صدر الآن' : 'الخبر القادم') + ' · ' + esc(e.cur || e.country), 'تحديث الأخبار الاقتصادية · بوت الأخبار')}
+   <h4 class="fc-title">${esc(tr(e.title))}<small>${esc(e.title)}</small></h4>
+   <div class="fc-vals"><div><span>الحالي</span><b class="${v[1]}">${esc(e.ac || '—')}</b></div><div><span>المتوقع</span><b>${esc(e.fc || '—')}</b></div><div><span>السابق</span><b>${esc(e.pv || '—')}</b></div></div>
+   <div class="fc-verdict ${v[1]}">${released ? v[0] : '⏰ ' + countdown(e.t)}</div>
+   ${times(e.t)}${foot}</div>`;
+}
+function countdown(t) { const m = Math.round((t - Date.now()) / 60000); return m <= 0 ? 'يصدر الآن' : m < 60 ? 'بعد ' + m + ' دقيقة' : 'بعد ' + Math.floor(m / 60) + ' س ' + (m % 60) + ' د'; }
+function impactCard(n, gold) {
+  const now = gold ? (gold.bid + gold.ask) / 2 : null, pip = x => x == null ? null : Math.round((x - n.g0) * 100) / 10;
+  const row = (lbl, x) => { const p = pip(x); return `<div class="fc-imp"><span>${lbl}</span><b>${x == null ? '—' : fmt(x)}</b><em class="${p == null ? 'mid' : p >= 0 ? 'up' : 'dn'}">${p == null ? 'بانتظار الوقت' : (p >= 0 ? '▲ +' : '▼ ') + p + ' Pips'}</em></div>`; };
+  return `<div class="fcard">${head('📈 متابعة أثر الخبر على الذهب', esc(tr(n.title)) + ' · ' + esc(n.cur))}
+   <div class="fc-imps"><div class="fc-imp"><span>لحظة الصدور</span><b>${fmt(n.g0)}</b><em class="mid">نقطة المرجع</em></div>${row('بعد 15 دقيقة', n.g15)}${row('بعد ساعة', n.g60)}${row('الآن', now)}</div>
+   <div class="fc-verdict ${verdict(n)[1]}">${verdict(n)[0]}</div>
+   <p class="fc-note">الأسعار من ${'XS Fintech'} · كل 1.00 على الذهب = 10 Pips</p>${times(n.t)}${foot}</div>`;
+}
+function renderNews(el, impEl) {
+  const N = ((FEED && FEED.news) || []).slice().sort((a, b) => b.t - a.t);
+  const now = Date.now(), ev = (CAL || []).filter(e => e.imp === 'High');
+  const lastRel = ev.filter(e => e.t <= now).sort((a, b) => b.t - a.t)[0], next = ev.filter(e => e.t > now).sort((a, b) => a.t - b.t)[0];
+  const rel = N[0] && (!lastRel || N[0].t >= lastRel.t) ? Object.assign({}, lastRel && lastRel.t === N[0].t ? lastRel : {}, N[0]) : lastRel;
+  let h = '';
+  if (rel) h += newsCard(rel, true);
+  if (next) h += newsCard(next, false);
+  el.innerHTML = h || '<div class="fcard fc-empty">لا توجد أخبار قوية هذا الأسبوع حتى الآن</div>';
+  if (impEl) impEl.innerHTML = N.length ? N.slice(0, 3).map(n => impactCard(n, FEED.gold)).join('') : '<div class="fcard fc-empty">📈 تظهر هنا متابعة أثر كل خبر قوي على الذهب (لحظة الصدور · بعد 15 دقيقة · بعد ساعة) فور صدوره</div>';
+}
+
+/* ---------- 🏆 winning trades + day summary ---------- */
+const ST = { tp1: 'تحقق الهدف الأول', tp2: 'تحقق الهدف الثاني', tp3: 'تحققت الأهداف الثلاثة', tp3h: 'تحقق الهدف الثالث', part: 'جني جزء من الأرباح', sec: 'تأمين الصفقة', close_win: 'إغلاق بربح' };
+const symKey = s => { s = String(s || '').toUpperCase(); return /XAU|GOLD/.test(s) ? 'XAUUSD' : /XAG/.test(s) ? 'XAGUSD' : /BTC/.test(s) ? 'BTCUSD' : /ETH/.test(s) ? 'ETHUSD' : /US30|DJ/.test(s) ? 'US30' : /NAS|US100|USTEC/.test(s) ? 'NAS100' : /OIL|WTI/.test(s) ? 'USOIL' : s; };
+function renderTrades(el) {
+  const T = (FEED && FEED.trades) || [];
+  if (!T.length) { el.innerHTML = '<div class="fcard fc-empty">🏆 تظهر هنا بطاقات تحديث الصفقات الرابحة فور تحققها (الأهداف · جني الأرباح · التأمين)</div>'; return; }
+  const seen = {}, first = [], rest = [];                       // أصول مختلفة أولاً
+  T.forEach(x => { const k = symKey(x.sym); (seen[k] ? rest : first).push(x); seen[k] = 1; });
+  el.innerHTML = first.concat(rest).slice(0, 9).map(x => { const k = symKey(x.sym), A = AS[k] || { ar: x.sym, ic: '📈' };
+    return `<a class="tcard" href="${img(x.img)}" target="_blank" rel="noopener"><img loading="lazy" src="${img(x.img)}" onerror="this.onerror=null;this.src='${imgAlt(x.img)}'" alt="${esc(A.ar)}">
+     <div class="tc-meta"><span class="tc-badge">+${x.pips} Pips · ${esc(ST[x.st] || x.lbl || '')}</span><b>${A.ic} ${esc(A.ar)} · ${x.dir === 'SELL' ? 'بيع' : 'شراء'} · ${esc(x.tf || '')}</b><small>${dayStr(x.t)} · ${tz(x.t, 'Europe/Berlin').s} برلين</small></div></a>`; }).join('');
+}
+function renderSummary(el) {
+  const ana = (FEED && FEED.ana) || {}, wins = (FEED && FEED.wins) || {};
+  const tot = ORDER.reduce((s, k) => s + (wins[k] || 0), 0);
+  el.innerHTML = `<div class="fcard">${head('🧾 ملخص صفقات اليوم', dayStr(Date.now()) + ' · خلاصة التحليل على فريمات متعددة')}
+   <div class="fc-total"><b>${tot}</b><span>صفقة رابحة اليوم على أصول الموقع</span></div>
+   <div class="fc-sum">${ORDER.map(k => { const a = ana[k], A = AS[k], d = a ? dir(a.final) : ['—', 'mid'];
+      const chips = a ? Object.keys(a.tf || {}).map(t => `<i class="${a.tf[t] >= 0.15 ? 'up' : a.tf[t] <= -0.15 ? 'dn' : 'mid'}">${t}</i>`).join('') : '';
+      return `<div class="fc-srow"><span class="fc-sa">${A.ic} ${A.ar}<small>${k}</small></span><span class="fc-sd ${d[1]}">${d[0]}</span><span class="fc-stf">${chips}</span><span class="fc-sw"><b>${wins[k] || 0}</b> رابحة</span></div>`; }).join('')}</div>
+   ${foot}</div>`;
+}
+
+window.AAFXFeed = { feed, cal, renderAnalysis, renderNews, renderTrades, renderSummary,
+  async boot(o) {
+    try { await Promise.all([feed(), o.news ? cal().catch(() => {}) : null]); } catch (e) { Object.values(o).forEach(id => { const el = $(id); if (el) el.innerHTML = '<div class="fcard fc-empty">تعذّر الاتصال ببوت الإدارة الآن — حاول بعد قليل</div>'; }); return; }
+    if (o.analysis && $(o.analysis)) renderAnalysis($(o.analysis));
+    if (o.news && $(o.news)) renderNews($(o.news), o.impact && $(o.impact));
+    if (o.trades && $(o.trades)) renderTrades($(o.trades));
+    if (o.summary && $(o.summary)) renderSummary($(o.summary));
+  } };
+})();
