@@ -64,6 +64,21 @@
     .scan-cap { text-align: center; color: var(--muted); font-size: 13.5px; margin-top: 12px; } .scan-cap a { color: var(--gold-light); font-weight: 800; }
     .split:has(.scan-shot) { grid-template-columns: 1fr 1.35fr; }
     @media (max-width: 900px) { .split:has(.scan-shot) { grid-template-columns: 1fr; } }
+    .ind-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 24px; align-items: start; }
+    .ind-card { position: relative; background: linear-gradient(160deg, #17150f, #0b0c10 60%); border: 1px solid var(--gold); border-radius: 20px; padding: 26px 24px;
+      box-shadow: 0 0 35px rgba(220,185,97,.12); transition: transform .28s, box-shadow .28s; }
+    .ind-card:hover { transform: translateY(-6px); box-shadow: 0 0 0 1px rgba(220,185,97,.35), 0 0 40px rgba(220,185,97,.25), 0 18px 40px rgba(0,0,0,.55); }
+    .ind-card .tool-badge { position: absolute; top: 18px; left: 18px; }
+    .ind-head { display: flex; gap: 14px; align-items: center; margin-bottom: 16px; }
+    .ind-ico { width: 52px; height: 52px; display: grid; place-items: center; font-size: 26px; border-radius: 14px; background: rgba(220,185,97,.1); border: 1px solid rgba(220,185,97,.3); flex-shrink: 0; }
+    .ind-head h3 { font-size: 21px; font-weight: 900; color: #fff; } .ind-head small { color: var(--gold); font-size: 12.5px; font-weight: 700; }
+    .ind-feats { list-style: none; display: grid; gap: 10px; }
+    .ind-feats.two { grid-template-columns: 1fr 1fr; margin-top: 14px; }
+    .ind-feats li { background: rgba(255,255,255,.03); border: 1px solid rgba(220,185,97,.16); border-radius: 12px; padding: 10px 14px; transition: border-color .2s, transform .2s; }
+    .ind-feats li:hover { border-color: var(--gold); transform: translateX(-4px); }
+    .ind-feats b { display: block; color: var(--gold-light); font-size: 14.5px; } .ind-feats span { color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .ind-shot img { width: 100%; display: block; border-radius: 12px; border: 1px solid rgba(220,185,97,.35); }
+    @media (max-width: 900px) { .ind-grid, .ind-feats.two { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -96,48 +111,36 @@
   <section class="chart-wm-section" id="indicators">
     <div class="container">
       <div class="section-head">
-        <div class="eyebrow">نظام المؤشرات المتقدمة</div>
-        <h2 class="section-title">مؤشر ABU-AYOUB-v14 الشامل</h2>
-        <p class="section-copy">منظومة احترافية مدفوعة تجمع أقوى أدوات التحليل الفني في شارت واحد.</p>
+        <div class="eyebrow">نظام المؤشرات المتقدمة · Pro indicators</div>
+        <h2 class="section-title">مؤشرات أبو أيوب الاحترافية<br><em>مؤشران يجمعان كل أدوات التحليل.</em></h2>
+        <p class="section-copy">منظومة مدفوعة من برمجة وتطوير أبو أيوب، تعمل على TradingView وعلى منصة ABU AYOUB FX بنفس الحساب والإعدادات.</p>
       </div>
 
-      <div class="tools-grid">
-        <div class="tool-card" style="border-color: var(--gold);">
+      <div class="ind-grid">
+        <div class="ind-card">
           <span class="tool-badge" style="background:rgba(220,185,97,0.15);color:var(--gold)">مدفوع</span>
-          <div class="tool-icon">⚡</div>
-          <h3>مؤشر ABU-AYOUB-v14</h3>
-          <p>النظام الشامل الذي يدمج <b>EMA 50 · EMA 150 · EMA 200</b> مع مؤشر <b>VWAP</b> و<b>RSI الاحترافي</b> في نافذة واحدة متناسقة.</p>
+          <div class="ind-head"><span class="ind-ico">⚡</span><div><h3>مؤشر ABU-AYOUB-V14 الشامل</h3><small>مؤشر واحد يضم كل هذه الميزات · One indicator, all features</small></div></div>
+          <ul class="ind-feats">
+            <li><b>📈 المتوسطات و VWAP و RSI</b><span>EMA 50 · EMA 150 · EMA 200 مع VWAP و RSI الاحترافي في نافذة واحدة.</span></li>
+            <li><b>📐 القناة السعرية</b><span>رسم تلقائي لقنوات الأسعار لتحديد حدود الحركة وفرص الارتداد.</span></li>
+            <li><b>🎯 إشارات دخول على حجم التداول</b><span>إشارات مستندة إلى الفوليوم لتأكيد قوة الانطلاقات السعرية.</span></li>
+            <li><b>🕯️ نماذج الشموع الانعكاسية</b><span>رصد الابتلاع والمطرقة وغيرها عند مستويات السيولة الحساسة.</span></li>
+            <li><b>📦 مناطق الأوردر بلوك</b><span>مناطق تمركز أوامر صانع السوق والمؤسسات لاقتناص الارتدادات.</span></li>
+            <li><b>🔔 المنبهات والتنبيهات</b><span>تنبيهات لمستويات السعر والإشارات دون البقاء أمام الشارت.</span></li>
+          </ul>
         </div>
 
-        <div class="tool-card" style="border-color: var(--gold);">
+        <div class="ind-card">
           <span class="tool-badge" style="background:rgba(220,185,97,0.15);color:var(--gold)">مدفوع</span>
-          <div class="tool-icon">📐</div>
-          <h3>القناة السعرية</h3>
-          <p>رسم تلقائي لقنوات الأسعار لتحديد حدود الحركة واكتشاف فرص الارتداد الحقيقي بدقة عالية.</p>
+          <div class="ind-head"><span class="ind-ico">🎯</span><div><h3>مؤشر ABS LTF · دخول / وقف / أهداف</h3><small>Entry · Stop · Targets</small></div></div>
+          <a class="ind-shot" href="platform/?join=1" target="_blank" rel="noopener"><img src="assets/abs-ltf.jpg" alt="مؤشر ABS LTF على شارت البيتكوين: منطقة الدخول ووقف الخسارة والأهداف" loading="lazy"></a>
+          <ul class="ind-feats two">
+            <li><b>🟨 منطقة الدخول</b><span>نطاق دخول واضح لكل إشارة شراء أو بيع.</span></li>
+            <li><b>🛑 وقف الخسارة بإغلاق شمعة</b><span>يُفعَّل الوقف بإغلاق شمعة الفريم بعد المستوى فقط.</span></li>
+            <li><b>🏁 أهداف TP1 → TP5</b><span>أهداف متدرجة، وعلى البيتكوين 1000$ (100 Pips) بين الأهداف الأولى.</span></li>
+            <li><b>🔔 تنبيهات الدخول والأهداف والوقف</b><span>تصلك عند كل حدث على الصفقة.</span></li>
+          </ul>
         </div>
-
-        <div class="tool-card" style="border-color: var(--gold);">
-          <span class="tool-badge" style="background:rgba(220,185,97,0.15);color:var(--gold)">مدفوع</span>
-          <div class="tool-icon">🎯</div>
-          <h3>إشارات دخول على حجم التداول</h3>
-          <p>تنبيهات وإشارات دخول مستندة إلى تحليلات فوليوم التداول (Volume) لتأكيد قوة الانطلاقات السعرية.</p>
-        </div>
-
-        <div class="tool-card" style="border-color: var(--gold);">
-          <span class="tool-badge" style="background:rgba(220,185,97,0.15);color:var(--gold)">مدفوع</span>
-          <div class="tool-icon">🕯️</div>
-          <h3>نماذج الشموع الانعكاسية</h3>
-          <p>رصد تلقائي لأهم نماذج الشموع الانعكاسية (مثل الابتلاع والمطرقة) عند مستويات السيولة الحساسة.</p>
-        </div>
-
-        <div class="tool-card" style="border-color: var(--gold);">
-          <span class="tool-badge" style="background:rgba(220,185,97,0.15);color:var(--gold)">مدفوع</span>
-          <div class="tool-icon">📦</div>
-          <h3>مناطق الاوردر بلوك (Order Block)</h3>
-          <p>تحديد مناطق تمركز أوامر صانع السوق والمؤسسات المالية لاقتناص أقوى الارتدادات السعرية.</p>
-        </div>
-
-        <div class="tool-card"><span class="tool-badge">مجاني</span><div class="tool-icon">🔔</div><h3>المنبهات والتنبيهات</h3><p>تنبيهات متعددة لمستويات السعر ولمتابعة الفرص دون البقاء أمام الشارت طوال الوقت.</p></div>
       </div>
     </div>
   </section>
