@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /platform/bridge/
+
+Sitemap: https://qutada.github.io/sitemap.xml
