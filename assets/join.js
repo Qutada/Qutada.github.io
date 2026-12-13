@@ -1,4 +1,4 @@
-/* join.js · v1.0 · 2026-12-13
+/* join.js · v1.1 · 2026-12-13
    🎁 التسجيل المجاني داخل الموقع نفسه (بدون الانتقال للمنصة):
    أي رابط «سجّل مجاناً» (platform/?join=1) يفتح نافذة تسجيل هنا. يُحفظ التسجيل بنفس مفتاح المنصة (aafx_promo.reg)
    فيصبح الزائر مسجّلاً في الموقع والمنصة معاً. ثم تُنسخ رسالة التسجيل ويُفتح الخاص @Abu_Ayoub_QF كما في المنصة. */
@@ -24,7 +24,8 @@
 .jn-risk{color:#b3a98f;font-size:11px;margin-top:10px}
 .jn-ok{font-size:40px;margin:6px 0}
 `;
-  function open() {
+  function open(mode) {
+    const login = mode === 'login';
     if (!document.getElementById('jnCss')) { const s = document.createElement('style'); s.id = 'jnCss'; s.textContent = css; document.head.appendChild(s); }
     const ov = document.createElement('div'); ov.className = 'jn-ov';
     let done = false; const close = () => { ov.remove(); if (done) location.reload(); };
@@ -36,21 +37,23 @@
       document.body.appendChild(ov); return;
     }
     ov.innerHTML = `<div class="jn-box"><button class="jn-x">✕</button><img src="assets/logo.png" alt="ABU AYOUB FX">
-      <h3>انضم إلى ABU AYOUB FX مجاناً</h3><p>سجّل حسابك الجديد خلال دقيقة — يعمل في الموقع والمنصة معاً · Free account</p>
-      <ul class="jn-ul"><li>📡 إشارات المدارس و ABS LTF على كل الفريمات — مجاناً 14 يوماً</li><li>📊 قائمة المراقبة والفحص مجاناً 3 أيام</li><li>🎁 تحليل مجاني يصلك على تيليغرام</li><li>💼 تداول تجريبي برصيد افتراضي 10,000$</li></ul>
+      <h3>${login ? 'تسجيل الدخول · Log in' : 'انضم إلى ABU AYOUB FX مجاناً'}</h3><p>${login ? 'ادخل بنفس الاسم ومعرّف تيليغرام أو البريد الذي سجّلت به — يفعّل حسابك على هذا الجهاز في الموقع والمنصة' : 'سجّل حسابك الجديد خلال دقيقة — يعمل في الموقع والمنصة معاً · Free account'}</p>
+      <ul class="jn-ul" ${login ? 'hidden' : ''}><li>📡 إشارات المدارس و ABS LTF على كل الفريمات — مجاناً 14 يوماً</li><li>📊 قائمة المراقبة والفحص مجاناً 3 أيام</li><li>🎁 تحليل مجاني يصلك على تيليغرام</li><li>💼 تداول تجريبي برصيد افتراضي 10,000$</li></ul>
       <form><input name="n" placeholder="الاسم · Name" autocomplete="name" required>
       <input name="c" placeholder="معرّف تيليغرام @username أو البريد · Telegram or e-mail" dir="ltr" required>
-      <div class="jn-err"></div><button class="jn-btn">🎁 سجّل مجاناً · Sign up free</button></form>
+      <div class="jn-err"></div><button class="jn-btn">${login ? '🔑 دخول · Log in' : '🎁 سجّل مجاناً · Sign up free'}</button></form>
+      <button type="button" class="jn-btn sec jn-sw">${login ? '🎁 ليس لديك حساب؟ سجّل مجاناً' : '🔑 لديّ حساب — تسجيل الدخول'}</button>
       <div class="jn-risk">⚠️ التداول ينطوي على مخاطر عالية — التحليلات تعليمية وليست توصيات</div></div>`;
     document.body.appendChild(ov);
     const f = ov.querySelector('form'), er = ov.querySelector('.jn-err');
+    ov.querySelector('.jn-sw').addEventListener('click', () => { ov.remove(); open(login ? '' : 'login'); });
     f.n.focus();
     f.addEventListener('submit', async e => {
       e.preventDefault();
       const n = f.n.value.trim(), c = f.c.value.trim();
       if (n.length < 2) { er.textContent = '✍️ اكتب اسمك'; return f.n.focus(); }
       if (c.length < 3) { er.textContent = '✍️ اكتب معرّف تيليغرام أو بريدك'; return f.c.focus(); }
-      const P = get(); P.reg = { n, c, t: Date.now() }; P.shown = P.shown || 0; P.snooze = P.snooze || 0;
+      const P = get(); P.reg = { n, c, t: login && P.reg ? P.reg.t : Date.now() }; P.shown = P.shown || 0; P.snooze = P.snooze || 0;
       try { localStorage.setItem(KEY, JSON.stringify(P)); if (/^@?[A-Za-z][A-Za-z0-9_]{4,31}$/.test(c)) localStorage.setItem('aafx_tg_user', c.replace(/^@/, '')); } catch (x) {}
       const msg = `السلام عليكم، أرغب بالتسجيل المجاني في منصة ABU AYOUB FX\nالاسم: ${n}\nالتواصل: ${c}`;
       done = true; try { await navigator.clipboard.writeText(msg); } catch (x) {}
@@ -62,9 +65,31 @@
       ov.querySelector('.jn-stay').addEventListener('click', () => location.reload());
     });
   }
+  /* 👤 أزرار التسجيل / الدخول في الشريط العلوي لكل الصفحات */
+  function navBtns() {
+    const box = document.querySelector('.nav-ctas'); if (!box || box.querySelector('.jn-nav')) return;
+    const w = document.createElement('span'); w.className = 'jn-nav';
+    const R = get().reg;
+    w.innerHTML = R ? `<a class="nav-cta jn-user" href="#" data-jn="me" title="${String(R.c).replace(/[<>&"]/g, '')}">👤 ${String(R.n).replace(/[<>&"]/g, '').slice(0, 14)}</a>`
+      : `<a class="nav-cta jn-in" href="#" data-jn="login">🔑 دخول<span class="en"> · Log in</span></a><a class="nav-cta jn-up" href="#" data-jn="up">🎁 سجّل مجاناً<span class="en"> · Sign up</span></a>`;
+    box.appendChild(w);
+    w.addEventListener('click', e => { const a = e.target.closest('[data-jn]'); if (!a) return; e.preventDefault(); open(a.dataset.jn === 'login' ? 'login' : ''); });
+    const st = document.createElement('style'); st.textContent = `.jn-nav{display:flex;gap:8px}.nav-cta.jn-in{background:transparent;color:#f4dc96;border:1px solid rgba(220,185,97,.6)}.nav-cta.jn-up{background:linear-gradient(135deg,#46e0a8,#1f9d70);color:#06140e}.nav-cta.jn-user{background:rgba(70,224,168,.12);color:#46e0a8;border:1px solid rgba(70,224,168,.5)}@media(max-width:900px){.jn-nav .nav-cta.jn-in{display:none}}`;
+    document.head.appendChild(st);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', navBtns); else navBtns();
   window.AAFXJoin = { open, isReg };
   document.addEventListener('click', e => {
+    const l = e.target.closest('[data-jnlogin]'); if (l) { e.preventDefault(); open(isReg() ? '' : 'login'); return; }
     const a = e.target.closest('a[href*="?join=1"]'); if (!a) return;
     e.preventDefault(); open();
   }, true);
+  /* 👤 اسم المستخدم المسجّل بدل «سجّل مجاناً» في أزرار الصفحة */
+  function nameUi() {
+    const R = get().reg; if (!R) return; const nm = String(R.n).replace(/[<>&"]/g, '').slice(0, 20);
+    document.querySelectorAll('a[href*="?join=1"]:not([data-jnd])').forEach(a => { a.dataset.jnd = 1; a.innerHTML = `👤 أهلاً ${nm} — حسابك مفعّل ✅`; });
+    document.querySelectorAll('[data-jnlogin]').forEach(a => { a.innerHTML = '🚀 افتح المنصة ↗'; a.removeAttribute('data-jnlogin'); a.href = 'platform/'; a.target = '_blank'; a.rel = 'noopener'; });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', nameUi); else nameUi();
+  setTimeout(nameUi, 3500);
 })();
