@@ -38,7 +38,7 @@ async function getJSON(u, key, ttl) {
 }
 const feed = () => getJSON(BOT + '?site=feed', 'aafx_feed', 60000).then(d => FEED = d);
 let SIGS = null;
-const sigs = () => getJSON('https://raw.githubusercontent.com/Qutada/Qutada.github.io/data/signals.json', 'aafx_sigs', 120000).then(d => SIGS = d).catch(() => null);
+const sigs = () => getJSON('https://raw.githubusercontent.com/Qutada/Qutada.github.io/data/signals.json?t=' + Math.floor(Date.now() / 6e4), 'aafx_sigs', 120000).then(d => SIGS = d).catch(() => null);
 // 🔒 الإشارات للمسجّلين فقط: التسجيل المجاني في المنصة (نفس الموقع) يُحفظ في aafx_promo · signals for registered users only
 const isReg = () => { try { const p = JSON.parse(localStorage.getItem('aafx_promo') || 'null'); return !!(p && p.reg); } catch (e) { return false; } };
 // 👀 غير المسجّل: إشارة واحدة (الأحدث) لكل أصل لمدة 3 أيام من أول زيارة، ثم يُطلب التسجيل · guests: 1 signal per asset for 3 days, then sign-up
