@@ -173,7 +173,9 @@ function renderSummary(el) {
       const SA = SIGS && SIGS.assets && SIGS.assets[k];
       const LL = SA ? (SA.tfs ? Object.values(SA.tfs) : (SA.last ? [SA.last] : [])).sort((x, y) => y.t - x.t || (TFR[y.tf] || 0) - (TFR[x.tf] || 0)) : [];
       const reg = regOk(), LS2 = reg ? LL : LL.slice(0, 1);
-      const sigLine = (L, i) => `<span class="fc-sig ${L.k === 'buy' ? 'b' : 's'}${L.sid === 'abs' ? ' abs' : ''}">${L.sid === 'abs' ? '🎯' : '📡'} ${i ? '' : 'آخر إشارة: '}<b>${L.k === 'buy' ? '🟢 شراء' : '🔴 بيع'}</b> · <b>${TFL[L.tf] || L.tf}</b> · ${String(L.sn).split(' · ')[0]} · <bdi dir="ltr">${fmt(L.e2)} – ${fmt(L.e1)}</bdi> · 🛑 <bdi dir="ltr">${fmt(L.sl)}</bdi> · 🎯 <bdi dir="ltr">${L.tps.slice(0, 3).map(t => fmt(t)).join(' · ')}</bdi> · <small>${ago(L.t)}</small></span>`;
+      const sigLine = (L, i) => `<span class="fc-sig ${L.k === 'buy' ? 'b' : 's'}${L.sid === 'abs' ? ' abs' : ''}">${L.sid === 'abs' ? '🎯' : '📡'} ${i ? '' : 'آخر إشارة: '}<b>${L.k === 'buy' ? '🟢 شراء' : '🔴 بيع'}</b> · <b>${TFL[L.tf] || L.tf}</b> · ${String(L.sn).split(' · ')[0]} · <bdi dir="ltr">${fmt(L.e2)} – ${fmt(L.e1)}</bdi> · 🛑 <bdi dir="ltr">${fmt(L.sl)}</bdi> · 🎯 <bdi dir="ltr">${L.tps.slice(0, 3).map(t => fmt(t)).join(' · ')}</bdi> ${mgTxt(L.m)} · <small>${ago(L.t)}</small></span>`;
+      function mgTxt(m) { if (!m || m.st === 'wait') return ''; const P = `<bdi dir="ltr">${m.pp > 0 ? '+' : ''}${(m.pp || 0).toFixed(1)} Pips</bdi>`;
+        return ' · <b class="fc-mg ' + (m.st === 'sl' ? 'dn' : 'up') + '">' + (m.st === 'sl' ? '❌ وقف بإغلاق شمعة الفريم ' : m.st === 'be' ? '🛡 TP1 ✅ جُني 75% ثم خروج على الدخول ' : m.st === 'tp' ? '🏆 تحققت الأهداف ' : m.stg ? `TP${m.stg} ✅ جُني 75% · الوقف على الدخول + السبريد ` : '⏳ مفعّلة ') + P + '</b>'; }
       const lock = (txt, href, cta) => `<a class="fc-sig fc-lock" href="${href || 'platform/?join=1'}"${href ? '' : ' target="_blank" rel="noopener"'}>🔒 ${txt} — <b>${cta || 'سجّل مجاناً ↗'}</b></a>`;
       const sub = () => lock('انتهت فترة الإشارات المجانية (14 يوماً بعد التسجيل) — اشترك في إحدى الباقات الأساسية لتحصل على باقتك والإشارات مجاناً وأغلب أدوات المنصة', 'pricing.html', 'اختر باقتك ↗');
       const sgl = isReg() && !reg ? `<div class="fc-sigs">${sub()}</div>`
@@ -182,7 +184,7 @@ function renderSummary(el) {
       const op = D.open ? `<small class="fc-open">⏳ صفقة ${D.open.side === 'b' ? 'شراء' : 'بيع'} جارية <bdi dir="ltr">${sg(D.open.pp)} Pips</bdi></small>` : '';
       return `<div class="fc-srow"><span class="fc-sa">${A.ic} ${A.ar}<small>${k}</small></span><span class="fc-sd ${d[1]}">${d[0]}</span><span class="fc-stf">${chips}</span>
         <span class="fc-sw"><b class="${av > 0 ? 'up' : av < 0 ? 'dn' : 'mid'}"><bdi dir="ltr">${n ? sg(av) + ' Pips' : '—'}</bdi></b><span class="fc-src">${src('📋 المراقبة', D.wl)}${src('🤖 البوت', D.ea)}</span>${op}</span>${sgl}</div>`; }).join('')}</div>
-   <p class="fc-note">📡 إشارات مدارس التحليل (الكلاسيكي · الأموال الذكية SMC · ICT · الرقمي · SK · الموجي · الزمني · التوافقي) و 🎯 مؤشر ABS LTF — فحص كل 5 دقائق على فريمات M15 وما فوق<br>متوسط النقاط لكل صفقة من الدخول حتى الإغلاق · قائمة المراقبة: حساب ديمو يدخل تلقائياً على مناطق التحليل ويخرج عند الهدف الأول أو الوقف · البوت: حسابات ديمو بوت التداول</p>
+   <p class="fc-note">📡 إشارات مدارس التحليل (الكلاسيكي · الأموال الذكية SMC · ICT · الرقمي · SK · الموجي · الزمني · التوافقي) و 🎯 مؤشر ABS LTF — فحص كل 5 دقائق على فريمات M15 وما فوق<br>متوسط النقاط لكل صفقة من الدخول حتى الإغلاق · قائمة المراقبة: حساب ديمو يدخل تلقائياً على مناطق التحليل يجني 75% عند الهدف الأول وينقل الوقف للدخول + السبريد، والوقف قبلها بإغلاق شمعة الفريم · البوت: حسابات ديمو بوت التداول</p>
    ${foot}</div>`;
 }
 

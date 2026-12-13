@@ -565,3 +565,4 @@ section[id], .pro-sec .sec { scroll-margin-top: 90px; }
 .pay-warn { font-size: 11.5px; color: #e7c26a; margin-top: 6px; line-height: 1.7; }
 @media (max-width: 520px) { .pay-row { flex-direction: column; align-items: center; } }
 .modal-box { max-height: 92vh; overflow-y: auto; }
+.fc-mg.up { color: #46e0a8; } .fc-mg.dn { color: #ff6b6b; }
