@@ -4,7 +4,7 @@
    يتحدث كل 60 ثانية · العدّ التنازلي للخبر القادم كل ثانية · يتوقف عند مرور الماوس */
 (function () {
   const BOT = 'https://script.google.com/macros/s/AKfycbzKmNdppq-e_VoHG47yG-zosu6m7g4_jSLLf4F1DcNI3QAYh0z00bs8GatwuMchN-a7/exec';
-  const FLAG = { USD: '🇺🇸', EUR: '🇪🇺', GBP: '🇬🇧', JPY: '🇯🇵', CHF: '🇨🇭', CAD: '🇨🇦', AUD: '🇦🇺', NZD: '🇳🇿', CNY: '🇨🇳' };
+  const FLAG = Object.fromEntries(['USD', 'EUR', 'GBP', 'JPY', 'CHF', 'CAD', 'AUD', 'NZD', 'CNY'].map(c => [c, `<span class="tk-cc">${c}</span>`]));   // رمز العملة بدل علم الإيموجي (ويندوز لا يعرض الأعلام)
   const TAG = { fed: 'الفيدرالي', geo: 'جيوسياسة', tariff: 'الرسوم', gold: 'الذهب', yields: 'العوائد', usd: 'الدولار', infl: 'التضخم', oil: 'النفط', crypto: 'الكريبتو' };
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const hm = t => new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(t));
@@ -31,6 +31,7 @@
 .tk-it .b{font-size:10.5px;font-weight:900;border-radius:5px;padding:1px 6px;letter-spacing:.3px}
 .tk-it .b.brk{background:#e5484d;color:#fff} .tk-it .b.hi{background:#ff8a3d;color:#1a0c04} .tk-it .b.md{background:#e7c26a;color:#1a1408} .tk-it .b.ok{background:#46e0a8;color:#06140e} .tk-it .b.pl{background:#2b6cb0;color:#fff}
 .tk-it small{color:#b3a98f;font-size:11px} .tk-it .up{color:#46e0a8;font-weight:800} .tk-it .dn{color:#ff6b6b;font-weight:800} .tk-it bdi{font-family:ui-monospace,monospace}
+.tk-cc{display:inline-block;font-size:10px;font-weight:900;border-radius:4px;padding:0 4px;background:#2b6cb0;color:#fff;line-height:15px}
 .tk-lbl{cursor:pointer;border:0;font:inherit;font-weight:900} .tk-lbl small{font-size:10px;opacity:.8;font-weight:600}
 .tk.col{left:auto;right:0;width:auto;border-bottom-left-radius:10px;border-inline-start:1px solid rgba(220,185,97,.35)} .tk.col .tk-vp{display:none}
 body.tk-on{padding-top:40px} body.tk-on .hero,body.tk-on .page-header{scroll-margin-top:150px}
