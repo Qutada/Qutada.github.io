@@ -566,3 +566,4 @@ section[id], .pro-sec .sec { scroll-margin-top: 90px; }
 @media (max-width: 520px) { .pay-row { flex-direction: column; align-items: center; } }
 .modal-box { max-height: 92vh; overflow-y: auto; }
 .fc-mg.up { color: #46e0a8; } .fc-mg.dn { color: #ff6b6b; }
+.fc-mg.mid { color: #e7c26a; } .fc-tot { border-inline-start-color: #e7c26a !important; background: rgba(231,194,106,.08) !important; } .fc-tot .up { color: #46e0a8; } .fc-tot .dn { color: #ff6b6b; }
