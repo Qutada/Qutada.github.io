@@ -37,6 +37,10 @@ async function getJSON(u, key, ttl) {
   return d;
 }
 const feed = () => getJSON(BOT + '?site=feed', 'aafx_feed', 60000).then(d => FEED = d);
+let SIGS = null;
+const sigs = () => getJSON('https://raw.githubusercontent.com/Qutada/Qutada.github.io/data/signals.json', 'aafx_sigs', 120000).then(d => SIGS = d).catch(() => null);
+const TFL = { '15m': 'M15', '30m': 'M30', '1h': 'H1', '4h': 'H4', '1d': 'D1' };
+const ago = t => { const m = Math.max(0, Math.round((Date.now() - t) / 60000)); return m < 60 ? 'منذ ' + m + ' د' : m < 1440 ? 'منذ ' + Math.floor(m / 60) + ' س' : 'منذ ' + Math.floor(m / 1440) + ' يوم'; };
 const cal = () => getJSON(BOT + '?cal=week', 'aafx_cal', 120000).then(d => CAL = (d && d.ev) || []);
 
 /* ---------- direction helpers ---------- */
@@ -141,16 +145,18 @@ function renderSummary(el) {
       const chips = a ? Object.keys(a.tf || {}).map(t => `<i class="${a.tf[t] >= 0.15 ? 'up' : a.tf[t] <= -0.15 ? 'dn' : 'mid'}">${t}</i>`).join('') : '';
       const n = D.wl.n + D.ea.n, av = n ? (D.wl.pp + D.ea.pp) / n : 0;
       const src = (lbl, o) => `<em class="${avg(o) > 0 ? 'up' : avg(o) < 0 ? 'dn' : 'mid'}">${lbl}: <bdi dir="ltr">${o.n ? sg(avg(o)) : '—'}</bdi>${o.n ? ' (' + o.n + ')' : ''}</em>`;
+      const L = SIGS && SIGS.assets && SIGS.assets[k] && SIGS.assets[k].last;
+      const sgl = L ? `<span class="fc-sig ${L.k === 'buy' ? 'b' : 's'}">📡 آخر إشارة: <b>${L.k === 'buy' ? '🟢 شراء' : '🔴 بيع'}</b> · ${String(L.sn).split(' · ')[0]} · <b>${TFL[L.tf] || L.tf}</b> · <bdi dir="ltr">${fmt(L.e2)} – ${fmt(L.e1)}</bdi> · 🛑 <bdi dir="ltr">${fmt(L.sl)}</bdi> · <small>${ago(L.t)}</small></span>` : '';
       const op = D.open ? `<small class="fc-open">⏳ صفقة ${D.open.side === 'b' ? 'شراء' : 'بيع'} جارية <bdi dir="ltr">${sg(D.open.pp)} Pips</bdi></small>` : '';
       return `<div class="fc-srow"><span class="fc-sa">${A.ic} ${A.ar}<small>${k}</small></span><span class="fc-sd ${d[1]}">${d[0]}</span><span class="fc-stf">${chips}</span>
-        <span class="fc-sw"><b class="${av > 0 ? 'up' : av < 0 ? 'dn' : 'mid'}"><bdi dir="ltr">${n ? sg(av) + ' Pips' : '—'}</bdi></b><span class="fc-src">${src('📋 المراقبة', D.wl)}${src('🤖 البوت', D.ea)}</span>${op}</span></div>`; }).join('')}</div>
-   <p class="fc-note">متوسط النقاط لكل صفقة من الدخول حتى الإغلاق · قائمة المراقبة: حساب ديمو يدخل تلقائياً على مناطق التحليل ويخرج عند الهدف الأول أو الوقف · البوت: حسابات ديمو بوت التداول</p>
+        <span class="fc-sw"><b class="${av > 0 ? 'up' : av < 0 ? 'dn' : 'mid'}"><bdi dir="ltr">${n ? sg(av) + ' Pips' : '—'}</bdi></b><span class="fc-src">${src('📋 المراقبة', D.wl)}${src('🤖 البوت', D.ea)}</span>${op}</span>${sgl}</div>`; }).join('')}</div>
+   <p class="fc-note">📡 آخر إشارة: من فحص مدارس التحليل (الكلاسيكي · الأموال الذكية SMC · ICT · الرقمي · SK · الموجي · الزمني · التوافقي) كل 15 دقيقة على فريمات M15 وما فوق<br>متوسط النقاط لكل صفقة من الدخول حتى الإغلاق · قائمة المراقبة: حساب ديمو يدخل تلقائياً على مناطق التحليل ويخرج عند الهدف الأول أو الوقف · البوت: حسابات ديمو بوت التداول</p>
    ${foot}</div>`;
 }
 
 window.AAFXFeed = { feed, cal, renderAnalysis, renderNews, renderTrades, renderSummary,
   async boot(o) {
-    try { await Promise.all([feed(), o.news ? cal().catch(() => {}) : null]); } catch (e) { Object.values(o).forEach(id => { const el = $(id); if (el) el.innerHTML = '<div class="fcard fc-empty">تعذّر الاتصال ببوت الإدارة الآن — حاول بعد قليل</div>'; }); return; }
+    try { await Promise.all([feed(), o.news ? cal().catch(() => {}) : null, o.summary ? sigs() : null]); } catch (e) { Object.values(o).forEach(id => { const el = $(id); if (el) el.innerHTML = '<div class="fcard fc-empty">تعذّر الاتصال ببوت الإدارة الآن — حاول بعد قليل</div>'; }); return; }
     if (o.analysis && $(o.analysis)) renderAnalysis($(o.analysis));
     if (o.news && $(o.news)) renderNews($(o.news), o.impact && $(o.impact));
     if (o.trades && $(o.trades)) renderTrades($(o.trades));

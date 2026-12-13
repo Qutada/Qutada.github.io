@@ -1,0 +1,32 @@
+# 📡 ماسح إشارات المدارس للموقع · School-signal scanner for the website · v1.0
+# كل 15 دقيقة: يفحص أصول الموقع على فريمات 15m · 30m · 1h · 4h · 1d بمدارس المنصة،
+# ويحفظ آخر إشارة لكل أصل في signals.json على فرع data (commit واحد يُستبدل كل مرة — لا يملأ السجل)
+name: school-signals
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: school-signals
+  cancel-in-progress: false
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Previous state
+        run: git fetch origin data --depth 1 && git show origin/data:signals.json > signals.json || echo '{}' > signals.json
+      - name: Scan
+        run: node scripts/scan.cjs signals.json
+      - name: Publish to data branch
+        run: |
+          mkdir -p /tmp/pub && cp signals.json /tmp/pub/ && cd /tmp/pub
+          git init -q -b data && git config user.name aafx-bot && git config user.email aafx-bot@users.noreply.github.com
+          git add signals.json && git commit -qm "signals $(date -u +%FT%TZ)"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" data

@@ -539,3 +539,7 @@ section[id], .pro-sec .sec { scroll-margin-top: 90px; }
 .fc-sw > b { font-size: 18px !important; }
 .fc-src { display: flex; gap: 8px; flex-wrap: wrap; } .fc-src em { font-style: normal; font-family: var(--mono); font-size: 11.5px; }
 .fc-open { color: #e7c26a; font-size: 11.5px; }
+
+.fc-sig { grid-column: 1 / -1; font-size: 12.5px; color: #e9e2cf; background: rgba(255,255,255,.03); border-radius: 8px; padding: 5px 10px; border-inline-start: 3px solid #e7c26a; }
+.fc-sig.b { border-inline-start-color: #46e0a8; } .fc-sig.s { border-inline-start-color: #ff6b6b; }
+.fc-sig small { color: var(--muted); }
