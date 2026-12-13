@@ -1,63 +1,150 @@
-<!doctype html><!-- ABU AYOUB FX homepage · v2.1 · 2026-12-13 · fixed top bar, section navigation --><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ABU AYOUB FX · منصة التداول والتحليل</title><meta name="description" content="ABU AYOUB FX — منصة تداول وتحليل: شارتات مباشرة، مدارس التحليل مع إشارات تلقائية، مؤشرات أبو أيوب، فوت برينت وحسابات تجريبية.">
-<meta name="theme-color" content="#000000"><link rel="icon" href="logo.png">
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#000;color:#dce8f3;font:15px/1.8 'Segoe UI',Tajawal,Tahoma,sans-serif}
-a{color:#4fdcf3;text-decoration:none}a:hover{text-decoration:underline}
-.wrap{max-width:1080px;margin:auto;padding:0 18px}
-/* top bar */
-.top{position:sticky;top:0;z-index:5;background:linear-gradient(180deg,#07131f,#040b13);border-bottom:1px solid #1a4a66}
-.top .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
-.brand{display:flex;align-items:center;gap:10px}.brand img{width:46px;height:46px;border-radius:50%;box-shadow:0 0 14px #d4a63a55}
-.brand b{color:#f3d27a;font-size:20px;letter-spacing:.5px;display:block;line-height:1.2}.brand small{color:#8fb1c6;font-size:12px}
-.nav{display:flex;gap:8px;flex-wrap:wrap;margin-inline-start:auto}
-.btn{display:inline-flex;align-items:center;gap:6px;background:#0a1a29;border:1px solid #1d5272;color:#d6e9f5;border-radius:8px;padding:7px 14px;font-weight:600;font-size:14px;white-space:nowrap}
-.btn:hover{border-color:#00c5e8;background:#0d2436;text-decoration:none}
-.btn.on,.btn.pri{background:#00c5e8;border-color:#00c5e8;color:#00151e;font-weight:700}
-.btn.gold{background:linear-gradient(135deg,#d4a63a,#f3d27a);border-color:#f3d27a;color:#1a1205;font-weight:700}
-/* hero */
-.hero{padding:46px 0 26px;text-align:center}
-.hero img{width:150px;filter:drop-shadow(0 0 22px #d4a63a44)}
-.hero h1{margin:10px 0 4px;font-size:38px;color:#f3d27a;letter-spacing:1px}
-.hero h2{margin:0 0 6px;font-size:21px;color:#4fdcf3;font-weight:600}
-.hero p{color:#a9c6d8;max-width:720px;margin:6px auto 18px}
-.hero .cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.hero .cta .btn{padding:11px 22px;font-size:16px}
-.strip{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:22px 0 4px}
-.strip span{background:#06111c;border:1px solid #12384f;border-radius:10px;padding:6px 14px;font-size:13px;color:#8fb1c6}.strip b{color:#e8f4fb;display:block;font-size:15px}
-/* sections */
-.sec{margin:26px 0}
-.sec>h3{color:#4fdcf3;font-size:20px;margin:0 0 12px;display:flex;align-items:center;gap:8px}
-.sec>h3::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,#1a4a66,transparent)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
-.card{background:linear-gradient(150deg,#0c2133,#06111d);border:1px solid #1d5272;border-radius:14px;padding:16px 18px}
-.card h4{margin:0 0 6px;color:#e8f4fb;font-size:16px}.card p{margin:0;color:#a9c6d8;font-size:14px}
-.card ol{margin:6px 0;padding-inline-start:20px;font-size:14px;color:#c4dbe8}
-.card .btn{margin-top:8px}
-.ico{font-size:22px;display:block;margin-bottom:4px}
-.note{font-size:13px;color:#8fb1c6}
-.en{direction:ltr;text-align:left}
-footer{border-top:1px solid #1a4a66;margin-top:40px;padding:20px 0 30px;text-align:center;color:#8fb1c6;font-size:14px;background:#040b13}
-html{scroll-behavior:smooth}section{scroll-margin-top:84px}
-.nav .btn.on{background:#00c5e8;border-color:#00c5e8;color:#00151e}.nav .btn.pri:not(.on){background:#0a1a29;border-color:#00c5e8;color:#4fdcf3}
-@media(max-width:640px){.top .wrap{gap:6px;padding-top:6px;padding-bottom:6px}.brand img{width:34px;height:34px}.brand b{font-size:16px}.brand small{display:none}.nav{margin-inline-start:0;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.nav::-webkit-scrollbar{display:none}.btn{padding:5px 10px;font-size:12.5px}.nav .btn{flex:0 0 auto}section{scroll-margin-top:104px}.hero h1{font-size:30px}}
-</style></head><body>
-<div class="top"><div class="wrap">
- <div class="brand"><img src="logo.png" alt="ABU AYOUB FX"><div><b>ABU AYOUB FX</b><small>منصة التداول والتحليل · Trading Platform</small></div></div>
- <nav class="nav" id="nav"><a class="btn on" href="#home">🏠 الرئيسية · Home</a><a class="btn" href="#features">📈 المميزات · Features</a><a class="btn" href="#install">📲 التثبيت · Install</a><a class="btn" href="#channels">🎓 القنوات · Channels</a><a class="btn pri" href="platform/">🚀 المنصة · Platform</a></nav>
-</div></div>
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="logo.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Abu Ayoub FX | الملخص الرئيسي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css?v=3">
+</head>
+<body>
 
-<div class="wrap">
-<section class="hero" id="home">
- <img src="logo.png" alt="ABU AYOUB FX">
- <h1>ABU AYOUB FX</h1>
- <h2>منصة التداول والتحليل · Trading &amp; Analysis Platform</h2>
- <p>شارتات مباشرة، مدارس التحليل مع إشارات تلقائية، مؤشرات أبو أيوب الاحترافية، فوت برينت وإعادة السوق، تنبيهات وحسابات تداول تجريبية — على الكمبيوتر والجوال.</p>
- <div class="cta"><a class="btn pri" href="platform/">🚀 افتح المنصة · Open platform</a><a class="btn" href="platform/install.html">📲 تثبيت على الكمبيوتر والجوال</a><a class="btn gold" href="https://t.me/Abu_Ayoub_QF">👑 اشتراك المؤشرات · Subscribe</a></div>
- <div class="strip"><span><b>ذهب · فوركس · كريبتو</b>الأسواق · Markets</span><span><b>+8 مدارس</b>ICT · SMC · SK · الموجي · الزمني…</span><span><b>Pine Script</b>مؤشرات تريدنق فيو الأصلية</span><span><b>MT5</b>ربط بوت التداول</span></div>
-</section>
+  <!-- Navigation -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/logo.png" alt="Logo">
+        <div class="brand-name">ABU AYOUB FX<small>TRADING &amp; ANALYSIS</small></div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">🏠 الرئيسية<span class="en"> · Home</span></a></li>
+        <li><a href="pricing.html">💎 الاشتراكات<span class="en"> · Plans</span></a></li>
+        <li><a href="tables.html">📊 المنصة والجداول<span class="en"> · Tools</span></a></li>
+        <li><a href="news.html">📰 الأخبار<span class="en"> · News</span></a></li>
+        <li><a href="academy.html">🎓 الأكاديمية<span class="en"> · Academy</span></a></li>
+        <li><a href="trades.html">📈 الصفقات<span class="en"> · Trades</span></a></li>
+      </ul>
+      <div class="nav-ctas"><a class="nav-cta cyan" href="platform/">🚀 المنصة<span class="en"> · Platform</span></a><a class="nav-cta" href="https://t.me/Abu_Ayoub_Trading_Strategy_Tutor" target="_blank">انضم للقناة<span class="en"> · Join</span></a></div>
+    </div>
+  </header>
 
+  <main id="top">
+    <!-- Breaking News Ticker -->
+    <section class="ticker-breaking" id="breaking">
+      <div class="container">
+        <div class="ticker-header">
+          <span class="live-pulse"></span>
+          <h2>أخبار الأسواق العاجلة</h2>
+        </div>
+        <div class="ticker-content" id="breakingNewsTicker">
+          <div class="breaking-card"><span class="b-time">LIVE</span><span class="b-text">جاري جلب أحدث الأخبار العالمية وتأثيرها على الذهب والدولار...</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <video class="hero-video" autoplay muted loop playsinline poster="assets/welcome.jpg">
+        <source src="assets/hero.mp4" type="video/mp4">
+      </video>
+      <div class="hero-shade"></div>
+      <div class="hero-grid-bg"></div>
+
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="eyebrow">طريقك إلى الاحتراف</div>
+            <h1>طريقك الى احتراف التداول<br>
+                <em>يبدأ من بحثك عن المصدر الصحيح</em>
+                <br>
+                <em style="color:white">و تعلم الاساسيات و الالتزام بشكل صريح.</em>
+            </h1>
+            <p class="hero-lede">منصة متكاملة تجمع الشارت المتقدم، جداول الإشارات الحية، التحليل الآلي، والأخبار الاقتصادية لحظة بلحظة.</p>
+            <div class="actions">
+              <a class="button cyan" href="platform/">🚀 افتح المنصة · Open platform</a>
+              <a class="button primary" href="pricing.html">اختر نقطة بدايتك · Plans</a>
+              <a class="button secondary" href="#install">📲 تثبيت التطبيق · Install</a>
+            </div>
+          </div>
+          <div class="hero-badge-box">
+            <img src="assets/bot/reports.jpg" alt="لوحة تحليلات وتقارير المنصة">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <div class="ticker">
+      <div class="container ticker-inner">
+        <div class="ticker-item"><span class="ticker-value">XAUUSD</span><span class="ticker-label">الذهب والأسواق</span></div>
+        <div class="ticker-item"><span class="ticker-value">15 MIN</span><span class="ticker-label">تنبيهات استباقية</span></div>
+        <div class="ticker-item"><span class="ticker-value">MT5 LIVE</span><span class="ticker-label">ربط مباشر مع الحساب</span></div>
+        <div class="ticker-item"><span class="ticker-value">0 → 6</span><span class="ticker-label">مستويات الأكاديمية</span></div>
+      </div>
+    </div>
+
+    <!-- Summary Directory Cards -->
+    <section style="background:var(--ink); padding: 110px 0;">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">أقسام المنصة</div>
+          <h2 class="section-title">اختر القسم الذي تريد الانتقال إليه</h2>
+          <p class="section-copy">تم تصميم كل قسم في صفحة مستقلة لسهولة التصفح والوصول السريع إلى أدواتك المفضلة.</p>
+        </div>
+
+        <div class="home-cards">
+          <div class="home-card">
+            <div>
+              <div class="hc-num">01 / الباقات والاشتراكات</div>
+              <h3>الاشتراكات والباقات</h3>
+              <p>تعرف على الباقة الشاملة، جداول الإشارات، حزمة مؤشرات AAFX، وبوت التحليل الآلي AI.</p>
+            </div>
+            <a class="hc-link" href="pricing.html">تصفح الأسعار والباقات ↗</a>
+          </div>
+
+          <div class="home-card">
+            <div>
+              <div class="hc-num">02 / المنصة وأدوات الشارت</div>
+              <h3>المنصة والجداول الحية</h3>
+              <p>استكشف شارت المنصة متعدد الفريمات، مؤشرات VWAP، Volume Profile، وجداول الإشارات.</p>
+            </div>
+            <a class="hc-link" href="tables.html">استعراض المنصة والجداول ↗</a>
+          </div>
+
+          <div class="home-card">
+            <div>
+              <div class="hc-num">03 / الأخبار والتحليلات اليومية</div>
+              <h3>الأخبار الاقتصادية والتحليلات</h3>
+              <p>تابع التقويم الاقتصادي، أثر الفيدرالي عبر CME FedWatch، والتحليلات المجانية متعددة الفريمات.</p>
+            </div>
+            <a class="hc-link" href="news.html">عرض الأخبار والتحليلات ↗</a>
+          </div>
+
+          <div class="home-card">
+            <div>
+              <div class="hc-num">04 / الأكاديمية والتعليم</div>
+              <h3>الأكاديمية ودليل التشغيل</h3>
+              <p>خارطة الطريق التعليمية من المستوى 0 إلى 6، ودليل الإعداد والربط مع منصة MT5 خطوة بخطوة.</p>
+            </div>
+            <a class="hc-link" href="academy.html">الدخول للأكاديمية ودليل التشغيل ↗</a>
+          </div>
+          <div class="home-card hc-cyan">
+            <div>
+              <div class="hc-num">05 / منصة التداول · Trading Platform</div>
+              <h3>منصة ABU AYOUB FX</h3>
+              <p>شارتات مباشرة، مدارس التحليل مع إشارات تلقائية، مؤشرات أبو أيوب الأصلية، فوت برينت، باك تيست وحسابات تجريبية.</p>
+            </div>
+            <a class="hc-link" href="platform/">افتح المنصة ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+<div class="pro-sec">
+<div class="container">
 <section class="sec" id="features"><h3>📈 ماذا تقدّم المنصة · Features</h3>
  <div class="grid">
   <div class="card"><span class="ico">🏫</span><h4>مدارس التحليل وإشارات تلقائية</h4><p>ICT · SMC · SK · الموجي · الرقمي · الكلاسيكي والتحليل الزمني — مع منطقة دخول ووقف وأهداف وتنبيه فوري عند ظهور صفقة.</p></div>
@@ -69,6 +156,9 @@ html{scroll-behavior:smooth}section{scroll-margin-top:84px}
  </div>
 </section>
 
+</div></div>
+<div class="pro-sec">
+<div class="container">
 <section class="sec" id="install"><h3>📲 تثبيت التطبيق — اختر جهازك · Install</h3>
  <div class="grid">
   <div class="card"><h4>🤖 أندرويد · Android</h4><a class="btn pri" href="platform/ABU-AYOUB-FX-Android.apk" download>⬇ تحميل ملف التثبيت APK</a>
@@ -81,6 +171,9 @@ html{scroll-behavior:smooth}section{scroll-margin-top:84px}
  </div>
 </section>
 
+</div></div>
+<div class="pro-sec">
+<div class="container">
 <section class="sec" id="channels"><h3>🎓 التحليلات والقنوات · Channels</h3>
  <div class="grid">
   <div class="card"><h4>✈️ تيليجرام</h4><p>تحليلات تعليمية للذهب XAUUSD والإشارات ونتائج الصفقات.</p><a class="btn" href="https://t.me/Abu_Ayoub_Trading_Strategy_Tutor">قناة التيليجرام</a></div>
@@ -89,19 +182,89 @@ html{scroll-behavior:smooth}section{scroll-margin-top:84px}
  </div>
 </section>
 
+</div></div>
+<div class="pro-sec">
+<div class="container">
 <section class="sec en"><div class="card">
  <p>Educational gold (XAUUSD) technical analysis by ABU AYOUB FX, published as videos on YouTube, TikTok and Telegram.</p>
  <p><b>ABU AYOUB FX Publisher</b> is a private tool used only by the account owner to publish his own analysis videos to his own TikTok and YouTube accounts.</p>
 </div></section>
-</div>
+</div></div>
+  </main>
 
-<footer><div class="wrap"><a href="index.html">Home</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a> · <a href="platform/">Trading Platform</a><br>© 2026 ABU AYOUB FX · Contact: <a href="https://t.me/Abu_Ayoub_QF">t.me/Abu_Ayoub_QF</a></div></footer>
-<script>
-// highlight the section in view · تمييز القسم الظاهر
-(()=>{const L=[...document.querySelectorAll('#nav a[href^="#"]')],S=L.map(a=>document.querySelector(a.getAttribute('href')));
- const set=id=>L.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id));
- L.forEach(a=>a.addEventListener('click',()=>set(a.getAttribute('href').slice(1))));
- const upd=()=>{const y=scrollY+130;let cur=S[0].id;for(const s of S)if(s&&s.offsetTop<=y)cur=s.id;if(innerHeight+scrollY>=document.body.scrollHeight-4)cur=S[S.length-1].id;set(cur)};
- addEventListener('scroll',upd,{passive:true});upd()})();
-</script>
-</body></html>
+  <div class="disclaimer">
+    <div class="container">
+      <p><b>تنبيه هام:</b> التداول في الأسواق المالية ينطوي على مخاطر عالية وقد يؤدي إلى خسارة رأس المال. المحتوى والأدوات المقدمة للتعليم والتحليل ولا تعتبر توصية استثمارية مباشرة.</p>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <div style="font-weight: 800; color: var(--gold-light);">ABU AYOUB FX</div>
+        <div style="font-size: 11px; margin-top: 4px;">جميع الحقوق محفوظة © 2026 ABU AYOUB FX</div>
+      </div>
+      <ul class="footer-links">
+        <li><a href="https://t.me/Abu_Ayoub_Trading_Strategy_Tutor" target="_blank">تيليغرام</a></li>
+        <li><a href="https://youtube.com/@qutadaalfannad" target="_blank">يوتيوب</a></li>
+        <li><a href="https://www.tiktok.com/@qutadaalfannad78" target="_blank">تيك توك</a></li>
+        <li><a href="platform/">Trading Platform</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="terms.html">Terms of Service</a></li>
+        <li><a href="https://t.me/Abu_Ayoub_QF" target="_blank">Contact</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script>
+    /* شريط الأخبار العاجلة الحي (RSS) */
+    const RSS_FEEDS = [
+      'https://news.google.com/rss/search?q=(gold+OR+XAU+OR+Fed+OR+inflation+OR+bitcoin+OR+war)+when:12h&hl=en-US&gl=US&ceid=US:en',
+      'https://cointelegraph.com/rss'
+    ];
+    const ticker = document.getElementById('breakingNewsTicker');
+    let breakingItems = [];
+
+    function parseRSS(xml) {
+      const doc = new DOMParser().parseFromString(xml, 'text/xml');
+      return [...doc.querySelectorAll('item')].slice(0, 8).map(it => ({
+        title: (it.querySelector('title')?.textContent || '').trim(),
+        link:  (it.querySelector('link')?.textContent || '').trim(),
+        desc:  (it.querySelector('description')?.textContent || '').replace(/<[^>]+>/g, '').trim(),
+        date:  new Date(it.querySelector('pubDate')?.textContent || Date.now()),
+        source: (it.querySelector('source')?.textContent || '').trim()
+      })).filter(x => x.title && x.link);
+    }
+
+    function renderTicker() {
+      if (!breakingItems.length) {
+        ticker.innerHTML = '<div class="breaking-card"><span class="b-time">—</span><span class="b-text">لا أخبار عاجلة الآن — تابعنا على تيليغرام.</span></div>';
+        return;
+      }
+      ticker.innerHTML = breakingItems.map((n, i) =>
+        '<div class="breaking-card">' +
+          '<span class="b-time">' + n.date.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Berlin' }) + '</span>' +
+          '<span class="b-text">' + n.title.slice(0, 100) + (n.title.length > 100 ? '…' : '') + '</span>' +
+          '<a class="b-btn" href="news.html">التفاصيل ↗</a>' +
+        '</div>'
+      ).join('');
+    }
+
+    async function loadBreaking() {
+      let all = [];
+      for (const url of RSS_FEEDS) {
+        try {
+          const r = await fetch('https://api.allorigins.win/raw?url=' + encodeURIComponent(url));
+          if (!r.ok) continue;
+          all = all.concat(parseRSS(await r.text()));
+        } catch (e) {}
+      }
+      all.sort((a, b) => b.date - a.date);
+      breakingItems = all.slice(0, 10);
+      renderTicker();
+    }
+    loadBreaking();
+    setInterval(loadBreaking, 300000);
+  </script>
+</body>
+</html>

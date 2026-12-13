@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="logo.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>الأخبار والتحليلات | Abu Ayoub FX</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css?v=3">
+</head>
+<body>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/logo.png" alt="Logo">
+        <div class="brand-name">ABU AYOUB FX<small>TRADING &amp; ANALYSIS</small></div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">🏠 الرئيسية<span class="en"> · Home</span></a></li>
+        <li><a href="pricing.html">💎 الاشتراكات<span class="en"> · Plans</span></a></li>
+        <li><a href="tables.html">📊 المنصة والجداول<span class="en"> · Tools</span></a></li>
+        <li><a href="news.html" class="active">📰 الأخبار<span class="en"> · News</span></a></li>
+        <li><a href="academy.html">🎓 الأكاديمية<span class="en"> · Academy</span></a></li>
+        <li><a href="trades.html">📈 الصفقات<span class="en"> · Trades</span></a></li>
+      </ul>
+      <div class="nav-ctas"><a class="nav-cta cyan" href="platform/">🚀 المنصة<span class="en"> · Platform</span></a><a class="nav-cta" href="https://t.me/Abu_Ayoub_Trading_Strategy_Tutor" target="_blank">انضم للقناة<span class="en"> · Join</span></a></div>
+    </div>
+  </header>
+
+  <div class="page-header container">
+    <div class="eyebrow">الأخبار والتحليلات</div>
+    <h1 class="page-title">السوق لا ينتظر<br><em>خليك مستعد قبل الخبر.</em></h1>
+    <p class="page-copy">تقويم اقتصادي حي، أثر الفيدرالي عبر CME FedWatch، وتحليلات مجانية يومية متعددة الفريمات — كلها في مكان واحد.</p>
+  </div>
+
+  <!-- Economic calendar -->
+  <section style="padding-top: 30px;">
+    <div class="container">
+      <div class="split">
+        <div class="news-card">
+          <div class="nc-head"><b>أخبار الأسبوع الاقتصادية</b><span id="ncWeek">—</span></div>
+          <div class="nc-holiday" id="ncHoliday" style="display:none;"></div>
+          <table class="nc-table">
+            <thead>
+              <tr><th>الوقت</th><th>العملة</th><th>الأهمية</th><th>الخبر</th><th>المتوقع</th><th>السابق</th><th>الأثر</th></tr>
+            </thead>
+            <tbody id="ncBody">
+              <tr><td colspan="7" style="padding:24px;color:#9AA6BF">جاري جلب التقويم الاقتصادي...</td></tr>
+            </tbody>
+          </table>
+          <div class="nc-reading" id="ncReading"><b>القراءة:</b> بانتظار بيانات التقويم...</div>
+          <div class="nc-foot"><span>Powered by Abu Ayoub FX NewsBot</span><span>Europe/Berlin</span></div>
+        </div>
+        <div>
+          <div class="eyebrow">تقارير ومواعيد الأخبار</div>
+          <h2 class="section-title">خليك مستعد<br><em>قبل صدور الخبر.</em></h2>
+          <ul class="feature-list">
+            <li><span class="num">✓</span><span><b>متابعة الأحداث الاقتصادية:</b> تحديث حي من المصدر الرسمي.</span></li>
+            <li><span class="num">✓</span><span><b>إشعار استباقي قبل الخبر:</b> تنبيه يسبق الموعد للتأمين أو إغلاق الصفقات.</span></li>
+            <li><span class="num">✓</span><span><b>تحليل أثر الخبر:</b> قراءة استباقية للاتجاه المعتاد على الذهب والدولار.</span></li>
+            <li><span class="num">✓</span><span><b>اضغط على أي خبر</b> لعرض تفاصيله الكاملة وتأثيره المتوقع.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Free daily analyses -->
+  <section style="background: var(--panel);">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">التحليلات المجانية</div>
+        <h2 class="section-title">تحليل يومي متعدد الفريمات<br><em>بالتناوب على كل الأصول.</em></h2>
+        <p class="section-copy">ينشر بوت الإدارة تحليلاً مجانياً كل يوم لأحد الأصول الرئيسية بالتناوب، يغطي كل الفريمات من الأسبوعي حتى 15 دقيقة.</p>
+      </div>
+
+      <div class="split">
+        <div class="analysis-panel">
+          <div class="analysis-asset">
+            <div class="aa-icon" id="aaIcon">XAU</div>
+            <div>
+              <h4 id="aaName">الذهب — XAUUSD</h4>
+              <small id="aaFocus">أصل اليوم المبرمج للتحليل التناوبي</small>
+            </div>
+          </div>
+          <ul class="tf-list">
+            <li><span class="tf-name">إطار 1 أسبوع (W1)</span><span class="tf-val" id="tfW1">الاتجاه العام</span></li>
+            <li><span class="tf-name">إطار 1 يوم (D1)</span><span class="tf-val" id="tfD1">السيولة اليومية</span></li>
+            <li><span class="tf-name">إطار 4 ساعات (H4)</span><span class="tf-val" id="tfH4">بنية السوق</span></li>
+            <li><span class="tf-name">إطار 1 ساعة (H1)</span><span class="tf-val" id="tfH1">مناطق الدخول</span></li>
+            <li><span class="tf-name">إطار 15 دقيقة (M15)</span><span class="tf-val" id="tfM15">التأكيد والتوقيت</span></li>
+          </ul>
+          <div class="fed-box">
+            <h4>🏛 أداة تتبع الفائدة — CME FedWatch</h4>
+            <p id="fedSummary">توقعات الفيدرالي: تثبيت الفائدة مع ترجيح مسار التهدئة — يدعم استقرار أصول الملاذ الآمن.</p>
+          </div>
+        </div>
+        <div>
+          <h3 style="font-size:26px;font-weight:800;margin-bottom:14px;color:var(--gold-light)">كيف يعمل التحليل التناوبي؟</h3>
+          <p style="color:var(--muted);font-size:14px;line-height:1.9;margin-bottom:18px">
+            يرسل بوت الإدارة تقريراً يومياً واحداً يجمع بين ترجيح الفيدرالي من بورصة شيكاغو (CME) وتحليلاً فنياً متكاملاً لأصل واحد بالتناوب بين الذهب والناسداك والداو والنفط والبيتكوين.
+          </p>
+          <ul class="feature-list">
+            <li><span class="num">01</span><span><b>الدورة اليومية:</b> أصل مختلف كل يوم لتغطية السوق بالكامل خلال أسبوع.</span></li>
+            <li><span class="num">02</span><span><b>خمسة فريمات:</b> من أسبوعي إلى 15 دقيقة في تقرير واحد.</span></li>
+            <li><span class="num">03</span><span><b>ترجيح الفائدة:</b> احتمالات CME التي تتبع قرار الفيدرالي.</span></li>
+            <li><span class="num">04</span><span><b>مجاني بالكامل:</b> يُنشر تلقائياً في قناة البوت يومياً.</span></li>
+          </ul>
+          <a class="button primary" style="margin-top:18px" href="https://t.me/Abu_Ayoub_Trading_Strategy_Tutor" target="_blank">تابع التحليلات في القناة ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- News detail modal -->
+  <div class="news-modal" id="newsModal">
+    <div class="news-modal-box">
+      <button class="modal-close" onclick="closeNewsModal()">✕</button>
+      <h3 id="modalNewsTitle">عنوان الخبر</h3>
+      <div class="meta">
+        <span id="modalNewsTime">التوقيت</span>
+        <span id="modalNewsSource">العملة</span>
+      </div>
+      <div class="body-text" id="modalNewsBody">—</div>
+      <div class="impact-box">
+        <h4>⚡ التأثير المتوقع على الأسواق</h4>
+        <div class="impact-body" id="modalNewsImpact">—</div>
+      </div>
+      <a class="button secondary" id="modalSourceLink" href="#" target="_blank" style="width:100%">مصدر الخبر ↗</a>
+    </div>
+  </div>
+
+  <div class="disclaimer">
+    <div class="container">
+      <p><b>تنبيه هام:</b> التداول في الأسواق المالية ينطوي على مخاطر عالية وقد يؤدي إلى خسارة رأس المال. المحتوى والأدوات المقدمة للتعليم والتحليل ولا تعتبر توصية استثمارية مباشرة.</p>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <div style="font-weight: 800; color: var(--gold-light);">ABU AYOUB FX</div>
+        <div style="font-size: 11px; margin-top: 4px;">جميع الحقوق محفوظة © 2026 ABU AYOUB FX</div>
+      </div>
+      <ul class="footer-links">
+        <li><a href="https://t.me/Abu_Ayoub_Trading_Strategy_Tutor" target="_blank">تيليغرام</a></li>
+        <li><a href="https://youtube.com/@qutadaalfannad" target="_blank">يوتيوب</a></li>
+        <li><a href="https://www.tiktok.com/@qutadaalfannad78" target="_blank">تيك توك</a></li>
+        <li><a href="platform/">Trading Platform</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="terms.html">Terms of Service</a></li>
+        <li><a href="https://t.me/Abu_Ayoub_QF" target="_blank">Contact</a></li>
+      </ul>
+    </div>
+  </footer>
+
+<script>
+/* ───────── التقويم الاقتصادي الحي 🗓 ───────── */
+const FEED = 'https://nfs.faireconomy.media/ff_calendar_thisweek.json';
+const IMP = { High: '#FF4D4D', Medium: '#FF9F43', Low: '#F2C94C', Holiday: '#C9A2FF' };
+const DICT = {
+  'Non-Farm Employment Change':'الوظائف غير الزراعية','Unemployment Rate':'معدل البطالة',
+  'Unemployment Claims':'طلبات إعانة البطالة','CPI y/y':'مؤشر أسعار المستهلك السنوي',
+  'CPI m/m':'مؤشر أسعار المستهلك الشهري','Core CPI m/m':'مؤشر أسعار المستهلك الأساسي الشهري',
+  'Core CPI y/y':'مؤشر أسعار المستهلك الأساسي السنوي','PPI m/m':'مؤشر أسعار المنتجين الشهري',
+  'Core PCE Price Index m/m':'مؤشر نفقات الاستهلاك الأساسي الشهري',
+  'Average Hourly Earnings m/m':'متوسط الأجر بالساعة الشهري',
+  'ADP Non-Farm Employment Change':'وظائف القطاع الخاص ADP','JOLTS Job Openings':'فرص العمل JOLTS',
+  'Federal Funds Rate':'قرار الفائدة الأمريكية','FOMC Statement':'بيان لجنة الفيدرالي',
+  'FOMC Press Conference':'المؤتمر الصحفي للفيدرالي','FOMC Meeting Minutes':'محضر اجتماع الفيدرالي',
+  'Fed Chair Powell Speaks':'كلمة رئيس الفيدرالي باول','Main Refinancing Rate':'قرار الفائدة الأوروبية',
+  'ECB Press Conference':'المؤتمر الصحفي للمركزي الأوروبي','Official Bank Rate':'قرار الفائدة البريطانية',
+  'BOJ Policy Rate':'قرار الفائدة اليابانية','Overnight Rate':'قرار الفائدة الكندية',
+  'Cash Rate':'قرار الفائدة الأسترالية','Official Cash Rate':'قرار الفائدة النيوزيلندية',
+  'SNB Policy Rate':'قرار الفائدة السويسرية','Advance GDP q/q':'الناتج المحلي الإجمالي المبدئي الربعي',
+  'GDP q/q':'الناتج المحلي الإجمالي الربعي','Retail Sales m/m':'مبيعات التجزئة الشهرية',
+  'Core Retail Sales m/m':'مبيعات التجزئة الأساسية الشهرية','ISM Manufacturing PMI':'مؤشر ISM الصناعي',
+  'ISM Services PMI':'مؤشر ISM الخدمي','Flash Manufacturing PMI':'مؤشر مديري المشتريات الصناعي المبدئي',
+  'Flash Services PMI':'مؤشر مديري المشتريات الخدمي المبدئي',
+  'Prelim UoM Consumer Sentiment':'ثقة المستهلك الأولية - جامعة ميشيغان',
+  'Revised UoM Consumer Sentiment':'ثقة المستهلك النهائية - جامعة ميشيغان',
+  'CB Consumer Confidence':'ثقة المستهلك CB','Durable Goods Orders m/m':'طلبيات السلع المعمرة الشهرية',
+  'Building Permits':'تصاريح البناء','Housing Starts':'المساكن المبدوءة',
+  'Existing Home Sales':'مبيعات المنازل القائمة','New Home Sales':'مبيعات المنازل الجديدة',
+  'Crude Oil Inventories':'مخزونات النفط الخام','Natural Gas Storage':'مخزونات الغاز الطبيعي',
+  'Trade Balance':'الميزان التجاري','Industrial Production m/m':'الإنتاج الصناعي الشهري',
+  'German Prelim CPI m/m':'مؤشر أسعار المستهلك الألماني المبدئي',
+  'German Ifo Business Climate':'مؤشر Ifo الألماني','Bank Holiday':'عطلة رسمية'
+};
+const NEG = /rate|cpi|ppi|inflation|nfp|employment|job|payroll|gdp|sales|retail|pmi|sentiment|confidence|permit|start|production|earnings|claims|balance/i;
+const pad = n => String(n).padStart(2, '0');
+const curOf = e => e.country || e.currency || 'USD';
+const val = v => (v === null || v === undefined || v === '') ? '—' : String(v);
+const arrow = d => d > 0 ? '<span class="up">▲</span>' : d < 0 ? '<span class="down">▼</span>' : '<span style="color:#9AA6BF">◆</span>';
+
+function zones(iso) {
+  const d = new Date(iso);
+  const fmt = tz => new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(d).reduce((a, p) => (a[p.type] = p.value, a), {});
+  const b = fmt('Europe/Berlin'), r = fmt('Asia/Riyadh'), u = fmt('Asia/Dubai');
+  const m = +b.hour * 60 + +b.minute;
+  const period = m <= 90 ? 'بعد منتصف الليل' : m < 720 ? 'صباحاً' : m <= 875 ? 'ظهراً' : m <= 1080 ? 'عصراً' : 'مساءً';
+  return { berlin: b.hour + ':' + b.minute, period, riyadh: r.hour + ':' + r.minute, dubai: u.hour + ':' + u.minute, key: b.year + b.month + b.day };
+}
+
+function impactText(cur, title) {
+  const bullish = NEG.test(title);
+  if (cur === 'USD') return 'USD ' + arrow(1) + ' · الذهب ' + arrow(-1);
+  if (['EUR','GBP','JPY','CAD','AUD','NZD','CHF','CNY'].includes(cur)) return cur + ' ' + arrow(1) + ' · الدولار ' + arrow(-1);
+  return cur + ' ' + arrow(1);
+}
+
+let newsCache = [];
+function renderNews(raw) {
+  const body = document.getElementById('ncBody'), read = document.getElementById('ncReading'), wk = document.getElementById('ncWeek');
+  const items = (raw || []).filter(e => e && e.date && !isNaN(new Date(e.date).getTime()) && IMP[e.impact]);
+  if (!items.length) { body.innerHTML = '<tr><td colspan="7" style="padding:24px;color:#9AA6BF">لا توجد بيانات تقويم متاحة حالياً.</td></tr>'; return; }
+  items.forEach(e => e._z = zones(e.date));
+  const today = zones(new Date().toISOString()).key;
+  const keys = [...new Set(items.map(e => e._z.key))].filter(k => k >= today).sort();
+  const day = keys.find(k => items.some(e => e._z.key === k && e.impact !== 'Holiday')) || keys[0] || '';
+  let list = day ? items.filter(e => e._z.key === day) : items;
+  const d0 = new Date(list[0].date), d1 = new Date(items[items.length - 1].date);
+  wk.textContent = d0.getDate() + ' — ' + d1.getDate() + ' · ' + pad(d0.getMonth() + 1) + ' · ' + d0.getFullYear();
+  const hol = list.filter(e => e.impact === 'Holiday');
+  const rows = list.filter(e => e.impact !== 'Holiday').slice(0, 12);
+  newsCache = rows;
+  body.innerHTML = rows.map((e, i) => {
+    const z = e._z, hi = e.impact === 'High';
+    return '<tr' + (hi ? ' class="high"' : '') + ' onclick="openNewsModal(' + i + ')">' +
+      '<td class="nc-time"><b>' + z.berlin + '</b><span>(' + z.period + ')<br>🇸🇾🇸🇦 ' + z.riyadh + ' · 🇦🇪 ' + z.dubai + '</span></td>' +
+      '<td>' + curOf(e) + '</td>' +
+      '<td><span class="nc-imp" style="background:' + IMP[e.impact] + '"></span></td>' +
+      '<td style="text-align:right">' + (DICT[e.title] || e.title) + '</td>' +
+      '<td>' + val(e.forecast) + '</td><td>' + val(e.previous) + '</td>' +
+      '<td>' + impactText(curOf(e), e.title) + '</td></tr>';
+  }).join('');
+  const h = document.getElementById('ncHoliday');
+  if (hol.length && h) {
+    h.style.display = 'flex';
+    h.innerHTML = '<span class="nc-imp" style="background:' + IMP.Holiday + '"></span><span><b>' + hol.map(e => curOf(e) + ' — ' + (DICT[e.title] || e.title)).join(' · ') + '</b></span>';
+  }
+  const highN = rows.filter(e => e.impact === 'High').length;
+  read.innerHTML = '<b>القراءة:</b> ' + rows.length + ' أخبار اليوم · ' + highN + ' خبر عالي الأهمية · اضغط على أي خبر لعرض التفاصيل.';
+}
+
+function openNewsModal(i) {
+  const e = newsCache[i]; if (!e) return;
+  const z = e._z;
+  document.getElementById('modalNewsTitle').textContent = DICT[e.title] || e.title;
+  document.getElementById('modalNewsTime').textContent = z.berlin + ' (' + z.period + ')';
+  document.getElementById('modalNewsSource').textContent = curOf(e) + ' · ' + (e.impact === 'High' ? 'أهمية عالية' : e.impact === 'Medium' ? 'متوسطة' : 'منخفضة');
+  document.getElementById('modalNewsBody').textContent =
+    'الخبر: ' + (DICT[e.title] || e.title) + ' — الأهمية: ' + e.impact +
+    ' · المتوقع: ' + val(e.forecast) + ' · السابق: ' + val(e.previous) +
+    '. يُنشر عبر بوت Abu Ayoub FX مع تحديث فوري للرقم الفعلي وتأثيره على الأسواق لحظة الصدور.';
+  document.getElementById('modalNewsImpact').innerHTML =
+    impactText(curOf(e), e.title) + '<br><span style="color:#9AA6BF;font-size:12px">اتجاه «إذا جاء أعلى من المتوقع» — وإذا جاء أقل فالأثر عادةً بالعكس.</span>';
+  document.getElementById('modalSourceLink').href = 'https://www.forexfactory.com/calendar';
+  document.getElementById('newsModal').classList.add('active');
+}
+function closeNewsModal() { document.getElementById('newsModal').classList.remove('active'); }
+
+/* v3.0: the bot's Apps Script calendar first (no CORS issues), then ForexFactory direct, then proxy */
+const CAL = 'https://script.google.com/macros/s/AKfycbzKmNdppq-e_VoHG47yG-zosu6m7g4_jSLLf4F1DcNI3QAYh0z00bs8GatwuMchN-a7/exec?cal=week';
+const fromCal = a => (a && a.ev) ? a.ev.map(e => ({ title: e.title, country: e.cur, impact: e.imp, forecast: e.fc, previous: e.pv, actual: e.ac, date: new Date(e.t).toISOString() })) : a;
+async function loadCal() {
+  for (const u of [CAL, FEED, 'https://api.allorigins.win/raw?url=' + encodeURIComponent(FEED)]) {
+    try { const r = await fetch(u); if (!r.ok) continue; const a = fromCal(await r.json()); if (Array.isArray(a)) { renderNews(a); return; } } catch (e) {}
+  }
+}
+loadCal();
+setInterval(loadCal, 120000);
+
+/* ───────── التحليل التناوبي اليومي ───────── */
+const ASSETS = [
+  { key:'XAU', name:'الذهب — XAUUSD', focus:'مستويات السيولة ومناطق الطلب والعرض.' },
+  { key:'SLV', name:'الفضة — XAGUSD', focus:'حركة المعادن الثمينة والارتباط بالذهب.' },
+  { key:'BTC', name:'البيتكوين — BTCUSD', focus:'حركة السيولة الرقمية ومستويات الاختراق.' },
+  { key:'ETH', name:'الإيثيريوم — ETHUSD', focus:'العقود الذكية واتجاهات السوق الرقمي.' },
+  { key:'YM',  name:'داو جونز — US30s', focus:'الأسهم القيادية والمؤشرات الصناعية.' },
+  { key:'NQ',  name:'ناسداك — US100s', focus:'أداء أسهم التكنولوجيا وعوائد السندات.' },
+  { key:'OIL', name:'النفط — USOILs', focus:'بيانات المخزونات والتوترات الجيوسياسية.' }
+];
+const dayIdx = Math.floor(Date.now() / 86400000) % ASSETS.length;
+const a = ASSETS[dayIdx];
+document.getElementById('aaIcon').textContent = a.key;
+document.getElementById('aaName').textContent = a.name;
+document.getElementById('aaFocus').textContent = a.focus;
+</script>
+</body>
+</html>
