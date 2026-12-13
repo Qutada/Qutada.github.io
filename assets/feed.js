@@ -67,6 +67,37 @@ const TFL = { '15m': 'M15', '30m': 'M30', '1h': 'H1', '4h': 'H4', '1d': 'D1' }, 
 const ago = t => { const m = Math.max(0, Math.round((Date.now() - t) / 60000)); return m < 60 ? 'منذ ' + m + ' د' : m < 1440 ? 'منذ ' + Math.floor(m / 60) + ' س' : 'منذ ' + Math.floor(m / 1440) + ' يوم'; };
 const cal = () => getJSON(BOT + '?cal=week', 'aafx_cal', 120000).then(d => CAL = (d && d.ev) || []);
 
+
+/* ---------- 🃏 v1.1 بطاقة تحديث الصفقة (على غرار بطاقات بوت الإدارة) — تظهر عند الضغط على أي إشارة ---------- */
+const SIGU = [], SPIP = { XAUUSD: 0.1, XAGUSD: 0.002, BTCUSD: 10, ETHUSD: 10, US30: 10, NAS100: 10, USOIL: 0.1 };
+const VMIN = k => /BTC|ETH/.test(k) ? '0.01' : /US30|NAS/.test(k) ? '0.1' : '0.01';
+function updCard(u) {
+  const { L, k, px } = u, A = AS[k] || { ar: k, ic: '📈' }, m = L.m || {}, buy = L.k === 'buy', d = buy ? 1 : -1, pip = SPIP[k] || 1, now = Date.now();
+  const e = buy ? L.e1 : L.e2, pp = m.pp || 0, P = x => `${x > 0 ? '+' : ''}${(Math.round(x * 10) / 10).toFixed(1)}`;
+  const st = m.st || 'wait', stg = m.stg || 0, done = ['sl', 'be', 'trail', 'tp'].includes(st);
+  const title = !m.st ? 'قيد المتابعة' : st === 'wait' ? 'بانتظار الوصول لمنطقة الدخول' : st === 'sl' ? 'ضرب وقف الخسارة بإغلاق شمعة الفريم' : st === 'be' ? 'إغلاق على الدخول + السبريد بعد جني 75%' : st === 'trail' ? 'إغلاق على الوقف المتحرك بعد جني 75%' : st === 'tp' ? 'تحققت الأهداف — إغلاق الصفقة' : stg ? `تحقق الهدف ${['', 'الأول', 'الثاني', 'الثالث'][stg] || stg}` : 'تم تفعيل منطقة الدخول';
+  const left = t => Math.max(0, (t - (px || e)) * d / pip);
+  const tp = (t, j) => { const hit = st === 'tp' || stg > j; return `<div class="uc-box ${hit ? 'hit' : ''}"><small>TP${j + 1}</small><b>${fmt(t, t)}</b><i>${hit ? 'تحقق ✅' + (j === 0 ? ' · 75%' : '') : st === 'sl' || done ? '—' : 'باقي ' + P(left(t)).replace('+', '') + ' Pips'}</i></div>`; };
+  const slNow = m.sl != null ? m.sl : null, moved = slNow != null && stg > 0;
+  const sl = `<div class="uc-box sl ${moved ? 'old' : ''}"><small>SL ${moved ? 'السابق' : ''}</small><b>${fmt(L.sl, L.sl)}</b><i>${moved ? 'سابق' : 'إغلاق شمعة ' + (TFL[L.tf] || L.tf)}</i></div>`
+    + (moved ? `<div class="uc-box nsl"><small>🛡 ${Math.abs(slNow - (e + d * 0)) > 0 && Math.abs((slNow - e) * d / pip) > 15 ? 'وقف متحرك' : 'الوقف الجديد'}</small><b>${fmt(slNow, slNow)}</b><i>مضمون ${P((slNow - e) * d / pip)} Pips</i></div>` : '');
+  const acts = !m.st || st === 'wait' ? ['انتظار وصول السعر إلى منطقة الدخول', 'الالتزام بالوقف المحدد بإغلاق شمعة الفريم'] : st === 'open' && !stg ? ['الصفقة مفعّلة — متابعة الهدف الأول', 'الوقف يتفعّل بإغلاق شمعة ' + (TFL[L.tf] || L.tf) + (buy ? ' تحت ' : ' فوق ') + 'المستوى']
+    : st === 'open' ? ['جني 75% من العقود عند الهدف الأول', 'نقل وقف الخسارة إلى الدخول + السبريد', 'كل تقدّم 50 Pips يتحرك الوقف 50 Pips'] : st === 'sl' ? ['إغلاق الصفقة بالوقف', 'الالتزام بإدارة رأس المال'] : ['تم إغلاق الصفقة', 'النقاط محسوبة: 75% عند الهدف الأول + الباقي حتى الإغلاق'];
+  return `<div class="fcard ucard ${buy ? 'b' : 's'}">${head(`${buy ? 'BUY' : 'SELL'} UPDATE`, `${k} · ${TFL[L.tf] || L.tf} · ${String(L.sn).split(' · ')[0]} · ${dayStr(now)}`)}
+    <h4 class="uc-t">${buy ? '🟢' : '🔴'} تحديث تحليل لصفقة ${buy ? 'شراء' : 'بيع'} ${A.ar}</h4>${times(now)}
+    <div class="uc-pp ${pp > 0 ? 'up' : pp < 0 ? 'dn' : 'mid'}"><div><b>${title}</b><small>${st === 'open' ? 'الأرباح الجارية الآن' : done ? 'النتيجة النهائية' : 'السعر الحالي'} · ${px ? fmt(px, px) : '—'}</small></div><em><bdi dir="ltr">${m.st && st !== 'wait' ? P(pp) : '0.0'}</bdi> <span>Pips</span></em><small class="uc-usd"><bdi dir="ltr">≈ ${P(pp / 10)}$ · 0.01 lot</bdi></small></div>
+    <div class="uc-grid">${L.tps.slice(0, 3).map(tp).join('')}${sl}</div>
+    <div class="fc-row"><span>منطقة الدخول</span><b>${fmt(L.e2, L.e2)} – ${fmt(L.e1, L.e1)}</b></div><div class="fc-row"><span>الإطار الزمني · المدرسة</span><b>${TFL[L.tf] || L.tf} · ${String(L.sn).split(' · ')[0]}</b></div>
+    <div class="uc-act"><h5>📌 الإجراء الآن</h5>${acts.map(a => `<p>• ${a}</p>`).join('')}</div>
+    <div class="fc-mm">الإلتزام بإدارة رأس المال عقد ${VMIN(k)} لكل 500$</div>${foot}</div>`;
+}
+function updOpen(i) {
+  const u = SIGU[i]; if (!u) return; let o = document.getElementById('ucModal');
+  if (!o) { o = document.createElement('div'); o.id = 'ucModal'; o.className = 'uc-modal'; o.addEventListener('click', ev => { if (ev.target === o || ev.target.closest('.uc-x')) o.classList.remove('on'); }); document.body.appendChild(o); }
+  o.innerHTML = `<div class="uc-wrap"><button class="uc-x" aria-label="إغلاق">✕</button>${updCard(u)}</div>`; o.classList.add('on');
+}
+document.addEventListener('click', ev => { const x = ev.target.closest('.fc-click[data-u]'); if (x) updOpen(+x.dataset.u); });
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape') { const o = document.getElementById('ucModal'); if (o) o.classList.remove('on'); } });
 /* ---------- direction helpers ---------- */
 function dir(v) { v = Number(v) || 0; return v >= 0.15 ? ['صاعد · شراء مرجّح', 'up'] : v <= -0.15 ? ['هابط · بيع مرجّح', 'dn'] : ['محايد / تذبذب', 'mid']; }
 const pct = v => (v >= 0 ? '+' : '−') + Math.abs(Math.round(v * 100)) + '%';
@@ -174,7 +205,7 @@ function renderSummary(el) {
       const SA = SIGS && SIGS.assets && SIGS.assets[k];
       const LL = SA ? (SA.tfs ? Object.values(SA.tfs) : (SA.last ? [SA.last] : [])).sort((x, y) => pri(y) - pri(x) || y.t - x.t || (TFR[y.tf] || 0) - (TFR[x.tf] || 0)).slice(0, 10) : [];   // الصفقات الجارية أولاً
       const reg = regOk(), LS2 = reg ? LL : LL.slice(0, 1);
-      const sigLine = (L, i) => `<span class="fc-sig ${L.k === 'buy' ? 'b' : 's'}${L.sid === 'abs' ? ' abs' : ''}">${L.sid === 'abs' ? '🎯' : '📡'} ${L.m && L.m.st === 'open' ? '⚡ جارية: ' : i ? '' : 'آخر إشارة: '}<b>${L.k === 'buy' ? '🟢 شراء' : '🔴 بيع'}</b> · <b>${TFL[L.tf] || L.tf}</b> · ${String(L.sn).split(' · ')[0]} · <bdi dir="ltr">${fmt(L.e2)} – ${fmt(L.e1)}</bdi> · 🛑 <bdi dir="ltr">${fmt(L.sl)}</bdi> · 🎯 <bdi dir="ltr">${L.tps.slice(0, 3).map(t => fmt(t)).join(' · ')}</bdi> ${mgTxt(L.m)} · <small>${ago(L.t)}</small></span>`;
+      const sigLine = (L, i) => `<span data-u="${SIGU.push({ L, k, px: SA.px }) - 1}" title="اضغط لعرض بطاقة التحديث" class="fc-sig fc-click ${L.k === 'buy' ? 'b' : 's'}${L.sid === 'abs' ? ' abs' : ''}">${L.sid === 'abs' ? '🎯' : '📡'} ${L.m && L.m.st === 'open' ? '⚡ جارية: ' : i ? '' : 'آخر إشارة: '}<b>${L.k === 'buy' ? '🟢 شراء' : '🔴 بيع'}</b> · <b>${TFL[L.tf] || L.tf}</b> · ${String(L.sn).split(' · ')[0]} · <bdi dir="ltr">${fmt(L.e2)} – ${fmt(L.e1)}</bdi> · 🛑 <bdi dir="ltr">${fmt(L.sl)}</bdi> · 🎯 <bdi dir="ltr">${L.tps.slice(0, 3).map(t => fmt(t)).join(' · ')}</bdi> ${mgTxt(L.m)} · <small>${ago(L.t)}</small></span>`;
       function mgTxt(m) { if (!m) return ' · <b class="fc-mg mid">⏳ قيد المتابعة</b>'; if (m.st === 'wait') return ' · <b class="fc-mg mid">⏳ بانتظار الوصول لمنطقة الدخول</b>'; const P = `<bdi dir="ltr">${m.pp > 0 ? '+' : ''}${(m.pp || 0).toFixed(1)} Pips</bdi>`;
         return ' · <b class="fc-mg ' + (m.st === 'sl' || (m.pp || 0) < 0 ? 'dn' : 'up') + '">' + (m.st === 'sl' ? '❌ وقف بإغلاق شمعة الفريم ' : m.st === 'be' ? '🛡 TP1 ✅ جُني 75% ثم خروج على الدخول + السبريد ' : m.st === 'trail' ? '🛡 TP1 ✅ جُني 75% ثم خروج على الوقف المتحرك ' : m.st === 'tp' ? '🏆 تحققت الأهداف ' : m.stg ? `TP${m.stg} ✅ جُني 75% · 🛡 الوقف ${m.sl != null ? '<bdi dir="ltr">' + fmt(m.sl) + '</bdi>' : 'على الدخول + السبريد'} ` : '⏳ مفعّلة ') + P + '</b>'; }
       const lock = (txt, href, cta) => `<a class="fc-sig fc-lock" href="${href || 'platform/?join=1'}"${href ? '' : ' target="_blank" rel="noopener"'}>🔒 ${txt} — <b>${cta || 'سجّل مجاناً ↗'}</b></a>`;
