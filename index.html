@@ -1,4 +1,4 @@
-<!doctype html><!-- ABU AYOUB FX homepage · v2.0 · 2026-12-13 · Pro cyan look (same as the platform v1.4.5) --><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><!-- ABU AYOUB FX homepage · v2.1 · 2026-12-13 · fixed top bar, section navigation --><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ABU AYOUB FX · منصة التداول والتحليل</title><meta name="description" content="ABU AYOUB FX — منصة تداول وتحليل: شارتات مباشرة، مدارس التحليل مع إشارات تلقائية، مؤشرات أبو أيوب، فوت برينت وحسابات تجريبية.">
 <meta name="theme-color" content="#000000"><link rel="icon" href="logo.png">
 <style>
@@ -39,15 +39,17 @@ a{color:#4fdcf3;text-decoration:none}a:hover{text-decoration:underline}
 .note{font-size:13px;color:#8fb1c6}
 .en{direction:ltr;text-align:left}
 footer{border-top:1px solid #1a4a66;margin-top:40px;padding:20px 0 30px;text-align:center;color:#8fb1c6;font-size:14px;background:#040b13}
-@media(max-width:640px){.top{position:static}.hero h1{font-size:30px}.nav{margin-inline-start:0}.btn{padding:6px 11px;font-size:13px}}
+html{scroll-behavior:smooth}section{scroll-margin-top:84px}
+.nav .btn.on{background:#00c5e8;border-color:#00c5e8;color:#00151e}.nav .btn.pri:not(.on){background:#0a1a29;border-color:#00c5e8;color:#4fdcf3}
+@media(max-width:640px){.top .wrap{gap:6px;padding-top:6px;padding-bottom:6px}.brand img{width:34px;height:34px}.brand b{font-size:16px}.brand small{display:none}.nav{margin-inline-start:0;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.nav::-webkit-scrollbar{display:none}.btn{padding:5px 10px;font-size:12.5px}.nav .btn{flex:0 0 auto}section{scroll-margin-top:104px}.hero h1{font-size:30px}}
 </style></head><body>
 <div class="top"><div class="wrap">
  <div class="brand"><img src="logo.png" alt="ABU AYOUB FX"><div><b>ABU AYOUB FX</b><small>منصة التداول والتحليل · Trading Platform</small></div></div>
- <nav class="nav"><a class="btn on" href="index.html">الرئيسية · Home</a><a class="btn" href="platform/">📈 المنصة · Platform</a><a class="btn" href="platform/install.html">📲 التثبيت · Install</a><a class="btn" href="https://t.me/Abu_Ayoub_Trading_Strategy_Tutor">✈️ تيليجرام · Telegram</a></nav>
+ <nav class="nav" id="nav"><a class="btn on" href="#home">🏠 الرئيسية · Home</a><a class="btn" href="#features">📈 المميزات · Features</a><a class="btn" href="#install">📲 التثبيت · Install</a><a class="btn" href="#channels">🎓 القنوات · Channels</a><a class="btn pri" href="platform/">🚀 المنصة · Platform</a></nav>
 </div></div>
 
 <div class="wrap">
-<section class="hero">
+<section class="hero" id="home">
  <img src="logo.png" alt="ABU AYOUB FX">
  <h1>ABU AYOUB FX</h1>
  <h2>منصة التداول والتحليل · Trading &amp; Analysis Platform</h2>
@@ -56,7 +58,7 @@ footer{border-top:1px solid #1a4a66;margin-top:40px;padding:20px 0 30px;text-ali
  <div class="strip"><span><b>ذهب · فوركس · كريبتو</b>الأسواق · Markets</span><span><b>+8 مدارس</b>ICT · SMC · SK · الموجي · الزمني…</span><span><b>Pine Script</b>مؤشرات تريدنق فيو الأصلية</span><span><b>MT5</b>ربط بوت التداول</span></div>
 </section>
 
-<section class="sec"><h3>📈 ماذا تقدّم المنصة · Features</h3>
+<section class="sec" id="features"><h3>📈 ماذا تقدّم المنصة · Features</h3>
  <div class="grid">
   <div class="card"><span class="ico">🏫</span><h4>مدارس التحليل وإشارات تلقائية</h4><p>ICT · SMC · SK · الموجي · الرقمي · الكلاسيكي والتحليل الزمني — مع منطقة دخول ووقف وأهداف وتنبيه فوري عند ظهور صفقة.</p></div>
   <div class="card"><span class="ico">🦅</span><h4>مؤشرات أبو أيوب المدفوعة</h4><p>ABU-AYOUB V-14 · RSI Abu-Ayoub-V25 · ABS LTF تعمل بكودها الأصلي وإعداداتها كما في تريدنق فيو.</p></div>
@@ -67,7 +69,7 @@ footer{border-top:1px solid #1a4a66;margin-top:40px;padding:20px 0 30px;text-ali
  </div>
 </section>
 
-<section class="sec"><h3>📲 تثبيت التطبيق — اختر جهازك · Install</h3>
+<section class="sec" id="install"><h3>📲 تثبيت التطبيق — اختر جهازك · Install</h3>
  <div class="grid">
   <div class="card"><h4>🤖 أندرويد · Android</h4><a class="btn pri" href="platform/ABU-AYOUB-FX-Android.apk" download>⬇ تحميل ملف التثبيت APK</a>
    <ol><li>اضغط الزر ثم افتح الملف من الإشعار أو «الملفات».</li><li>وافق على «السماح بالتثبيت من هذا المصدر» ← رجوع ← <b>تثبيت</b>.</li><li>إذا ظهر Play Protect ← «التثبيت على أي حال».</li></ol>
@@ -79,7 +81,7 @@ footer{border-top:1px solid #1a4a66;margin-top:40px;padding:20px 0 30px;text-ali
  </div>
 </section>
 
-<section class="sec"><h3>🎓 التحليلات والقنوات · Channels</h3>
+<section class="sec" id="channels"><h3>🎓 التحليلات والقنوات · Channels</h3>
  <div class="grid">
   <div class="card"><h4>✈️ تيليجرام</h4><p>تحليلات تعليمية للذهب XAUUSD والإشارات ونتائج الصفقات.</p><a class="btn" href="https://t.me/Abu_Ayoub_Trading_Strategy_Tutor">قناة التيليجرام</a></div>
   <div class="card"><h4>▶️ يوتيوب</h4><p>السلاسل التعليمية وشرح الاستراتيجيات بالفيديو.</p><a class="btn" href="https://youtube.com/@qutadaalfannad">يوتيوب</a></div>
@@ -94,4 +96,12 @@ footer{border-top:1px solid #1a4a66;margin-top:40px;padding:20px 0 30px;text-ali
 </div>
 
 <footer><div class="wrap"><a href="index.html">Home</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a> · <a href="platform/">Trading Platform</a><br>© 2026 ABU AYOUB FX · Contact: <a href="https://t.me/Abu_Ayoub_QF">t.me/Abu_Ayoub_QF</a></div></footer>
+<script>
+// highlight the section in view · تمييز القسم الظاهر
+(()=>{const L=[...document.querySelectorAll('#nav a[href^="#"]')],S=L.map(a=>document.querySelector(a.getAttribute('href')));
+ const set=id=>L.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id));
+ L.forEach(a=>a.addEventListener('click',()=>set(a.getAttribute('href').slice(1))));
+ const upd=()=>{const y=scrollY+130;let cur=S[0].id;for(const s of S)if(s&&s.offsetTop<=y)cur=s.id;if(innerHeight+scrollY>=document.body.scrollHeight-4)cur=S[S.length-1].id;set(cur)};
+ addEventListener('scroll',upd,{passive:true});upd()})();
+</script>
 </body></html>
