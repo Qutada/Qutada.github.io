@@ -78,7 +78,11 @@
     .ind-feats li:hover { border-color: var(--gold); transform: translateX(-4px); }
     .ind-feats b { display: block; color: var(--gold-light); font-size: 14.5px; } .ind-feats span { color: var(--muted); font-size: 13px; line-height: 1.7; }
     .ind-shot img { width: 100%; display: block; border-radius: 12px; border: 1px solid rgba(220,185,97,.35); }
-    @media (max-width: 900px) { .ind-grid, .ind-feats.two { grid-template-columns: 1fr; } }
+    .ind-wide { grid-column: 1 / -1; }
+    .ind-split { display: grid; grid-template-columns: 1.25fr 1fr; gap: 18px; align-items: start; }
+    .ind-split .ind-feats.two { margin-top: 0; }
+    .ind-feats li.full { grid-column: 1 / -1; }
+    @media (max-width: 900px) { .ind-grid, .ind-feats.two, .ind-split { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -112,7 +116,7 @@
     <div class="container">
       <div class="section-head">
         <div class="eyebrow">نظام المؤشرات المتقدمة · Pro indicators</div>
-        <h2 class="section-title">مؤشرات أبو أيوب الاحترافية<br><em>مؤشران يجمعان كل أدوات التحليل.</em></h2>
+        <h2 class="section-title">مؤشرات أبو أيوب الاحترافية<br><em>ثلاثة مؤشرات تجمع كل أدوات التحليل.</em></h2>
         <p class="section-copy">منظومة مدفوعة من برمجة وتطوير أبو أيوب، تعمل على TradingView وعلى منصة ABU AYOUB FX بنفس الحساب والإعدادات.</p>
       </div>
 
@@ -140,6 +144,23 @@
             <li><b>🏁 أهداف TP1 → TP5</b><span>أهداف متدرجة، وعلى البيتكوين 1000$ (100 Pips) بين الأهداف الأولى.</span></li>
             <li><b>🔔 تنبيهات الدخول والأهداف والوقف</b><span>تصلك عند كل حدث على الصفقة.</span></li>
           </ul>
+        </div>
+
+        <div class="ind-card ind-wide">
+          <span class="tool-badge" style="background:rgba(220,185,97,0.15);color:var(--gold)">مدفوع</span>
+          <div class="ind-head"><span class="ind-ico">📊</span><div><h3>مؤشر RSI • Abu-Ayoub-V25 · الانحراف السعري (دايفيرجنس)</h3><small>RSI Divergence · مؤشر واحد يضم كل هذه المكونات</small></div></div>
+          <div class="ind-split">
+            <a class="ind-shot" href="platform/?join=1" target="_blank" rel="noopener"><img src="assets/rsi-v25.jpg" alt="مؤشر RSI Abu-Ayoub-V25 مع الدايفيرجنس والقمم والقيعان HH LH HL LL" loading="lazy"></a>
+            <ul class="ind-feats two">
+              <li><b>🕯️ شموع RSI</b><span>RSI معروض كشموع لقراءة الزخم كما تقرأ السعر.</span></li>
+              <li><b>📈 قناة وترند RSI</b><span>قناة وخطوط اتجاه على RSI مع القمم والقيعان HH · LH · HL · LL.</span></li>
+              <li><b>☁️ إيشيموكو · Ichimoku</b><span>سحابة إيشيموكو لتحديد الاتجاه ومناطق الدعم والمقاومة.</span></li>
+              <li><b>〰️ ستوكاستيك · Stochastic</b><span>خطا K و D لتوقيت التشبع الشرائي والبيعي.</span></li>
+              <li><b>📶 ماكدي · MACD</b><span>هيستوغرام وخطوط MACD لقياس قوة الحركة وتغيّرها.</span></li>
+              <li><b>🎚️ بولنجر باند · Bollinger Bands</b><span>نطاقات بولنجر لقياس التذبذب واتساع الحركة.</span></li>
+              <li class="full"><b>🔀 الانحراف السعري · Divergence</b><span>كشف الدايفيرجنس الإيجابي والسلبي بين السعر و RSI تلقائياً مع وسم div على الشارت.</span></li>
+            </ul>
+          </div>
         </div>
       </div>
     </div>
