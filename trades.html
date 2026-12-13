@@ -24,7 +24,7 @@
   <meta name="twitter:image" content="https://qutada.github.io/assets/og-share.jpg">
   <!-- /SEO -->
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/site.css?v=13">
+  <link rel="stylesheet" href="assets/site.css?v=14">
 </head>
 <body>
 
@@ -61,6 +61,7 @@
         <p class="section-copy">خلاصة التحليل على فريمات متعددة لكل أصل، ومتوسط نقاط صفقات اليوم على حساب ديمو من قائمة المراقبة وبوت التداول.</p>
       </div>
       <div id="daySummary" style="padding-bottom:80px"><div class="fcard fc-empty">⏳ جاري الجلب...</div></div>
+      <div id="anaReq"></div>
     </div>
   </section>
 
@@ -87,7 +88,7 @@
       </ul>
     </div>
   </footer>
-<script src="assets/feed.js?v=14"></script>
-<script>AAFXFeed.boot({ trades: '#tradeCards', summary: '#daySummary' });</script>
+<script src="assets/feed.js?v=15"></script>
+<script>AAFXFeed.boot({ trades: '#tradeCards', summary: '#daySummary' }); AAFXFeed.reqBox(document.getElementById('anaReq'));</script>
 </body>
 </html>

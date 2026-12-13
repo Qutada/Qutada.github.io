@@ -24,7 +24,7 @@
   <meta name="twitter:image" content="https://qutada.github.io/assets/og-share.jpg">
   <!-- /SEO -->
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/site.css?v=13">
+  <link rel="stylesheet" href="assets/site.css?v=14">
 </head>
 <body>
 
@@ -101,6 +101,7 @@
 
       <div class="split">
         <div id="anaCard"><div class="fcard fc-empty">⏳ جاري جلب تحليل اليوم من بوت الإدارة...</div></div>
+      <div id="anaReq"></div>
         <div>
           <h3 style="font-size:26px;font-weight:800;margin-bottom:14px;color:var(--gold-light)">كيف يعمل التحليل التناوبي؟</h3>
           <p style="color:var(--muted);font-size:14px;line-height:1.9;margin-bottom:18px">
@@ -278,7 +279,7 @@ loadCal();
 setInterval(loadCal, 120000);
 
 </script>
-<script src="assets/feed.js?v=14"></script>
-<script>AAFXFeed.boot({ news: '#newsCards', impact: '#newsImpact', analysis: '#anaCard' });</script>
+<script src="assets/feed.js?v=15"></script>
+<script>AAFXFeed.boot({ news: '#newsCards', impact: '#newsImpact', analysis: '#anaCard' }); AAFXFeed.reqBox(document.getElementById('anaReq'));</script>
 </body>
 </html>

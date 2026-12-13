@@ -224,7 +224,32 @@ function renderSummary(el) {
    ${foot}</div>`;
 }
 
-window.AAFXFeed = { feed, cal, renderAnalysis, renderNews, renderTrades, renderSummary,
+
+/* ---------- 🎁 v1.2 طلب تحليل مجاني ← بوت الإدارة يرسل البطاقات إلى تيليغرام المستخدم (للمسجّلين) ---------- */
+function reqBox(el) {
+  if (!el) return;
+  if (!isReg()) { el.innerHTML = `<div class="fcard rq"><h4>🎁 اطلب تحليلاً مجانياً يصلك على تيليغرام</h4><p>بطاقات التحليل الفني متعدد الفريمات من بوت الإدارة — للمسجّلين بالموقع</p><a class="rq-btn" href="platform/?join=1" target="_blank" rel="noopener">سجّل مجاناً أولاً ↗</a></div>`; return; }
+  let u0 = ''; try { u0 = localStorage.getItem('aafx_tg_user') || ''; } catch (e) {}
+  el.innerHTML = `<div class="fcard rq"><h4>🎁 اطلب تحليلاً مجانياً يصلك على تيليغرام</h4><p>اكتب اسم المستخدم في تيليغرام واختر الأصل — يرسل لك بوت الإدارة بطاقات التحليل الفني متعدد الفريمات</p>
+    <form class="rq-f"><input name="u" placeholder="@username" value="${u0 ? '@' + u0.replace(/[^\w]/g, '') : ''}" autocomplete="off" dir="ltr" required>
+    <select name="a">${ORDER.map(k => `<option value="${k}">${AS[k].ic} ${AS[k].ar}</option>`).join('')}</select><button class="rq-btn">📩 أرسل لي التحليل</button></form><div class="rq-out"></div>
+    <small>طلب واحد لكل أصل كل 12 ساعة · حتى 4 تحليلات يومياً · تحليل تعليمي وليس توصية</small></div>`;
+  const f = el.querySelector('form'), out = el.querySelector('.rq-out');
+  f.addEventListener('submit', async ev => {
+    ev.preventDefault(); const u = f.u.value.trim().replace(/^@/, ''), b = f.querySelector('button');
+    if (!/^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(u)) { out.innerHTML = '<p class="dn">⚠️ اسم المستخدم غير صحيح — مثال: @username</p>'; return; }
+    try { localStorage.setItem('aafx_tg_user', u); } catch (e) {}
+    b.disabled = true; out.innerHTML = '<p>⏳ جاري إرسال الطلب لبوت الإدارة...</p>';
+    try {
+      const r = await fetch(BOT + '?site=req&u=' + encodeURIComponent(u) + '&a=' + f.a.value + '&r=' + Date.now()); const j = await r.json();
+      out.innerHTML = !j.ok ? `<p class="dn">⚠️ ${j.err || 'تعذّر الطلب'}</p>`
+        : j.sent ? '<p class="up">✅ تم إرسال بطاقات التحليل إلى تيليغرام @' + u + ' — افتح محادثة البوت</p>'
+        : `<p>خطوة أخيرة: افتح البوت واضغط <b>Start</b> من حساب <b dir="ltr">@${u}</b> لتصلك البطاقات فوراً</p><a class="rq-btn" href="${j.link}" target="_blank" rel="noopener">📲 افتح البوت واضغط Start ↗</a>`;
+    } catch (e) { out.innerHTML = '<p class="dn">⚠️ تعذّر الاتصال ببوت الإدارة — حاول بعد قليل</p>'; }
+    b.disabled = false;
+  });
+}
+window.AAFXFeed = { reqBox, feed, cal, renderAnalysis, renderNews, renderTrades, renderSummary,
   async boot(o) {
     try { LICV = await licCheck(); await Promise.all([feed(), o.news ? cal().catch(() => {}) : null, o.summary && (regOk() || (!isReg() && guestOk())) ? sigs() : null]); } catch (e) { Object.values(o).forEach(id => { const el = $(id); if (el) el.innerHTML = '<div class="fcard fc-empty">تعذّر الاتصال ببوت الإدارة الآن — حاول بعد قليل</div>'; }); return; }
     if (o.analysis && $(o.analysis)) renderAnalysis($(o.analysis));
