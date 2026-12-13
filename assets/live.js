@@ -1,4 +1,4 @@
-/* live.js · v1.0 · 2026-12-13
+/* live.js · v1.1 (بطاقة النتائج قابلة للضغط ← صفقات الأصل) · 2026-12-13
    🔥 بطاقتان عائمتان متحركتان في كل صفحات الموقع (عدا الصفقات) — قابلتان للإخفاء:
    1) «ساخن الآن» نبض + عبارات متغيرة تجذب الزائر للصفقات والإشارات الجارية
    2) نتائج مصغّرة متحركة لكل أصل (Pips · جارية · منتهية)
@@ -31,7 +31,7 @@
 @keyframes lvGlow{50%{box-shadow:0 0 18px rgba(220,185,97,.55)}}
 .lv-res h5{padding-left:20px;margin:0 0 6px;font-size:12.5px;color:#f4dc96;font-weight:900;display:flex;align-items:center;gap:6px}
 .lv-res h5 small{margin-inline-start:auto;color:#b3a98f;font-weight:600;font-size:10.5px}
-.lv-row{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;background:rgba(255,255,255,.03);border:1px solid rgba(220,185,97,.18);border-radius:10px;padding:7px 10px;animation:lvMsg .45s ease both}
+.lv-res:hover .lv-row{border-color:#dcb961;background:rgba(220,185,97,.08)}.lv-row{transition:.2s;display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;background:rgba(255,255,255,.03);border:1px solid rgba(220,185,97,.18);border-radius:10px;padding:7px 10px;animation:lvMsg .45s ease both}
 .lv-row b{font-size:13px} .lv-row small{grid-column:1/-1;color:#b3a98f;font-size:11px}
 .lv-row strong{font-family:ui-monospace,monospace;font-size:16px;color:#46e0a8;direction:ltr} .lv-row strong.dn{color:#ff6b6b}
 .lv-bar{height:3px;background:rgba(255,255,255,.08);border-radius:3px;margin-top:6px;overflow:hidden}
@@ -86,9 +86,12 @@
     const slot = w.querySelector('.lv-slot');
     if (slot) { let j = 0; const A = S.A.sort((a, b) => b.pp - a.pp);
       const r2 = () => { const a = A[j % A.length], n = AS[a.k]; j++;
-        slot.innerHTML = `<div class="lv-row"><b>${n[1]} ${n[0]}</b><strong class="${a.pp < 0 ? 'dn' : ''}">${sg(a.pp)} Pips</strong><small>⚡ ${a.r} جارية · ✅ ${a.d} منتهية</small></div>`;
+        slot.dataset.k = a.k; slot.innerHTML = `<div class="lv-row"><b>${n[1]} ${n[0]}</b><strong class="${a.pp < 0 ? 'dn' : ''}">${sg(a.pp)} Pips</strong><small>⚡ ${a.r} جارية · ✅ ${a.d} منتهية · <u>اعرض الصفقات ↗</u></small></div>`;
         const bar = w.querySelector('.lv-bar i'); if (bar) { bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = ''; } };
-      r2(); setInterval(r2, 4000); }
+      r2(); setInterval(r2, 4000);
+      const rc = w.querySelector('.lv-res'); rc.style.cursor = 'pointer'; rc.title = 'اضغط لعرض صفقات هذا الأصل';
+      rc.addEventListener('click', e => { if (e.target.closest('.lv-x')) return; location.href = 'trades.html#s-' + (slot.dataset.k || ''); }); }
+    const hc = w.querySelector('.lv-hotc .lv-msg'); hc.style.cursor = 'pointer'; hc.addEventListener('click', () => { location.href = 'trades.html'; });
   }
   function go() {
     fetch('https://raw.githubusercontent.com/Qutada/Qutada.github.io/data/signals.json?t=' + Math.floor(Date.now() / 6e4))

@@ -223,7 +223,7 @@ function renderSummary(el) {
         : !isReg() && !guestOk() ? `<div class="fc-sigs">${lock('انتهت فترة المعاينة المجانية (3 أيام) — إشارات المدارس على كل الفريمات للمسجّلين فقط')}</div>`
         : LL.length ? `<div class="fc-sigs">${sumLine(LL)}${LS2.map(sigLine).join('')}${!reg && LL.length > 1 ? lock(`${LL.length - 1} إشارة أخرى على فريمات أخرى للمسجّلين · معاينة مجانية: متبقٍّ ${({ 1: 'يوم واحد', 2: 'يومان' })[guestLeft()] || guestLeft() + ' أيام'}`) : ''}</div>` : '';
       const op = D.open ? `<small class="fc-open">⏳ صفقة ${D.open.side === 'b' ? 'شراء' : 'بيع'} جارية <bdi dir="ltr">${sg(D.open.pp)} Pips</bdi></small>` : '';
-      return `<div class="fc-srow"><span class="fc-sa">${A.ic} ${A.ar}<small>${k}</small></span><span class="fc-sd ${d[1]}">${d[0]}</span><span class="fc-stf">${chips}</span>
+      return `<div class="fc-srow" id="s-${k}"><span class="fc-sa">${A.ic} ${A.ar}<small>${k}</small></span><span class="fc-sd ${d[1]}">${d[0]}</span><span class="fc-stf">${chips}</span>
         <span class="fc-sw">${(() => { const v = n ? av : (SG[k] && SG[k].n ? SG[k].pp : null); return `<b class="${v > 0 ? 'up' : v < 0 ? 'dn' : 'mid'}"><bdi dir="ltr">${v != null ? sg(v) + ' Pips' : '—'}</bdi></b>`; })()}<span class="fc-src">${SG[k] && SG[k].n ? `<em class="${SG[k].pp > 0 ? 'up' : SG[k].pp < 0 ? 'dn' : 'mid'}">📡 الإشارات: <bdi dir="ltr">${sg(SG[k].pp)}</bdi> (${SG[k].n})</em>` : ''}${src('📋 المراقبة', D.wl)}${src('🤖 البوت', D.ea)}</span>${op}</span>${sgl}</div>`; }).join('')}</div>
    <p class="fc-note">📡 إشارات مدارس التحليل (الكلاسيكي · الأموال الذكية SMC · ICT · الرقمي · SK · الموجي · الزمني · التوافقي) و 🎯 مؤشر ABS LTF — فحص كل 5 دقائق على فريمات M15 وما فوق<br>متوسط النقاط لكل صفقة من الدخول حتى الإغلاق · قائمة المراقبة: حساب ديمو يدخل تلقائياً على مناطق التحليل يجني 75% عند الهدف الأول وينقل الوقف للدخول + السبريد، والوقف قبلها بإغلاق شمعة الفريم · البوت: حسابات ديمو بوت التداول</p>
    ${foot}</div>`;
@@ -260,7 +260,7 @@ window.AAFXFeed = { reqBox, feed, cal, renderAnalysis, renderNews, renderTrades,
     if (o.analysis && $(o.analysis)) renderAnalysis($(o.analysis));
     if (o.news && $(o.news)) renderNews($(o.news), o.impact && $(o.impact));
     if (o.trades && $(o.trades)) renderTrades($(o.trades));
-    if (o.summary && $(o.summary)) { renderSummary($(o.summary)); liveSum($(o.summary)); }
+    if (o.summary && $(o.summary)) { renderSummary($(o.summary)); liveSum($(o.summary)); const h = location.hash && document.getElementById(location.hash.slice(1)); if (h) setTimeout(() => { h.scrollIntoView({ behavior: 'smooth', block: 'start' }); h.classList.add('fc-flash'); }, 300); }
   } };
 /* ⚡ v1.3 تحديث لحظي: أسعار الكريبتو من Binance كل 5 ثوانٍ ← نقاط الصفقات الجارية تُحسب فوراً بنفس قواعد الإدارة،
    وملف الإشارات يُعاد جلبه كل 60 ثانية (الماسح يعمل كل 5 دقائق) */

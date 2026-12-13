@@ -605,3 +605,4 @@ section[id], .pro-sec .sec { scroll-margin-top: 90px; }
 .fc-bn { color: #f0b90b !important; border: 1px solid rgba(240,185,11,.45); border-radius: 6px; padding: 0 5px; font-size: 10.5px; font-weight: 800; }
 .fc-demo { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; }
 .fc-live { font-style: normal; color: #46e0a8; font-weight: 800; animation: lvBlk 1.6s infinite; } @keyframes lvBlk { 50% { opacity: .35; } }
+.fc-srow { scroll-margin-top: 110px; } .fc-flash { animation: fcFlash 1.2s 3; } @keyframes fcFlash { 50% { box-shadow: 0 0 0 2px #dcb961, 0 0 30px rgba(220,185,97,.45); } }
