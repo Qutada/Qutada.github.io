@@ -1,10 +1,12 @@
-/* scan.cjs · v1.1 · 2026-12-13
+/* scan.cjs · v1.2 · 2026-12-13
+   v1.2: ➕ إشارات مؤشر ABS LTF (دخول 1/2 · وقف · أهداف) على فريمات 15m · 1h · 4h — يُفك تشفير المؤشر من حزمة المنصة بمفتاح
+         سري في GitHub Secrets (AAFX_PACK_KEY) فلا يظهر كود المؤشر في المستودع · بدون المفتاح تُتخطّى ABS وتبقى المدارس
    v1.1: آخر إشارة لكل فريم أيضاً (tfs) ← إذا وُجدت إشارات على أكثر من فريم للأصل نفسه تُعرض كلها تحته
    📡 ماسح إشارات المدارس لموقع ABU AYOUB FX — يعمل على GitHub Actions كل 15 دقيقة
    لكل أصل من أصول الموقع وكل فريم من 15 دقيقة وما فوق (15m · 30m · 1h · 4h · 1d) يشغّل مدارس التحليل نفسها التي في المنصة
    ويحفظ آخر إشارة مكتشفة لكل أصل (المدرسة · الاتجاه · الفريم · الدخول · الوقف · الأهداف · الوقت) في signals.json
    نفس قاعدة المنصة: الإشارة «جديدة» إذا لم تظهر من قبل، أو بعد 6 ساعات، أو إذا تحركت منطقة الدخول أكثر من 2 ATR */
-const fs = require('fs');
+const fs = require('fs'), vm = require('vm'), { webcrypto: WC } = require('crypto');
 const E = require('./engine.cjs');
 
 const ASSETS = {
@@ -46,9 +48,40 @@ function scanBars(v, tf) {
 }
 const r6 = x => Math.round(x * 1e6) / 1e6;
 
+/* ---------- 🎯 ABS LTF (Pine) ---------- */
+const PINE_TF = { '15m': '15', '30m': '30', '1h': '60', '4h': '240', '1d': 'D' };
+const ABS_TFS = ['15m', '1h', '4h'];
+async function absLoad() {
+  const key = process.env.AAFX_PACK_KEY; if (!key) { console.log('ABS: no AAFX_PACK_KEY secret → skipped'); return null; }
+  const html = fs.readFileSync(__dirname + '/../platform/index.html', 'utf8');
+  const grab = name => { const line = html.split('\n').find(l => l.startsWith('const ' + name + '=')); if (!line) throw new Error(name + ' not found'); return JSON.parse(line.slice(name.length + 7).replace(/;\s*$/, '')); };
+  const pack = grab('PREM_PACK').find(x => x.id === 'p_abs'), src = grab('PINE_SRC');
+  const b64 = s => Buffer.from(String(s).replace(/-/g, '+').replace(/_/g, '/'), 'base64');
+  const K = await WC.subtle.importKey('raw', b64(key), 'AES-GCM', false, ['decrypt']);
+  const code = new TextDecoder().decode(await WC.subtle.decrypt({ name: 'AES-GCM', iv: b64(pack.iv) }, K, b64(pack.ct)));
+  const ctx = { console: { log() {}, warn() {}, error() {} }, Math, Date, JSON, Array, Object, Number, String, isFinite, isNaN, parseFloat, parseInt, Map, Set, Symbol, Infinity, NaN, Error };
+  vm.createContext(ctx); vm.runInContext(src + '\nthis.pineRun = pineRun;', ctx);
+  return { code, run: (bars, sym, tf) => ctx.pineRun(code, bars, { tf: PINE_TF[tf], mintick: 0.01, sym, prefix: 'OANDA', params: {} }).out };
+}
+const num = t => { const m = String(t).replace(/,/g, '').match(/-?\d+(?:\.\d+)?(?![\s\S]*\d)/); return m ? +m[0] : null; };
+function absSignal(ABS, bars, sym, tf) {
+  let out; try { out = ABS.run(bars, sym, tf); } catch (e) { return null; }
+  const L = (out.labels || []).filter(l => l.i >= bars.length - 1), get = re => { const l = L.filter(x => re.test(x.text)).at(-1); return l ? num(l.text.split('\n')[0].replace(/\)\s*$/, '')) : null; };
+  const e1 = get(/^Entry 1/), e2 = get(/^Entry 2/), sl = get(/^SL/);
+  const tps = [1, 2, 3].map(n => get(new RegExp('TP\\s*\\(?\\s*' + n + '\\b'))).filter(x => x != null);
+  if (e1 == null || sl == null) return null;
+  const k = sl < e1 ? 'buy' : 'sell', al = (out.alerts || []).filter(a => /,(buy|sell),/.test(a.msg));
+  let bar = bars.length - 1;                                              // أول شمعة في سلسلة التنبيهات الحالية بنفس الاتجاه
+  for (let i = al.length - 1; i >= 0; i--) { if (al[i].msg.indexOf(',' + k + ',') === -1) break; bar = al[i].bar; }
+  const hi = Math.max(e1, e2 ?? e1), lo = Math.min(e1, e2 ?? e1), risk = Math.abs((hi + lo) / 2 - sl);
+  return { t: (bars[Math.min(bar, bars.length - 1)].time) * 1000, tf, sid: 'abs', sn: 'ABS LTF · دخول/وقف/أهداف', k, e1: r6(hi), e2: r6(lo), sl: r6(sl), tps: tps.map(r6),
+    rr: risk > 0 && tps.length ? Math.round(Math.abs(tps.at(-1) - (hi + lo) / 2) / risk * 100) / 100 : 0, ma: null };
+}
+
 (async () => {
   let prev = {}; try { prev = JSON.parse(fs.readFileSync(OUT, 'utf8')); } catch (e) {}
-  const now = Date.now(), res = { v: '1.1', t: now, assets: {} };
+  const ABS = await absLoad().catch(e => { console.log('ABS load failed: ' + e.message); return null; });
+  const now = Date.now(), res = { v: '1.2', t: now, assets: {} };
   for (const [A, [ysym, ar]] of Object.entries(ASSETS)) {
     const P = (prev.assets && prev.assets[A]) || {}, seen = Object.assign({}, P.seen || {});
     for (const k in seen) if (now - seen[k].t > 24 * 36e5) delete seen[k];
@@ -59,6 +92,11 @@ const r6 = x => Math.round(x * 1e6) / 1e6;
       let bars; try { bars = agg(await yahoo(ysym, iv, rg), n, 14400); } catch (e) { errs.push(tf + ': ' + e.message); continue; }
       if (bars.length) px = bars.at(-1).close;
       const found = scanBars(bars.slice(-400), tf);
+      if (ABS && ABS_TFS.includes(tf)) {                                   // 🎯 ABS LTF
+        const a = absSignal(ABS, bars.slice(-400), A, tf);
+        if (a) { const key = `${tf}|abs|${a.k}|${a.sl}`; if (!seen[key]) { seen[key] = { t: now, m: a.sl };
+          tfs[tf + '|abs'] = a; if (!last || a.t > last.t) last = a; } else if (!tfs[tf + '|abs']) tfs[tf + '|abs'] = a; cnt++; }
+      }
       cnt += found.length;
       for (const f of found) {
         const key = `${tf}|${f.sid}|${f.k}`, r = seen[key];

@@ -549,3 +549,19 @@ section[id], .pro-sec .sec { scroll-margin-top: 90px; }
 
 .fc-lock { display: block; text-align: center; border-inline-start-color: var(--gold) !important; color: var(--gold-light) !important; text-decoration: none; }
 .fc-lock:hover { background: rgba(220,185,97,.1); }
+
+.fc-sig.abs { border-inline-start-color: #f4dc96 !important; background: rgba(220,185,97,.06); }
+.fc-trial { text-align: center; background: linear-gradient(135deg, #2a2210, #15130c); border: 1px solid var(--gold); border-radius: 10px; padding: 8px 12px; margin-bottom: 12px; color: #f4dc96; font-size: 13px; }
+.fc-trial a { color: #fff; font-weight: 800; }
+
+/* v3.4 payment box (USDT TRC20) */
+.pay-box { background: linear-gradient(160deg, #17150f, #0b0c10); border: 1px solid var(--gold); border-radius: 14px; padding: 12px 14px; margin: 10px 0 14px; text-align: right; }
+.pay-head { font-size: 13px; color: var(--gold-light); margin-bottom: 8px; }
+.pay-row { display: flex; gap: 12px; align-items: flex-start; }
+.pay-row img { border-radius: 8px; background: #fff; flex-shrink: 0; }
+.pay-net { font-size: 12.5px; color: var(--muted); margin-bottom: 6px; }
+.pay-addr { display: block; direction: ltr; text-align: left; font-family: var(--mono); font-size: 12.5px; background: #000; border: 1px dashed rgba(220,185,97,.5); border-radius: 8px; padding: 6px 8px; word-break: break-all; color: #fff; user-select: all; }
+.pay-copy { margin-top: 6px; font-family: inherit; cursor: pointer; background: linear-gradient(135deg, #f4dc96, #c9a24a); color: #1a1204; border: 0; border-radius: 8px; padding: 5px 12px; font-weight: 800; font-size: 12.5px; }
+.pay-warn { font-size: 11.5px; color: #e7c26a; margin-top: 6px; line-height: 1.7; }
+@media (max-width: 520px) { .pay-row { flex-direction: column; align-items: center; } }
+.modal-box { max-height: 92vh; overflow-y: auto; }

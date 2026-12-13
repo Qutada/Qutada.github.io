@@ -46,6 +46,23 @@ const GUEST_DAYS = 3;
 const guestStart = () => { try { let t = +localStorage.getItem('aafx_site_first'); if (!t) { t = Date.now(); localStorage.setItem('aafx_site_first', String(t)); } return t; } catch (e) { return Date.now(); } };
 const guestOk = () => Date.now() - guestStart() < GUEST_DAYS * 864e5;
 const guestLeft = () => Math.max(1, Math.ceil((GUEST_DAYS * 864e5 - (Date.now() - guestStart())) / 864e5));
+// 💎 الاشتراك: مفتاح الترخيص من المنصة (aafx_lic) موقّع بمفتاح المالك ← الإشارات كاملة · subscribers (verified license) get everything
+const OWNER_PUB = {"kty":"EC","crv":"P-256","x":"NSfJcP49KFFsk0bPuLoeYTxJU9asfVqKLaTdaFDwvtU","y":"XUFrtqolhZdkjyOzn8GRi0Z4arqYKcq7FsGg0_m_SxA","ext":true,"key_ops":["verify"]};
+const REG_DAYS = 14;
+let LICV = false;
+async function licCheck() {
+  try {
+    let key = localStorage.getItem('aafx_lic'); if (!key) return false; try { key = JSON.parse(key); } catch (e) {}
+    const [p, sg] = String(key).trim().split('.'); if (!p || !sg) return false;
+    const d = x => Uint8Array.from(atob(x.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((x.length + 3) % 4)), c => c.charCodeAt(0));
+    const k = await crypto.subtle.importKey('jwk', OWNER_PUB, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']);
+    if (!await crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, k, d(sg), new TextEncoder().encode(p))) return false;
+    const pl = JSON.parse(new TextDecoder().decode(d(p))); return pl.e > Date.now();
+  } catch (e) { return false; }
+}
+const regT = () => { try { const p = JSON.parse(localStorage.getItem('aafx_promo') || 'null'); return p && p.reg ? (+p.reg.t || Date.now()) : 0; } catch (e) { return 0; } };
+const regOk = () => LICV || (regT() && Date.now() - regT() < REG_DAYS * 864e5);
+const regLeft = () => Math.max(1, Math.ceil((REG_DAYS * 864e5 - (Date.now() - regT())) / 864e5));
 const TFL = { '15m': 'M15', '30m': 'M30', '1h': 'H1', '4h': 'H4', '1d': 'D1' }, TFR = { '15m': 1, '30m': 2, '1h': 3, '4h': 4, '1d': 5 };
 const ago = t => { const m = Math.max(0, Math.round((Date.now() - t) / 60000)); return m < 60 ? 'منذ ' + m + ' د' : m < 1440 ? 'منذ ' + Math.floor(m / 60) + ' س' : 'منذ ' + Math.floor(m / 1440) + ' يوم'; };
 const cal = () => getJSON(BOT + '?cal=week', 'aafx_cal', 120000).then(d => CAL = (d && d.ev) || []);
@@ -147,6 +164,7 @@ function renderSummary(el) {
   let N = 0, P = 0; ORDER.forEach(k => { const d = day[k]; if (!d) return; ['wl', 'ea'].forEach(x => { N += d[x].n; P += d[x].pp; }); });
   const tot = N ? P / N : 0;
   el.innerHTML = `<div class="fcard">${head('🧾 ملخص صفقات اليوم', dayStr(Date.now()) + ' · حساب ديمو · خلاصة التحليل على فريمات متعددة')}
+   ${isReg() && !LICV && regOk() ? `<div class="fc-trial">🎁 الإشارات مجانية لك لمدة 14 يوماً بعد التسجيل · متبقٍّ ${({ 1: 'يوم واحد', 2: 'يومان' })[regLeft()] || regLeft() + ' أيام'} — <a href="pricing.html">الباقات ↗</a></div>` : ''}
    <div class="fc-total"><b class="${tot > 0 ? 'up' : tot < 0 ? 'dn' : 'mid'}" dir="ltr">${sg(tot)} <small>Pips</small></b><span>متوسط نقاط صفقات اليوم · ${N} صفقة (قائمة المراقبة + بوت التداول على حساب ديمو)</span></div>
    <div class="fc-sum">${ORDER.map(k => { const a = ana[k], A = AS[k], d = a ? dir(a.final) : ['—', 'mid'], D = day[k] || { wl: { n: 0, pp: 0 }, ea: { n: 0, pp: 0 } };
       const chips = a ? Object.keys(a.tf || {}).map(t => `<i class="${a.tf[t] >= 0.15 ? 'up' : a.tf[t] <= -0.15 ? 'dn' : 'mid'}">${t}</i>`).join('') : '';
@@ -154,21 +172,23 @@ function renderSummary(el) {
       const src = (lbl, o) => `<em class="${avg(o) > 0 ? 'up' : avg(o) < 0 ? 'dn' : 'mid'}">${lbl}: <bdi dir="ltr">${o.n ? sg(avg(o)) : '—'}</bdi>${o.n ? ' (' + o.n + ')' : ''}</em>`;
       const SA = SIGS && SIGS.assets && SIGS.assets[k];
       const LL = SA ? (SA.tfs ? Object.values(SA.tfs) : (SA.last ? [SA.last] : [])).sort((x, y) => y.t - x.t || (TFR[y.tf] || 0) - (TFR[x.tf] || 0)) : [];
-      const reg = isReg(), LS2 = reg ? LL : LL.slice(0, 1);
-      const sigLine = (L, i) => `<span class="fc-sig ${L.k === 'buy' ? 'b' : 's'}">📡 ${i ? '' : 'آخر إشارة: '}<b>${L.k === 'buy' ? '🟢 شراء' : '🔴 بيع'}</b> · <b>${TFL[L.tf] || L.tf}</b> · ${String(L.sn).split(' · ')[0]} · <bdi dir="ltr">${fmt(L.e2)} – ${fmt(L.e1)}</bdi> · 🛑 <bdi dir="ltr">${fmt(L.sl)}</bdi> · 🎯 <bdi dir="ltr">${fmt(L.tps[0])}</bdi> · <small>${ago(L.t)}</small></span>`;
-      const lock = txt => `<a class="fc-sig fc-lock" href="platform/?join=1" target="_blank" rel="noopener">🔒 ${txt} — <b>سجّل مجاناً ↗</b></a>`;
-      const sgl = !reg && !guestOk() ? `<div class="fc-sigs">${lock('انتهت فترة المعاينة المجانية (3 أيام) — إشارات المدارس على كل الفريمات للمسجّلين فقط')}</div>`
+      const reg = regOk(), LS2 = reg ? LL : LL.slice(0, 1);
+      const sigLine = (L, i) => `<span class="fc-sig ${L.k === 'buy' ? 'b' : 's'}${L.sid === 'abs' ? ' abs' : ''}">${L.sid === 'abs' ? '🎯' : '📡'} ${i ? '' : 'آخر إشارة: '}<b>${L.k === 'buy' ? '🟢 شراء' : '🔴 بيع'}</b> · <b>${TFL[L.tf] || L.tf}</b> · ${String(L.sn).split(' · ')[0]} · <bdi dir="ltr">${fmt(L.e2)} – ${fmt(L.e1)}</bdi> · 🛑 <bdi dir="ltr">${fmt(L.sl)}</bdi> · 🎯 <bdi dir="ltr">${L.tps.slice(0, 3).map(t => fmt(t)).join(' · ')}</bdi> · <small>${ago(L.t)}</small></span>`;
+      const lock = (txt, href, cta) => `<a class="fc-sig fc-lock" href="${href || 'platform/?join=1'}"${href ? '' : ' target="_blank" rel="noopener"'}>🔒 ${txt} — <b>${cta || 'سجّل مجاناً ↗'}</b></a>`;
+      const sub = () => lock('انتهت فترة الإشارات المجانية (14 يوماً بعد التسجيل) — اشترك في إحدى الباقات الأساسية لتحصل على باقتك والإشارات مجاناً وأغلب أدوات المنصة', 'pricing.html', 'اختر باقتك ↗');
+      const sgl = isReg() && !reg ? `<div class="fc-sigs">${sub()}</div>`
+        : !isReg() && !guestOk() ? `<div class="fc-sigs">${lock('انتهت فترة المعاينة المجانية (3 أيام) — إشارات المدارس على كل الفريمات للمسجّلين فقط')}</div>`
         : LL.length ? `<div class="fc-sigs">${LS2.map(sigLine).join('')}${!reg && LL.length > 1 ? lock(`${LL.length - 1} إشارة أخرى على فريمات أخرى للمسجّلين · معاينة مجانية: متبقٍّ ${({ 1: 'يوم واحد', 2: 'يومان' })[guestLeft()] || guestLeft() + ' أيام'}`) : ''}</div>` : '';
       const op = D.open ? `<small class="fc-open">⏳ صفقة ${D.open.side === 'b' ? 'شراء' : 'بيع'} جارية <bdi dir="ltr">${sg(D.open.pp)} Pips</bdi></small>` : '';
       return `<div class="fc-srow"><span class="fc-sa">${A.ic} ${A.ar}<small>${k}</small></span><span class="fc-sd ${d[1]}">${d[0]}</span><span class="fc-stf">${chips}</span>
         <span class="fc-sw"><b class="${av > 0 ? 'up' : av < 0 ? 'dn' : 'mid'}"><bdi dir="ltr">${n ? sg(av) + ' Pips' : '—'}</bdi></b><span class="fc-src">${src('📋 المراقبة', D.wl)}${src('🤖 البوت', D.ea)}</span>${op}</span>${sgl}</div>`; }).join('')}</div>
-   <p class="fc-note">📡 آخر إشارة: من فحص مدارس التحليل (الكلاسيكي · الأموال الذكية SMC · ICT · الرقمي · SK · الموجي · الزمني · التوافقي) كل 15 دقيقة على فريمات M15 وما فوق<br>متوسط النقاط لكل صفقة من الدخول حتى الإغلاق · قائمة المراقبة: حساب ديمو يدخل تلقائياً على مناطق التحليل ويخرج عند الهدف الأول أو الوقف · البوت: حسابات ديمو بوت التداول</p>
+   <p class="fc-note">📡 إشارات مدارس التحليل (الكلاسيكي · الأموال الذكية SMC · ICT · الرقمي · SK · الموجي · الزمني · التوافقي) و 🎯 مؤشر ABS LTF — فحص كل 5 دقائق على فريمات M15 وما فوق<br>متوسط النقاط لكل صفقة من الدخول حتى الإغلاق · قائمة المراقبة: حساب ديمو يدخل تلقائياً على مناطق التحليل ويخرج عند الهدف الأول أو الوقف · البوت: حسابات ديمو بوت التداول</p>
    ${foot}</div>`;
 }
 
 window.AAFXFeed = { feed, cal, renderAnalysis, renderNews, renderTrades, renderSummary,
   async boot(o) {
-    try { await Promise.all([feed(), o.news ? cal().catch(() => {}) : null, o.summary && (isReg() || guestOk()) ? sigs() : null]); } catch (e) { Object.values(o).forEach(id => { const el = $(id); if (el) el.innerHTML = '<div class="fcard fc-empty">تعذّر الاتصال ببوت الإدارة الآن — حاول بعد قليل</div>'; }); return; }
+    try { LICV = await licCheck(); await Promise.all([feed(), o.news ? cal().catch(() => {}) : null, o.summary && (regOk() || (!isReg() && guestOk())) ? sigs() : null]); } catch (e) { Object.values(o).forEach(id => { const el = $(id); if (el) el.innerHTML = '<div class="fcard fc-empty">تعذّر الاتصال ببوت الإدارة الآن — حاول بعد قليل</div>'; }); return; }
     if (o.analysis && $(o.analysis)) renderAnalysis($(o.analysis));
     if (o.news && $(o.news)) renderNews($(o.news), o.impact && $(o.impact));
     if (o.trades && $(o.trades)) renderTrades($(o.trades));
