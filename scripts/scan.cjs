@@ -82,32 +82,36 @@ function absSignal(ABS, bars, sym, tf) {
    عند TP1 ✅ جني 75% + الوقف إلى الدخول + السبريد · بعدها الخروج فور ملامسة الدخول ويُحسب الـ75% ربحاً */
 const MG_PART = 0.75;
 const PIP = { XAUUSD: 0.1, XAGUSD: 0.002, BTCUSD: 10, ETHUSD: 10, US30: 10, NAS100: 10, USOIL: 0.1 };
-function tradeMgmt(q, v, sp) {
-  const d = q.k === 'buy' ? 1 : -1, e = (q.e1 + q.e2) / 2, t1 = q.tps[0], R = { st: 'wait' }, be = e + d * sp;
+const SPREAD = { XAUUSD: 0.35, XAGUSD: 0.035, BTCUSD: 54, ETHUSD: 3, US30: 3, NAS100: 2, USOIL: 0.04 };
+/* v1.5: الدخول عند حافة المنطقة · بعد TP1 الوقف → الدخول + السبريد ثم يتحرك 50 Pips كلما تقدّم السعر 50 Pips */
+function tradeMgmt(q, v, sp, step) {
+  const d = q.k === 'buy' ? 1 : -1, e = d > 0 ? q.e1 : q.e2, t1 = q.tps[0], R = { st: 'wait' }, be = e + d * sp;
   let k = 0; for (; k < v.length; k++) { const b = v[k]; if (b.low <= q.e1 && b.high >= q.e2) break; }
   if (k >= v.length || t1 == null) return R;
-  let stg = 0; R.st = 'open';
-  const fin = (st, xp) => { R.st = st; R.stg = stg; R.pnl = stg ? MG_PART * (t1 - e) * d + (1 - MG_PART) * (xp - e) * d : (xp - e) * d; return R; };
+  let stg = 0, sl = null, best = null; R.st = 'open';
+  const fin = (st, xp) => { R.st = st; R.stg = stg; R.sl = sl; R.pnl = stg ? MG_PART * (t1 - e) * d + (1 - MG_PART) * (xp - e) * d : (xp - e) * d; return R; };
   for (let j = k; j < v.length; j++) { const b = v[j];
-    if (!stg) { if (j > k && (d > 0 ? b.high >= t1 : b.low <= t1)) { stg = 1; continue; }
+    if (!stg) { if (j > k && (d > 0 ? b.high >= t1 : b.low <= t1)) { stg = 1; sl = be; best = d > 0 ? b.high : b.low; continue; }
       if (d > 0 ? b.close < q.sl : b.close > q.sl) return fin('sl', b.close); continue; }
+    if (d > 0 ? b.low <= sl : b.high >= sl) return fin(sl === be ? 'be' : 'trail', sl);
     while (stg < q.tps.length && (d > 0 ? b.high >= q.tps[stg] : b.low <= q.tps[stg])) stg++;
     if (stg >= q.tps.length && q.tps.length > 1) return fin('tp', q.tps.at(-1));
-    if (d > 0 ? b.low <= be : b.high >= be) return fin('be', be);
+    best = d > 0 ? Math.max(best, b.high) : Math.min(best, b.low);
+    const n = Math.floor((best - t1) * d / step); if (n > 0 && (be + d * n * step - sl) * d > 0) sl = be + d * n * step;
   }
-  R.stg = stg; const c = v.at(-1).close; R.pnl = stg ? MG_PART * (t1 - e) * d + (1 - MG_PART) * (c - e) * d : (c - e) * d; return R;
+  R.stg = stg; R.sl = sl; const c = v.at(-1).close; R.pnl = stg ? MG_PART * (t1 - e) * d + (1 - MG_PART) * (c - e) * d : (c - e) * d; return R;
 }
 function mgSet(sig, bars, A) {
-  if (sig.m && ['sl', 'be', 'tp'].includes(sig.m.st)) return;                 // انتهت — تبقى كما هي
+  if (sig.m && ['sl', 'be', 'trail', 'tp'].includes(sig.m.st) && sig.m.v === 5) return;                 // انتهت — تبقى كما هي
   const v = bars.filter(b => b.time * 1000 >= (sig.s || sig.t)); if (!v.length) return;
-  const sp = v.at(-1).close * 0.0002, m = tradeMgmt(sig, v, sp);
-  sig.m = { st: m.st, stg: m.stg || 0, pp: m.pnl != null ? Math.round(m.pnl / (PIP[A] || 1) * 10) / 10 : 0 };
+  const pp = PIP[A] || 1, m = tradeMgmt(sig, v, SPREAD[A] || v.at(-1).close * 0.0002, 50 * pp);
+  sig.m = { v: 5, st: m.st, stg: m.stg || 0, pp: m.pnl != null ? Math.round(m.pnl / pp * 10) / 10 : 0, sl: m.sl != null ? r6(m.sl) : null };
 }
 
 (async () => {
   let prev = {}; try { prev = JSON.parse(fs.readFileSync(OUT, 'utf8')); } catch (e) {}
   const ABS = await absLoad().catch(e => { console.log('ABS load failed: ' + e.message); return null; });
-  const now = Date.now(), res = { v: '1.4', t: now, assets: {} };
+  const now = Date.now(), res = { v: '1.5', t: now, assets: {} };
   for (const [A, [ysym, ar]] of Object.entries(ASSETS)) {
     const P = (prev.assets && prev.assets[A]) || {}, seen = Object.assign({}, P.seen || {});
     for (const k in seen) if (now - seen[k].t > 24 * 36e5) delete seen[k];
