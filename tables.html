@@ -37,6 +37,24 @@
     .chart-wm-section::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
       background: url('assets/logo.png') center/min(560px,70vw) no-repeat; opacity: .07; }
     .scan-shot img { width: 100%; border-radius: 14px; border: 1px solid rgba(220,185,97,.45); box-shadow: 0 0 40px rgba(220,185,97,.18), 0 20px 50px rgba(0,0,0,.6); transition: transform .3s, box-shadow .3s; display: block; }
+    .scan-show { position: relative; display: block; aspect-ratio: 1920 / 914; overflow: hidden; border-radius: 14px; border: 1px solid rgba(220,185,97,.45);
+      box-shadow: 0 0 40px rgba(220,185,97,.18), 0 20px 50px rgba(0,0,0,.6); transition: transform .3s, box-shadow .3s; background: #000; }
+    .scan-show:hover { transform: translateY(-6px); box-shadow: 0 0 55px rgba(220,185,97,.3), 0 24px 60px rgba(0,0,0,.65); }
+    .scan-show img { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; transform: none !important; }
+    .scan-show .sl { position: absolute; inset: 0; display: block; }
+    .scan-show .s1 { width: 100%; height: 100%; object-fit: cover; animation: slA 16s infinite; }
+    .scan-show .s2 { opacity: 0; animation: slB 16s infinite; transform-origin: 0% 42%; }
+    .scan-show .s2 img { width: 100%; height: 100%; object-fit: cover; }
+    .scan-show .hl { position: absolute; left: .6%; top: 23%; width: 17%; height: 50%; border: 2px solid #f4dc96; border-radius: 10px;
+      box-shadow: 0 0 0 2000px rgba(0,0,0,.35), 0 0 25px rgba(244,220,150,.7); animation: hlP 16s infinite; }
+    .sl-tag { position: absolute; top: 10px; right: 10px; z-index: 3; background: linear-gradient(135deg, #f4dc96, #c9a24a); color: #1a1204; font-size: 12.5px;
+      font-weight: 900; border-radius: 30px; padding: 4px 12px; opacity: 0; }
+    .sl-tag.t1 { animation: slA 16s infinite; } .sl-tag.t2 { animation: tgB 16s infinite; }
+    @keyframes slA { 0%, 42% { opacity: 1; } 50%, 92% { opacity: 0; } 100% { opacity: 1; } }
+    @keyframes slB { 0%, 42% { opacity: 0; transform: scale(1); } 50% { opacity: 1; transform: scale(1); } 62%, 86% { opacity: 1; transform: scale(1.9); } 94% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1); } }
+    @keyframes tgB { 0%, 46% { opacity: 0; } 52%, 92% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes hlP { 0%, 50% { opacity: 0; } 58%, 88% { opacity: 1; } 94%, 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .scan-show .sl, .sl-tag, .scan-show .hl { animation: none; } .scan-show .s2, .sl-tag.t2 { opacity: 0; } .sl-tag.t1 { opacity: 1; } }
     .scan-shot a:hover img { transform: translateY(-6px) scale(1.01); box-shadow: 0 0 55px rgba(220,185,97,.3), 0 24px 60px rgba(0,0,0,.65); }
     .scan-cap { text-align: center; color: var(--muted); font-size: 13.5px; margin-top: 12px; } .scan-cap a { color: var(--gold-light); font-weight: 800; }
     .split:has(.scan-shot) { grid-template-columns: 1fr 1.35fr; }
@@ -173,8 +191,13 @@
           <a class="button primary" style="margin-top:20px" href="pricing.html">قائمة الفحص والمراقبة ↗</a>
         </div>
         <div class="preview-box scan-shot">
-          <a href="platform/?join=1" title="افتح المنصة · Open the platform"><img src="assets/platform-scanner.jpg" alt="منصة ABU AYOUB FX — قائمة الإشارات والفحص على شارت البيتكوين" loading="lazy"></a>
-          <p class="scan-cap">📡 قائمة الإشارات النشطة من الفحص على كل الأصول والفريمات — مباشرة على شارت المنصة · <a href="platform/?join=1">جرّبها مجاناً ↗</a></p>
+          <a class="scan-show" href="platform/?join=1" title="افتح المنصة · Open the platform">
+            <img class="sl s1" src="assets/platform-scanner.jpg" alt="منصة ABU AYOUB FX — قائمة الإشارات النشطة على شارت البيتكوين" loading="lazy">
+            <span class="sl s2"><img src="assets/platform-schools.jpg" alt="إشارات المدارس · School signals — فحص الأصول كل 20 ثانية" loading="lazy"><i class="hl"></i></span>
+            <b class="sl-tag t1">📡 القائمة الآن · Active signals</b>
+            <b class="sl-tag t2">🏫 إشارات المدارس · School signals</b>
+          </a>
+          <p class="scan-cap">📡 إشارات مدارس التحليل (ICT · SMC · الكلاسيكي · الرقمي) من الفحص التلقائي كل 20 ثانية — مباشرة على شارت المنصة · <a href="platform/?join=1">جرّبها مجاناً ↗</a></p>
         </div>
       </div>
     </div>
