@@ -24,7 +24,7 @@
   <meta name="twitter:image" content="https://qutada.github.io/assets/og-share.jpg">
   <!-- /SEO -->
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/site.css?v=15">
+  <link rel="stylesheet" href="assets/site.css?v=16">
 </head>
 <body>
 
@@ -133,20 +133,8 @@
     <div class="modal-box">
       <button class="modal-close" onclick="closeActivationModal()">✕</button>
       <h3>طلب تفعيل اشتراك</h3>
-      <p>ادفع قيمة الباقة بـ USDT (شبكة TRC20) ثم أرسل رسالة التفعيل مع رقم العملية عبر تيليغرام</p>
-      <div class="pay-box">
-        <div class="pay-head">💳 طريقة الدفع · Payment — <b>عملات رقمية فقط: USDT على شبكة ترون TRC20</b></div>
-        <div class="pay-row">
-          <img src="assets/usdt-trc20-qr.png" alt="عنوان دفع USDT TRC20" width="120" height="120">
-          <div>
-            <div class="pay-net">الشبكة: <b>Tron (TRX) · TRC20</b> · العملة: <b>USDT</b></div>
-            <code class="pay-addr" id="payAddr">TSqaDB5GANWxRdAB8paNwFwhFzPamh5Rqn</code>
-            <button type="button" class="pay-copy" onclick="copyPay(this)">📋 نسخ العنوان · Copy</button>
-            <p class="pay-warn">⚠️ أرسل USDT على شبكة <b>TRC20 فقط</b> — الإرسال على شبكة أخرى يضيع المبلغ. بعد الدفع أرسل صورة التحويل أو رقم العملية (TxID) عبر تيليغرام ليتم التفعيل.</p>
-          </div>
-        </div>
-      </div>
-
+      <p>اختر الباقة ومدة الاشتراك، ثم ادفع بـ USDT (TRC20) وأرسل رسالة التفعيل مع رقم العملية عبر تيليغرام</p>
+      <div class="mstep"><span>1</span> اختر الباقة والعرض · Plan &amp; offer</div>
       <div class="form-group">
         <label>الخدمة المطلوبة</label>
         <select id="modalServiceSelect">
@@ -162,6 +150,22 @@
         <label>مدة الاشتراك · Offers</label>
         <div class="offer-grid" id="offerGrid"></div>
       </div>
+      <div class="mstep"><span>2</span> ادفع المبلغ · Pay</div>
+      <div class="pay-box">
+        <div class="pay-amt" id="payAmt"></div>
+        <div class="pay-head">💳 طريقة الدفع · Payment — <b>عملات رقمية فقط: USDT على شبكة ترون TRC20</b></div>
+        <div class="pay-row">
+          <img src="assets/usdt-trc20-qr.png" alt="عنوان دفع USDT TRC20" width="120" height="120">
+          <div>
+            <div class="pay-net">الشبكة: <b>Tron (TRX) · TRC20</b> · العملة: <b>USDT</b></div>
+            <code class="pay-addr" id="payAddr">TSqaDB5GANWxRdAB8paNwFwhFzPamh5Rqn</code>
+            <button type="button" class="pay-copy" onclick="copyPay(this)">📋 نسخ العنوان · Copy</button>
+            <p class="pay-warn">⚠️ أرسل USDT على شبكة <b>TRC20 فقط</b> — الإرسال على شبكة أخرى يضيع المبلغ. بعد الدفع أرسل صورة التحويل أو رقم العملية (TxID) عبر تيليغرام ليتم التفعيل.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mstep"><span>3</span> أرسل طلب التفعيل · Send</div>
       <div class="form-group">
         <label>بريد التفعيل (اختياري)</label>
         <input type="email" id="modalEmailInput" placeholder="your-email@example.com">
@@ -206,6 +210,7 @@
       const email = document.getElementById('modalEmailInput').value || '[بريدك الإلكتروني]';
       renderOffers();
       const o = curOffer(), off = OFFERS[OFF_I];
+      const pa = document.getElementById('payAmt'); if (pa) pa.innerHTML = o.m ? `💵 المبلغ المطلوب: <b><bdi dir="ltr">${o.tot} USDT</bdi></b> · ${service} · ${off.n}${off.d ? ' (خصم ' + off.d + '%)' : ''}` : '🎁 خدمة مجانية — لا حاجة للدفع';
       const text = `السلام عليكم، أرغب بطلب تفعيل خدمة (${service}) في برنامج Abu Ayoub FX Pro.\nمدة الاشتراك: ${off.n}${off.d ? ' (خصم ' + off.d + '%)' : ''}${o.m ? ' — المبلغ: ' + o.tot + '$ (' + o.pm + '$ شهرياً)' : ''}\nبريد التفعيل: ${email}\nطريقة الدفع: USDT عبر شبكة ترون TRC20 إلى العنوان TSqaDB5GANWxRdAB8paNwFwhFzPamh5Rqn\nرقم العملية (TxID): [ألصق رقم العملية هنا]`;
       document.getElementById('modalTextarea').value = text;
       const encodedText = encodeURIComponent(text);
