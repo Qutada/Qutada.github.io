@@ -91,7 +91,7 @@ function absSignal(ABS, bars, sym, tf) {
 /* 🛡 v1.4 (المتابعة من بداية الإعداد لا من لحظة الاكتشاف) · v1.3 إدارة الصفقة (نفس قواعد المنصة v1.5.2): قبل TP1 الوقف بإغلاق شمعة الفريم خلفه ·
    عند TP1 ✅ جني 75% + الوقف إلى الدخول + السبريد · بعدها الخروج فور ملامسة الدخول ويُحسب الـ75% ربحاً */
 const MG_PART = 0.75;
-const PIP = { XAUUSD: 0.1, XAGUSD: 0.002, BTCUSD: 10, ETHUSD: 10, US30: 10, NAS100: 10, USOIL: 0.1 };
+const PIP = { XAUUSD: 0.1, XAGUSD: 0.002, BTCUSD: 10, ETHUSD: 1, US30: 10, NAS100: 10, USOIL: 0.1 };
 const SPREAD = { XAUUSD: 0.35, XAGUSD: 0.035, BTCUSD: 54, ETHUSD: 3, US30: 3, NAS100: 2, USOIL: 0.04 };
 /* v1.5: الدخول عند حافة المنطقة · بعد TP1 الوقف → الدخول + السبريد ثم يتحرك 50 Pips كلما تقدّم السعر 50 Pips */
 function tradeMgmt(q, v, sp, step) {
@@ -112,10 +112,10 @@ function tradeMgmt(q, v, sp, step) {
   R.stg = stg; R.sl = sl; const c = v.at(-1).close; R.pnl = stg ? MG_PART * (t1 - e) * d + (1 - MG_PART) * (c - e) * d : (c - e) * d; return R;
 }
 function mgSet(sig, bars, A) {
-  if (sig.m && ['sl', 'be', 'trail', 'tp'].includes(sig.m.st) && sig.m.v === 5) return;                 // انتهت — تبقى كما هي
+  if (sig.m && ['sl', 'be', 'trail', 'tp'].includes(sig.m.st) && sig.m.v === 6) return;                 // انتهت — تبقى كما هي
   const v = bars.filter(b => b.time * 1000 >= (sig.s || sig.t)); if (!v.length) return;
   const pp = PIP[A] || 1, m = tradeMgmt(sig, v, SPREAD[A] || v.at(-1).close * 0.0002, 50 * pp);
-  sig.m = { v: 5, st: m.st, stg: m.stg || 0, pp: m.pnl != null ? Math.round(m.pnl / pp * 10) / 10 : 0, sl: m.sl != null ? r6(m.sl) : null };
+  sig.m = { v: 6, st: m.st, stg: m.stg || 0, pp: m.pnl != null ? Math.round(m.pnl / pp * 10) / 10 : 0, sl: m.sl != null ? r6(m.sl) : null };
 }
 
 /* 🔒 v1.6 الأسواق التقليدية مغلقة من الجمعة 22:00 حتى الأحد 22:00 UTC — التحديث على الكريبتو فقط */

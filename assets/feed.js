@@ -69,7 +69,7 @@ const cal = () => getJSON(BOT + '?cal=week', 'aafx_cal', 120000).then(d => CAL =
 
 
 /* ---------- 🃏 v1.1 بطاقة تحديث الصفقة (على غرار بطاقات بوت الإدارة) — تظهر عند الضغط على أي إشارة ---------- */
-const SIGU = [], SPIP = { XAUUSD: 0.1, XAGUSD: 0.002, BTCUSD: 10, ETHUSD: 10, US30: 10, NAS100: 10, USOIL: 0.1 };
+const SIGU = [], SPIP = { XAUUSD: 0.1, XAGUSD: 0.002, BTCUSD: 10, ETHUSD: 1, US30: 10, NAS100: 10, USOIL: 0.1 };
 const VMIN = k => /BTC|ETH/.test(k) ? '0.01' : /US30|NAS/.test(k) ? '0.1' : '0.01';
 function updCard(u) {
   const { L, k, px } = u, A = AS[k] || { ar: k, ic: '📈' }, m = L.m || {}, buy = L.k === 'buy', d = buy ? 1 : -1, pip = SPIP[k] || 1, now = Date.now();
