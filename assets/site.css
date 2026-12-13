@@ -435,7 +435,7 @@ section[id], .pro-sec .sec { scroll-margin-top: 90px; }
 .pro-sec .sec { padding: 0 !important; margin: 0 !important; min-height: 0 !important; }
 .pro-sec { padding: 46px 0 0; }
 .pro-sec:last-of-type { padding-bottom: 60px; }
-@media (max-width: 1480px) { .nav-links .en, .nav-ctas .en { display: none; } }
+@media (max-width: 2300px) { .nav-links .en, .nav-ctas .en { display: none; } }
 @media (max-width: 900px) { .nav-links .en { display: inline; } }
 
 /* ===== v3.1 · typography, hover motion, live bot cards ===== */
@@ -528,3 +528,6 @@ section[id], .pro-sec .sec { scroll-margin-top: 90px; }
   .fc-zones, .fc-imps { grid-template-columns: 1fr 1fr; } .fc-tf { grid-template-columns: 90px 1fr 52px; }
   .fc-srow { grid-template-columns: 1fr 1fr; } .fc-grid { grid-template-columns: 1fr; }
 }
+
+/* v3.2 pricing: all 5 plans in one row on wide screens */
+@media (min-width: 1280px) { .pricing-grid { grid-template-columns: repeat(5, 1fr); gap: 16px; } .pricing-grid .price-card { padding: 26px 18px; } }
