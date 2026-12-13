@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   ABU AYOUB FX · Trading Platform
-  Version: v1.3.4  (2026-12-12) — PWA · ForexFactory-style sessions, news (event · previous · forecast · actual) from the management bot calendar, symbol/timeframe watermark
+  Version: v1.3.5  (2026-12-12) — PWA · Premium indicators: ABU-AYOUB V-14, RSI • Abu-Ayoub-V25, ABS LTF · ForexFactory-style sessions, news (event · previous · forecast · actual) from the management bot calendar, symbol/timeframe watermark
   منصة التداول الخاصة · Abu Ayoub FX
   Data: Binance public market data (free) · Charts: TradingView Lightweight Charts (Apache-2.0)
   News: ForexFactory weekly calendar feed (free)
@@ -19,7 +19,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="ABU AYOUB FX">
-<title>ABU AYOUB FX · منصة التداول v1.3.4</title>
+<title>ABU AYOUB FX · منصة التداول v1.3.5</title>
 <meta name="claude:search" content="Trading platform similar to TradingView with live crypto charts, indicators, drawing tools, replay, footprint, alerts and demo trading accounts.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -41,7 +41,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
 small{font-size:12px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-/* promo / join card v1.3.4 */
+/* promo / join card v1.3.5 */
 #top .join{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1305;font-weight:700;border-color:var(--gold)}
 #mBox.prModal{position:relative;width:min(640px,100%);border-color:var(--gold)}
 .prX{position:absolute;top:8px;inset-inline-end:8px;padding:2px 8px}
@@ -65,6 +65,7 @@ small{font-size:12px}
 #wl .brk{color:var(--gold);opacity:.85}
 #rtBtn{position:absolute;z-index:25;bottom:38px;width:34px;height:34px;border-radius:50%;padding:0;font:800 20px/1 Inter,sans-serif;background:var(--gold);color:#1a1305;border:1px solid var(--gold2);box-shadow:0 2px 10px #0008;cursor:pointer;display:grid;place-items:center}
 #rtBtn:active{transform:scale(.92)}
+.sigb{pointer-events:none;background:#e5484d;color:#fff;border-radius:9px;padding:0 6px;font-size:11px;margin-inline-start:3px}.sgi{border:1px solid var(--line,#2a2f3a);border-radius:8px;padding:7px 8px;margin:6px 0;font-size:12.5px;cursor:pointer}.sgi.b{border-inline-start:4px solid #22b07d}.sgi.s{border-inline-start:4px solid #e5484d}.sgi.new{box-shadow:0 0 0 1px var(--gold,#d4a63a)}.sgi small{opacity:.75}
 </style>
 </head>
 <body>
@@ -183,7 +184,7 @@ body.hide-side #wrap{grid-template-columns:50px minmax(0,1fr)}body.hide-tools #w
 }
 </style>
 <header id="top">
- <div id="brand"><img src="icons/logo-64.png" width="38" height="38" alt="ABU AYOUB FX" style="border-radius:50%"><div><b>ABU AYOUB FX</b><small>منصة التداول · Trading Platform <span class="num">v1.3.4</span></small></div></div>
+ <div id="brand"><img src="icons/logo-64.png" width="38" height="38" alt="ABU AYOUB FX" style="border-radius:50%"><div><b>ABU AYOUB FX</b><small>منصة التداول · Trading Platform <span class="num">v1.3.5</span></small></div></div>
  <div style="position:relative"><input id="symIn" value="BTCUSDT" autocomplete="off" aria-label="الرمز · Symbol"><div id="symPop" hidden></div></div><datalist id="symList"></datalist>
  <span id="lastPx">—</span><span id="chg" class="num"></span>
  <div id="tfs" class="row"></div>
@@ -233,7 +234,7 @@ body.hide-side #wrap{grid-template-columns:50px minmax(0,1fr)}body.hide-tools #w
   </div>
  </section>
  <aside id="side">
-  <div class="tabs" id="sTabs"><button data-t="trade" class="on">تداول · Trade</button><button data-t="watch">المراقبة · Watchlist</button><button data-t="alerts">التنبيهات · Alerts</button><button data-t="schools">🏫 المدارس · Schools</button><button data-t="mine">مؤشراتي · My indicators</button><button data-t="set">الإعدادات · Settings</button></div>
+  <div class="tabs" id="sTabs"><button data-t="trade" class="on">تداول · Trade</button><button data-t="watch">المراقبة · Watchlist</button><button data-t="alerts">التنبيهات · Alerts</button><button data-t="schools">🏫 المدارس · Schools</button><button data-t="sigs">📡 الإشارات · Signals <b id="sigBadge" class="sigb" hidden></b></button><button data-t="mine">مؤشراتي · My indicators</button><button data-t="set">الإعدادات · Settings</button></div>
   <div class="tabBody" id="sBody"></div>
  </aside>
 </div>
@@ -244,9 +245,9 @@ body.hide-side #wrap{grid-template-columns:50px minmax(0,1fr)}body.hide-tools #w
 <script>
 (()=>{
 const OWNER_PUB={"kty":"EC","crv":"P-256","x":"NSfJcP49KFFsk0bPuLoeYTxJU9asfVqKLaTdaFDwvtU","y":"XUFrtqolhZdkjyOzn8GRi0Z4arqYKcq7FsGg0_m_SxA"};
-const PREM_PACK=[{"id":"p_zones","name":"ABU-AYOUB Zones · مناطق البيع والانعكاس (Demo)","g":"⭐","iv":"H8iNGzPP_4VUnQw8","ct":"CuztD8ISTiNeQtcimAQ63Y-6fWrfHqn0kWA4fZgu0SM__3EVEvQjaOxtWnNGzZ7fJPfVklQunz_uZTRLeb7txvbHbj_oxAyvKSJHc8deHQAxrNRszKNtvgS5FgnJ-1Lhwrko5FsbKwmjGGuBtcjPro7UOZera7vZPdWRVTkPmkZthervYcQazRjhdbZVxE3AQ6NgKQ8FuNlZwLeSYk2iEUHuLUYmS3TPuvivbl1DogTRRdvVkv2NK5Wx-2OnmJtrZCyG96tj6kSQMdASHp7RM0VxxPu5TnsCpfxpQMfKJgNGOGFXGwA7tmUU4Efizbii_XYmczQmxrUufvfbXC3OYBzyCIIVhOxlsrP-h7yWr2ESY1OoHPFbSJppC4xCaqxMg_XcpvW3vVN2QZHiRIN_JuvRzL7g0knVwbHh-HBB5uUgjaFcPhSIFwkL6U3frtY962uH7eac5jQYufBsEFSIMVSdDIBmfWQuCtft0saj-4kJh7hBjN1VKjhBXSaQKhQ7TbAl-lSsbwFd2Pz8yuYJFGz3-yH_9ycttan641FBnLI2DbKrfVOrIilJTEEevyKh_NxzElmj5KR2191glbawfPDHR1PZw_NhkJjbNHuuomGSaHzuMnv3xyKzVr9kbZ164ndLo5DTVORhULYV6hCeqaZFKTy-zEQc_Y9uVYGwdUH_xnn6etaUBlukmm9m3iuiJau_bSfryJ8Mo5DJnOab0ZKxQlubvkXVK2VCB5U6ccZ9lf-zfvbeFa3IQzl1iej_spJWB-oBTI6ZpvrRaCnFL3TNSlG09k-bO6I07Lky432my-NZ-YY1mzPqw1f90lqddsQ4q3_yheaZ3V94jhDjp-4wUFkSVi4wM8tCDK4RUxmA6ECex4vgJjSqHLlkFwaH4eQwLv_LlT-Zkp1Gbj5n2FuoLz5W-lmFcOykKbTFyd3hlBlugdxzkstGtecYIb76DTeWp2BKcqDbF3k6vPFsJ-2w-7jCt4hvE52L8b_lUEQnjgPpewnV1vKY7MjkQ42Aj1AS6PlF5_wJbW-Dar9xeyapEM-iliZSM2H5cg9zWcrg98IHT9xCG3cGQAZxJJpOI_oCJECJULcHg6X_rr7yDvLKswzyqtqW3Wfcu4R6m1J1zj9h1ojrBDgY6AbDsUmVBAezfH8x6vC3itbdKeZ0O6VpPqkU_vdOqseeudkNQBWYJwzwK4xNE4vtoNkICd4XaQ7mK0GY"}];
-/* ===== core · v1.3.4 ===== */
-const VERSION='1.3.4';
+const PREM_PACK=[{"id":"p_zones","name":"ABU-AYOUB Zones · مناطق البيع والانعكاس (Demo)","g":"⭐","iv":"HvdDE71uVnTVMHED","ct":"bhlpXKaJtwQNMug7_NxW7s9OZ_Ux0cpOK1ZknSDVkkChcceWvMXSWbEIQmExTC_sn6_Qrg-9gTPl5LBVHa71DAA7gD3sex0nu4Qr35ygGixQ3rUoEFewYY9sdegbSmLRnRcEGdRAvYUpkWFo9TkNRopIE6IA-D_51H853NnKF3jSfssTyLNGGB79w6aIqlRcCqC9eXrwZQYUqHAZyQUQFWspGz02PSAjhifOc9NP_PKCLq8bwCKNAUYT36tU1m6lT9khPgY9GYCmU1K7ANKeYRUE8-avlgEB0l8wYcSK04PdrOxBzq39nuQ_xIN2R22KLJJAtJVO8itx0t007AVxvheOqyLNUQiNmhFcHYG_yoKFGlGtOFD4jXAX9WORw6aokwmdCtvxaAESQj9Nlq08RwaVFtLIuT1xB3T5g2du1TfC7rFhTu4KlyM-88CLxJUGCef_lmwIzrVe1V3Q7tv0HmJCooK85Mu10KWwJC2icA61zAjVYOGBAzzouCxqow1ASFmnTGztKU1ySGvLRh_FMhbZobulgvdHHojNpA1qU6NcY0XahBpuYm0gs_DCq7wPgctlcrtmwjIhMquDSxSELZQZ3JPJiI9sZfQ3YQeEr0BqpHXtnGjq-zBkcBbAxVHV_TARGTO5yI1t1QuefaLGSD3KhXkcUVlKZp9CQ2pPUR2GrdC4Ja8qBp9yQX0-EZGgVh2XpDeSHs87rYr5adhmWYKMWRtKUM6f72J45NK9Q1NRaqVvGlDI22zgxGRnVp1MKgtC5RPPls2WZsZRe3wp4mm6JWrlCc0nMNqRYBwAxiCJYxo4znRo-8x5wx1I-ZNAo9-Br11S8cTXxBXxz2WsrPxKvDT5hGCVDA-QAramBiQQVbkKOFFYWUiUyMLMSQfLMOLBZ1B4yiVe823l9Fe0PcFzu3a55uZN3P1akHQzRjBmrub9rFpKSFu6vSUfPNxbGPIoFP2nttxvSgtyt0zv_TljZVsBswaYzunuPZNm5GzC-c40ddguQD0mYhbcsiRIWIztTPSeB8UKXqZbWXpcJGMR_9uhmsPSQtq_L6-KRf77-zYFMzjncb_qhCRRiUYtS7lx5SNsvRnSCr2t3liuYcB_ApZZmvXCc820vYIIDF-w52okVPCxpS2Nbifg7B94qBB0pvhDEeZv20OfUzs6GoTqM7-BiAmbVA0DHbsphYN3kuz8etfZhAgXisu4Q1kOqul1dpME"},{"id":"p_v14","name":"ABU-AYOUB V-14 · ابو أيوب (محاور، بنية، سيولة، OB)","g":"🦅","iv":"qeC-LGn4F8JkGNGW","ct":"nXsqn6Bjamt8cqPFrVTMOH8ac4mPREXl0ewuwUOYUi5Vesqq5aXIn7sAmw7oKbb1aSjkkrNdMm7CVtmE3xKSCdOrs0lds-9VkjGcZfV8LMwIf9JwQ2XAp4ZlfLClNuKuCL8iuNOVsY3Td2trPOfLUcnyZLaFWDp85JJ42-p2RqsJPh2QzqbElFQ3LN-QvZz2XfcHtin5MOfs447YblXrfaKxTEnstEeKyVyyzkrLxmiUbbKD-GhcdM-No98QEd73yPE7vwfMMc0L__BuGMK4pH3gxBcMstRDx_brpM9NmoA_wNH7-hb1YtG7RE2omDhahef7isxq7A87iwTD2SAXTgo8F91KMkARqfYBSuHK32yjbRiFTDud00LR_zmr9Z4-tmuN0_bKXz4KSaLOeUk8Fdh9ZsKxNHi-wegJmECbk2rV0EhCYkL9jSg_krN3YZGwTm26UmXMbwk54giyakLPaRM0OeE3zrhZiDj5DpS2Oy9AQRXFu_dEgbZor5SYClic0YeKXvPrt1s6BG8wle8_6fHsw4Bk1dVkuWASWB5oO3WblHK6aT5q_6VUBTSEw2eTh5jl6fr76-voOBhmcmog6b98lpvgkA9ZGWVtGfHUGQPHdYXmihasgKu_0he-aMBmQChEK11zJibkBAEAAvGfu1DAT0n8rO-yWBBk51WkI3T3UWPt08oUeLx0KgZfcbdVA6Dtu83tlKQn4OVChFTs0qUgxQLOniKN2L4u2uM-I5dl4NsjQ3z-PxvpqUmKcuxZReIRbnepFpFIVl3srAkXeYuGODMKxr-XYzuzxYF5rsgHv4L3sGANYz741pe1EFxs7VR64FMQknNl7vB2jCJ1SkjO6YeTggcJL5XJ__lW33YWrqQoMv_gxf3TX-KiEcTjSBfW0hXF1rrdBxCYOcH9DVZaUda1Wq7yvE3TK-_8xlEARkKPAiQGyIgDlSd-QjV_smnyhGyyZ_9CkhoCJzw0hkQtEhwnPCJs3FrwAoqSFGrpSwrNIHrZEGz_glVMa03lMXHAu92B74fC92uSI05IuhUcpS_rJFtHVbVQE2fnq7eQQaO_9fS6KAB9tPdLSG_3aeZS0b2tHPnCsXjyTXbjLQ625ijpj2eaS3yyRCTklHVUoh_m0OL6blZFT8SMrGXewsjcoanSCxg_d6Fx7Sxg3j2-iiYNIDJJUdyV7qOcWRkPLcEXrAD1XgBQrVapwVFRFbRCf3u2z39RfTsPHyOVoxhLYEFsMu5Z066weAFEPI2ju6H6gRrPbEWEgdkdPwrg8VDcLVGecpDTdhprYF9rLMpqmLYVuDBkIfk9TPlZ-0QismoQ-2on-k6iUH8G1224puVgmZ48oWNKdM4vZLJfq2upChTawY8NQ0SI8GhkRBCRzq4zPDJs2HHzT7bmh4QGgZ1uStvhjdMLvX4AiImQC7vL99TYK_b65gmsNX57EBW_ELJH6rcT1ySPgJa6M3zA69pH26c2KShDX28_RriTrucplvWd6qmm7N0u1xg1XZAllEuRhGGgQDkzf4-IJyG027qCCWTOqmeoXBVGhAPjZMAjycp0HqaDCu4bbAmapmfbarbntZkhjldQGcktFzglC9uqC22gQjvK2ed3XMr7d1_zG6S62pp32OHFpMnKdRhndjH518IxFPTrc1OqJaOT9pE4v257SK3SIUmslS-aN7-16UtkfO1kWZo57prWSbFJpFtW_vbsY6v6ie-o8drM8S2-hzVkv5W83--z3oBe4LIv1B69f7b7xHfU8ViDYrPRqgFMvPkimmvs7jDp0pDQC8kfMjKSag2IvUjz9-ZUANjWsfX0mv_v-SS99_9tLGieKgP1XCDx-SwToktop3EkKU2CjDdnUqx6fZsqDR8_OT-wBVZCPMho7adPH6vO7-2bMZRaS8gArZBk8Mt1ZaP9FvghTT0-X0PXYpRB6c9eKksFQ6fRra3O7BTW6WOmgTiS5Nzn16SESer4EqG9xi4RTt1AcNR8d7AvW3YDB8N6PMszka3Pvm1FBEoAitGqtrm2kzEOk1oR53WB6LDRDJbKEsoynhDtl3OPp8ZcICs16Hc47TOoqtJcHQ8xsWapsHFOB4vcnCtBHavK6u-EXG4nFLxfygHyQYQhU2kritYfLMN7pkjMuWIhlU80CKhjBe_LFWSzM0_12ZGcnb2DukKw2VY0U_OgJSmtabm4-ylerV-5wGDO4xSaPq1O3wk_g5CVGhC-ogLKdgyXgSJn-tp9MvNyHSdw_IvFZYCd_PhiHJscR1M9GqCmuBTcF_o6QOMe60pDvcp-sfY7vYJBaJGLOzLnqI9NyXuMggf3E3uT0wSnNM609Ib5IsSKFDn9jlOCIoZkXwRoH_lH7RkE1C7d4f8SzgrnVobM1OrE3kxp_o9znDKNQFlxMIeMWzU2vL5u38E5UVUoewdu4rslV8yhIkGUV-TQ043vd9xILYshKbwDVQ5DIvqtMHsn1Zl2ieCp56lHVNhdeTEl7KUuq6qy6O6t6eI-mxPiSyJMPUF5FaH2eSvy3LwVQTwWfTAITUdcChCld2jUE0BMsmyeR6ZEA83A_v4pP4Q0DmBjbIM_wEJTbnd0xiPH0uA-Xt7cvLrsSdRjVI_gky8tIKLcmdlzrx2O87w3FFOAarGl3CLVJzUeJVNow57xYUtHW9oD9YGP2U5lyn_r-rN8kYgL1Gf1cNeTHNhFJzV4G0ewg8c5bgOZS7y8fmqV9vKyxsQ0wIpP9XZmGWKJLsLifGci_O05DJRLonw9SKtcJCvURHBoyyGo5AHJRVGOITrLKOzfIkLBl9VVVXUwwvx4zYPMOkHb7tRykJo5gVJgHSwA1CNdnBh2jwhOeMpWuxeMrnBhiLUmeP7rq0Rrt0l6lGNhIgCrfjrjRCTTvuXOcDdJVrfPTiIaPPpo9C9hdSJDfRQ2MQjwQrRPevi8VzIIuJxMC0_eUjKRaoPntdzGTVQH8-P5i4yajluR5FzhpSWjg0R8OTBtW5Bi7Rh5T3sDmnKf_iDRPzMr2JxGn9Nns7IVzg9T4XaeUjgcLKiqAFKP_SYEkaWaMSJLAmIUVVpKj1nQ3qQ47EJ-xB6lSi4wcKBS9fF5rWBe8Y9DoxHcmxCl5KZNPj9kWGf48VQqUpndmDn_KIXTKxHrPB0LAB3QeZ-g9VpkWjTBXsjopPRAL1kxuMMRPz9lOdsgXhv5ZNNm5sVrxhGwNK6t_V2xJ5Bzv3wIrQGI17vU_uoL0X4EpnH7p2lcmSiyXUXYTPoywHn0_YyuZqPJlRIXo-Gnfcae1OlZLyR2xma7kd2tghss0KyWB6Ex-aK7q-b_y57vfzJRLTNDgCQM7xXUWHNpbDkrLbsIr49rTxyhlFklnrl4oI37KXfpjWhiZEgJA3SmpyExlRcfaGgtdgmKSkIVsDJztsv2xhlw2USwdAcODXTfMb36UGK1rE84k2pp5RhMMcyWjNahIxv1yqHYZDRoaJGBLgHpyuIB3XNDH6yS18mues95dg7eDxFQasYwBzXXyOq0jW3xrYvTSh0utdNTzQt2DrME_Fh38glFMiljy0KmoQY5vJvAJxzb81rc0jdtS4g-YycPtl2NcedPNui0uswh5ftGsNDcWu5-yDDF8aeOOhC1HEPHNVE73k81Pw7FV6T2_gCnbmdjZ07kwZQ2do4Yaxl-rZzPSCtbDmBp-xRAPwdbaCpXPNuBFSizO1cpD2D0HXW6bPT1HvygRe6RSBvo6eGffc65u7dZF3qwVopb5Qfi0pNdsUldSi8KamCEfe2cpvgfJvsbyNTa5IHAczPUKbvkWnmi3HWpKn4kNkknOW0JwyRK_tlzMgu762ZGxd7fGk7Li5dbvm1VMpHcU5xTChSEt_WQB--8fMrcKb1cVrUHIDJ3sYnyrWAX6qcsGOxop-SEefViWqwydy6B4i5BIa-9dINJKZ95NmFdVGpMMUYJZz-jUEDmNPf7YOHTyPuCgusIF-NhLX2wpXLN-Jut3nWM0btlxnnPW8n_KVxiCBFCDN9GZzq2gIy9qBIuPidFLc4atc8WKDvW3j1hyhIv7WTYYVEjw_hwMVwuCeCiIqQb9D_zlra3upJYAF_mIcEjlFM-DIDJ4PF7JYaaHwtBlPUv4tkidB-uh8xtiCEA2vmA0CLUUhV_L5VTriPOjXRKVioTE6-7S2RNvmQKGXxXiuIM4rKRL34ZmBhGn7mEJFJcncxOnRdIbY-Wu_R4TKGggApWItP45BKfsgftoTAD6Oi722WJL_Wiho9iREH_SGsnbm9wWEVmpFopGmnkx14c4R-EVnsvMaCwUkek58TKP0LPIoRXLaWlV1KC4hkFc4QT_OKv-1IX_rhRcCgo7yvduQixpYypvXZsqKDQmFR5D9UL_snKLLhyRNkJZixJMnC1qlz4alxN-SywAuKaMGqvHd8yBtWXb9qjJQElxpKAV-N_QqY43njD7qcfCFe4CSPtoI0nVaEsJ0ucIbvEAS1QfNn690bfQZ7Y8LBWD4NR8PSMj4owz0Qx7qzr6ZomMArX6hrHcQjyYfylY9xnaxa286cOSYHSXLV_7A2YllOOyPgAaI1-FcRH_BI_JlrDX_3IcMv7CI7ESEi29VgbgvHLnF5-nP_rSOtASEOBFYKVsL6DEvVsP3sfqKR1_M7YLNIIhx1yo90v-S-G14M5AQuXCMEuebahcYI2sjya0VV4-ddg4O6dCfB9-RGtc9GpR1qsbDce0uVwd6r2fvQDjHfjuVK-3zVhE-Mhz0Cly66Es-pWrCTI_J8QwGMn0l5SakpEd-svfyN5iwKviwkquPDEZyxHaBXwdCWBS389x8-7tm5genLI0D4Glt2cw6KbOtnJNJRY_B1TC8305jLnYWT8PsHBKpivOL8zW_GAuVYzQnvIHpIV0jPVGhm506f4ADYzdQZ5c0HHTLSV9UpMt54K79tGIN8pZ6hCtdyG7ar76P6vr2NXySAAi-_WgPkLvPhB1m2-HAXwUB20Ujhvf2eVm7ihXOB_2j2VgnISKrj0bPYpQRTCrZxKEFf52_QyNkmpAugqTAcidujCybX6bSHmEEkZei6lzdTTN9mbl9e3MnSMfr-bZsssZO1tbN08OAWsxo_cV63PSlNsRUdn8nKMW_vB7IcaSHiQ_RfVgJm4kUGly-wJSo_x8todcH_ZlmIq2X6QXp7uUtJVpWfCyJ4VPqs2wZcX4lPsNZl6r_dHXF1UYB4ZDtyX6UdEdwWFBjmPu7IVqgPRDnBaPu4zzjUmqZ2Nu3V3pDmKsV4ucTruLiEp2wFvhj9gXQOaXxXzMxX96ZVfC0kQm9evw5X1SHGOewLTVzO70p_ZFo0X7sH5O7OBpasxX_VNr18BvyUNJhnbzTr_KZKwdxRLaKNMK3uXC5N9yMYdICUwOoomHk818xLBalM5evzKeHKMQ10Kiqu8a8UrkrAryheR035RiOe4WKP9v2-xfRKZ5r9x-4WBHabCm620he8S6sIBh8B7q91LNOuNpyGIldddqd051FOcEGx6uWi_BdlxPp0H9dud6ybifQt0LJK5RiKSW53Gw-zk8qiiMR7zFRSpMR-WagvV_zfC3M6cnfQpaIa4jklsT93oKowwF5gBbqoaBbEFt3xax2JfKNEYM7TWqtEr8rlK3YPJyxWY69Z2jeH0qnFvtIdSEgM57t-qt9aajf2D3p34lEOkXyBaCr7RSWXVefR2B5_IdY0GIZqclksqLlxyJCtouWGCycPn5a7im3uygiTsWfhtgM6NjdBMckvYOsbCn0etjexMENYT4-GyG_WBQNqCwDfTv-eshoLQoVw_Mm02wwyRI0K4nApWk3Qi77rgvs_qSCYkT43wZAany6KfVn7cwu45JW0AFzBsTmmQN_1Cgqp3o2DeRvhd7h29vQUMkuQ87tnEOurR7HNCe03OQBwed57owqE4ly1BWF_oGZYc3rorGkY_pBBstXTbdlwZn-DthCMtGW8P1VqQDFARglH6UW0t-XCVcQ_JZhM8iurJeLUCpqJ3ZzsyXdVPdS4Na91vThs9jVeoWFAFplcaob8Xpt8utiKeS54xi_Rq8JxOkKJdZ6sdnsGuu1nXzc3R_CLinLo_6EdkaLjrxXJTk-rnN2Cve8cz4dn07D2kG4ILECYaLHiMjd4i0jmBkNXAwJLwCw_7XDgx2hknNLPDr7Pay_YwH7R5jlkq8v3PAIoLjNeNn-gRCNjt1RPzIc9Suz-5PYNlXfERg3JXqRprVx5ydUKmxq0yVM17mfiGs7LouaQKRdgjb8VcLsUMpW4IMhWWCyvxZr8T0F2vS94qxcMXf25SlSfKFrLKV85h8nv8RJepcygFMxZVXWwUfD-JqktQf9yT4Rf_4iP-4REEmzA_iblvOtnHou3BsOxSYyvQRjrW3JanREtAPz0e8xyOODXuY2jNcqXWbJz0fBsfTW6i3gjSmMuooJIJejs2ki6ATQDB81yJm_R5yoZKhcJT8589Vub1kM6x0hDZ_dTxQkTulXc1D8SymsR2P8pjGPvyua753fOHq-JqmDifJ728cWWwD4z4nlocYjWAV3NEuCs6P8I1V-A8lEEG3MCT8kOkfP1rhvV3noA0hai_pXzt_5fZNNdlrSd0fevb6yHUwEbXtfSIjawjbGm6_bJPtKomYhegc8ZFLrjpERtmX0RMMci_Za76pRdVpdrfyHOXnIYLpO5hEIfZ3rLyitzGzO8eNfHgGEKpuuR2vVngWqglEr0a_8vT6RPXPl4bzQaSw0hUerT9y1Jgd7WBkHA3JHvucmyfT-RvID-U1lkrLeWzy9MGafqtRirgFcPBenMrRilrVCQXh_hC2RQV98qxpw9uEJtpk79fsdeQAtnF3F8e99OFMWcpQyckdRc90lxO1_9h_X_L-LS93-FKFo2IF81K9CYvCF2AN62NUYqFYg7BUEGnOfc7PlVYVOqJJSEgAmBz70r5i7dKAhPdLxhgw74r6Wvd03T6aSLUauzEUZLD9AvxHbDXkrjOuRubAoneQIh28wwTI08sO0VrGJkOBhlQNtfXslbw1L3iz-D5LuHBhvQNwFptES-lvPlvDArxYqhOG3WtfcF4yCmv24ZL29ku1Zu2L3iYqDA2oPqLLbSFvunqyMFrf6a5s2FoRFV5HdkNsTwDpxojTUeI4RAxyqL6P3M72lAWulsYilrXaclauTIQsEmZhpbMzZxh4eY-GL35_Y1D7DDaw48veEtVXia0eIKRlGtALTXXl0_8K4R1mrfn6r0n3ORHKeTecNTApdX4WzI7hvyrUeW2N9Wdg38YbbCRnAThT8Ojkah-VaHH2Wr2V-sD-DYIZANBrG6WW_Or2n9Fl6ZhUCS0GzAk2aC74-YozyMq9GKved9QE0z_6it6es4N4QNWwVGVt_KUNrCmXfRuC8SOAGUDJGk62YM7RrSdFxDroMbWr0n95ixywd47oTrGrP0KpxEq6EtweN0tznLwE0kXpLfbBPOQR4ll2Yq8ZiM3UaF1nmEFgoinUyrCWAE3Xe69tBsNDlUFfT2I7QqK8w9Nd8czknRFAxgs-ZATPrk_ATDmlIKdW51ECYPQLCwsGOf8NI6TZNDySsRl0c999iLf2V5rY4yUFHVQ4KMpTY9Qf7KE_XXhCUcI6pgn14SUGNLHi8Z1xYl97TIcsBsksIvYfnH2n-tTorvixR0V5A3wBdeDudrvgCW3Y-wpre8K3e1SkjAKl4bgCJTlEP5_2a6jO3jeg5QVTFL33UrInSQPOIK77k1QwGcYBer9yCTG-tkJmGGsfnm64zlGKw--JXZE5rfkWsC4l4HgRfsIB0VApV4_0XJ3zs4ji6IXnKoz107mcknVg1JCHrznLVCnCRtu0jVoFgSqaR5TG_vXFUy3lhGBYj-wN-6ARbK9xVvdRcd5ZoS9cjaEq8Ed79mSjLx3Y_pj5QmIGEisDZXSlAra04GEm6cOp9IN3YB-MkGc2jXOwE1Mrjl9_Z_oGmCZjGYuZpdX4dsccewEH3dI0H3RVpHRFBIHzzTqqcFRfLtr_ddqiRrKPxHMZp5bWqDuBLEmHhx3JrhTGq4KFLyu3boD1cnLLu5OStvT8G9YtajkUeQTXKscs-UiihBtiAUMS3QjX76yuxtjE7rcL9ol7-6f4DMwHkKLSdF0LTto2UZmNx8JJsadTl0EF68NRruYoc1PdJA27kcsaW6PVuPHIxSYcWOieOaEXgdmZiMYdcfMDmmnCPjq4i8Eatz3vJJsqEQTmO81Tls3z5N_WLp1kkEdtp08VKdGX8ElMdXI2dSDwkAhCiDBa1dFX2d4NB96doqYTWmmvkoJucKGf2AVjNQrBt_C2UW2b_xpueRjd9tJl2dTpg45UoSbOL9kU7QBZw2bDxJUWvHGqAitfqDq25QBpRNqfBnTRqhEEDadLb5iyKrwY5GZ6RNVurJ0cmesYE5n2w8ZpTxo11D9xgRRs6ywgVtPwgTi-fbcsDHmTlGBQY5J2D6c1gDWV5wsulrF4SlJjsH3mS64GiHdvric6POCU89bFnxuFan6fEhAER11Njd9AtZDT4QKCt57TSKyiDBfMhjHl0Kqk8RYrECOBcF4LwsaxY3PEuaovtypdhSD8h8ZhP5XfR-Uc-nkY-DSmUbBo11AW2JVhKUVd3_NSP0-GNOqx3Nr8xWLXiJapeFnDUWURwgpRDCwDzmQNUen35_uMhBj2Vlm9QKdUylrokbFIDACpey9uJh8SBd96Da9ekGzZ3fd4qGrayhr9T9CeZSRbeJkF6e7xsANQaUGx8qsuaJfM9jMsBTHder7dPcm7uXsBQS3R4R3-dNXHeRcADyh9B13sV5bkKVjzs5nUXIVW6eq9xHWajzXuaOQKyWrZTfgl9p4gJ9AFJzbDgguBxNCRP6NjtSsBS_I0v22M4lygW7n5_XkTTAmFEMXECSu_pAO_kgmGPepZvKzH2ZEe-99aDb2vdW_spqxrB51HILZW9ut-ifk7B0ja_HX9XCXVTXbS2YTSHx1EVUvUds0k3CN5nfS5nnwRLy83RTgBxSsEpKP_05g07QSc6u-H6aXD0gUaw8gdPqKmor_sT7m16nIrH-YmxRzVBtCiC6ggIgLQWmH4CjdpF5n3selrx01SWYvxF1KhGQJ-s_DdkokbY182Km50j4jfp6f_hAtmaQcDAWvDsCC-LUFPBpZ8jEIfL1o0YkYdiFyIUvC1w9wxBOTrAP6y_Ismv8bSKzWCNUXwqJoz-smr_kPtZb_m7mRyopZO0INGkLPUT7HDHLxwyKO6ZI2lBVN0Ny-ZkdXqnjxk5qP6XGIJFUo2gQuQ5iKH_v3x663dEs2WgWfuCVa0QOVd14u_ZNCUvh-O5eODnONTPJGN8Llt5fK6_I4CGzYyA6qGy6Z6FFfNl0ugphtytAPMbFBfMlQJnWqeNlcMR8H_80HhK6Rs8IVW_noFu-HoIw7sNBtA28KeW6vCJK_O3Q5e9dOE90S2VCIAgsjioym6-g4t4FzQZzvDKpKZ6BWCcbFOlF1FVNjxGTv7_tNjnCpX7aSrt-ORmFAHZWUi_18bpxgz6ED1JnwBKoaKzHeyGlwfoO-UgSPv2kvIGHZTTsIih07_ehKGbHwuAU21qjqVJkss6PyPOm_JO7qHBx_0zaW6YXq8asnzbCbL7x0pHZ6mrz6OvRJC249BMU4-6sWDnHzzacjrrygjhY-q4qdcfoieXD_xiSbVX0_pAIGaL_0kJxEQOHxuan0mXWgWV4O94K1nJAA8jVy0dQ4YxIIvA9o0UCdwTwwatjwRy6pdtNyB_Hr1-FqmuFwF5Ld2b5gT3kLcAN_Z0OFCgt0DZV7OUSLrMa9ExIIh1XsDyQ_pAkaZDJK_AzUndp-mB2SCudVfOP9hDZ7y8eHP6BeHOx6xC7d8vleXwosT2tKDmUemhy7Ne9jupQituGj0S20GbcTa76fThCh7V6m-Bw5G7FEZMnfVAML6gynfV-nK7UMPRX_L_Phe7EVwQxYch9J8A20-ns_ohaDvL1L7bVdWKa1GXRrLQUl9QUoecj_m_mid_Z2mO76lMJCkvPC9R5JNJXG9j_LMJBQtt_txSKO7Jd6oZ0c1klds1yfA3JUSGTWDXUq2u8aepHp_Pc_-36RCDIT75kl0hK_7dQJXBT3d9Av78oOGnE9KgMUNngn2-ScU7Y1xVAvP_vpJ-u4WlYTQGreX1sAjyfN84ldwVWVGSYRmQo6paupYNOyMWQhuErmqF_Pf1lCmhkOra9TOhswECk0JnfSa1xyFu8qdmhz-nr9ShOWh4OEh17usWTbV2yhHT7j3VnZ_1cmNGqHzdFdXGa6DZmAeyywb2Q_xzd9Jx1yyLqTz_Pxfdff0HZAir0N1K1NFvR1SOo-3dfZPgP2Rr1zQsO52Si3RtrKK0mYAiE2fzh4P02k91nw1-oauszMVZ4Ul1_fWofzDV0llDrefWa_OtBfVu7khqKD-VgvPyh-xANlysVFa6D_9gDkVo58pAONW_qaPxmScs0LHI8eTkhTCmD-lNaqBz9W0RcDANQIoKd03NkgpxaW6EwLt_7x1PuJpb-yrdJ_nBgESOOmRvBKphADcy9hkwo9zAqHIjXl6X0q-BhAfJSGvO-1jlbBEHmVrJOA2w2e4K25Xlhi7u6sSwMBTXn7zgzQcgiFWQfmTDJSGS78Ugf4o5UPXcrd5PQJ6KM5RY8"},{"id":"p_rsi25","name":"RSI • Abu-Ayoub-V25 · دايفرجنس + قناة","g":"📈","iv":"SLNERvCnpmXZLH-r","ct":"MHVC4LHBWdDatYlOdbQwAu3ssr13XyMFSehP2Lpzt03uDTMZ2bcqrI29qJ4DnW0A9kp5hlv6CcUzuKMBMPBVCY9hMDi0depp0q3dHqF23IXIlwiaXeWAvuEYR9D2deV8Xe8kc0aGmIAhRuKX3RJ1RHBimHJFX-JWER41416WTQcrRkQVvMDb_DmsHJM5eOa_J0tf1yDK2w4p0ZwT8miCoel8z5PXVAMjhzW1KUBQ-3ELx6tpLzGjyu0UP5dHhxAbPi-b44eC6C7kx3x3hK0kfMdg5NqJTE8eAv_kZeKelMfSWoPBsgoxU7ihWPf7ItGka_18JzzO6_04lK-UO9WW9QJzqsII8RDP8R4iz1kAICi_M0_E1bjCoAvpfPqep_mYtSGkDDjgMt1o-294CkyVQiZbuN1I8h6iQ_jeL8PxQg46t0BoYIPSyIynEescMHO30Mf7pWeZCB2cGsoejBvjGB26dKsxGjeGeSKNRNWTcsaEYMtTwIR8DMgqcWQRZ4XeqcIVPzU4x1hy0-jH9Uyipbg2dVBFrpECx0pHUBzqv7bwNJnJtGU-5NWuEbx9eocN5XUdTbeGLPSgC2GtfuXvK7wPTpO3Tv-7daK6z7Jdw0YTG9p5fQtfaQYulkQM5kl-B7um36ANWyfxH1Lg6pYMrRkUdgyMqoDUqgQB_aBkW7jMHV59VpgvtWJhr-VHNEcIGa7NOlZQ_YNyXEShMglwcwQZ-EPg4EAGwKQF6XtwiIZsF_7RbyRhkukpwV46R9WaTWHZ9Sfqz-_34Rs7Kny3ogibU77omwDTPAxBikK3V-Bd1rT3L3_z-v9RDUe0Ne1dKI1AuHXJ4Vqt4Aii3l08srrH_zxPsWxhw71wdfNfM_5uoDmaf_vHru13q3Jj_DxUg0Uu-zLCFs7YYYwxNgITcSJ6Qk6F2ZaCfrfjkPi0Fqin3d8y4ydJn9NOmfQV0PV_UFR9ubhG6pZX-EjsZAhC7KAemXMCq5JBwkYCpLgjlbZYhlHYOdZTvGuPh28t5o6KXD40oxj6T0SH7ixbQVT0IJDsIyjSTFyIE9zk2tuf-pi3WN-oxnAXZZfrR6rduMPaDy3uphr-vSt9FeoSdFUn_gsE2lifc_z5FbgVP_WjzUY7c9HmQZKidrQBm6eVi6MZfwp1Gledho7X0scvr8043AcGRZaNrfThacu38YK9_6KtRAxzz0pLZ7gFlFhnaTieFIG2_5syLFXQRauYcG6Xn-HDfiBP1BsIV3ruTVCMIe3L8rSryxJ6EEqR-vPqN9O5OXObjJL16wtrn84-xKZuNDMkl88ty8NmiLmVliRCLdMCMkAcDyioj1kTj7jfHtXTr9dI2GExHMuQ23v6U0QTL2t3URfBxWL_JwFnr4D46VrimGyLHfQFqA2mRpIUclQLOiQH2DbmK-zJ_zj5shWYSwiSTvXC3_cjfC72FwoKDDfG39kn15sEQlkuB4HIV73SaM7e4a7wxKzlALODcGxBX4D8obJFcKw5GEQenkp6H-38gANUuq1X3x-sTELaLdYyg3ZIaDIjFesXZ8nI-jLNJqkODbh0DG9IUXfOxSEYSeq0mpuJNxNRwx-tpsNDYNA7DVOptPcPvd4q0mkbnU-ExWxos8mVLveyQmL54yny-Nt35r_kaE2Xd-Vc2y0QTmZ47ml2mkOqvHbletSXq8RhbLlF3fFCCJ52Hv_xGKmo497zelb-6N8OTRPq--W2vh1gAV28hbBRo5Z0kXxlGraxTgleswY_zPhMwWj26-CJRuDgQ1jhx7cBgPW3zoND70TcmTDpq_c1pfYmAUm_X-xDIH4g8Ulv4-cuHkHslR55Fk7gyVYW8w7eDW0eMnTaUNsDOOAJE4B0_fDu2GzC7EEP9s4ZMsvep3uPaD-4mOL23MkJR_l9DkGjlGYgXUBhzHpyPIR-pJELdABiQayaQxikMMaVArkIXrrQOI3nwdEeDk4cmOHU84lvoZ7Tjz-ZUN5j41YHyIi2vo1PsmFKLDIzHzgbIiKbbdSwMmuQld0tmH9PDiZwvf0SiZyyb_01sbcJlbPl3LaivR8MkTsRqquGCTB7NYjIG7Yhf2gEB4_DWDEr91aGxobCUk-0Tm3JoNtd_CLYjuB9yLHZkZS-8NY6DtRqQb1R-3YFe5kJ1p0V3H1gHKvcPgyZ2l_FH5_Vh6DdKjeNol3NTD_ce58FPsLXW0rYZS3UGtHfwCAqhT76xdJfFyZXGAMQrI4BqZ8-evw_yi8IK818ABP1-XxdLIpR70pR1k9KHjUcNaAL-S70NS-VGIzW9kbS6LgRPwccWy7Va7eJk7_8oZIuLYg0lUXcE0SEfblqKie54Xc75A4p6TrWsKG84FTkGCeakETfNO6s8wfQ2I49gcsZPE-Y7jQkXnr6-Ic7Y8_BnCuH7B8bsugA5-4wDDrOPygKTxGCRoa2-1i-h_jtB9i2KjrUEE5iZ2SVG4_aIe_42iJ0vLhdURRSRhgH1ASDdILolVefoPR6_hTjdjGAKh2Q5hc41t97-KpHdcZvJvDuEK8429F8SX86QH5iqDx4nUN3PbhxGN6QM1FyQ09nHMMCcbXVznsvBiN71GisY1ZMyX78dkre20aDLbUsHZt1yCMqy10FaKRqTDR2Qhjl8M7Y5Okt2HkHa2lPZQmTocv2GAJfqswIhpgoGiTWWPo2U_YPl2N4YtuYLAeGm3uyWxcCvCYRv-T05t7pcdyjKK5rloxN6jG1vYseUgE_C80-rpPCQw7kPS_hY8_mJcBZ4UyJ1pMZu57A1A5HK6BUF4I2PA3kjNkDO6AdPiaOyn0YM5lYstjylAlOrOdeAr-rP2evK2fGojAnOErr5v6wHPn7F1om9Wb5mE6Kmv7ONuNb5pUR4ALK7ji9AesxTCVAHMT1ZGvBQw0SJE9c2LiT3nFJ3d7ZXh9LGKSxllDuRMFqfbAIMSczzCcPfaXkZ9iolydj5sffctJT9omGvwAQS7r09TZAF9IjTxMhvj97x6spBqECptTIAYT6eVIBzWY8Pr-DoHcJ0KubqeV2f_XLk3To7RfEukmf5DNSqJFHEM-6SG_9pbq-YndqzlqPqyo2zXUpwyfZyNt6Qg_E5t9YJno_5z3zXRCu9rnyO_99s8DItVxYjqdYzwIkxiDqIRvgZHy92ThlezDCVZlgQRKPb1zNmR0bQ8CHNcTrwdE-Ok0Ov_VAXZ9xBRKGInRt6HIyIVLSPtNXuCV5ssenoc5jgy_65vICf_lb-QREa09oBX9s1kOQ7GujVKSD3iQ7rAY1_ZL2grU06FKiF-djhPYzbfcoxmD9Kzo6-YHxfvnKY-vgN3OoMMr3s8QlLD3vvMsPlu0LRF4nobnbEIjg42ww3l3KweTuAFrqIazEbKddMPHav3sHgdBXyNVXoU0dtQ91CvoC37i18JG5LOaTQ1u7IZ856NXScsApQj2uiBObAZmnDYlv604AE7V7g2NIpaEIdsPcvCYIGrjFlI72SPaQGENFx6Bna_lEfSSAh2Zy7qErQGEhM09Dqjo8es8h9XtpyRnpJ3nsJg2IpCeZzrFoC0XX1dCx1P8I6UrzA3QscNvl2jRAtgqraZRuCQPt6tBDLsojX4ScCWu_JqQYwBq1l7I-D8H5ar_pvy-2RW29vtVktZ2YSU_RT_a0URJUlUDkCVUpQwqDi0uwDqhYAXHWFN2aIj_GnFH5GLwBuWcybEFPKe65leVTgLqCOC3E6no6JJ__SZp2TUYi53EuyKU3cRilQmnpom0Kfh8a4JcZlo5PhrngFmL-H8Qn_Wz6SUUTHhTyJE0x4EffrH2X9pchEiHquR78trByov6rZLugGE5DxdfwfP2nQyn5kKY0FMSN53U8G2rPLUHX2JDP9CZiV27z0C5oTPrRaOINO9RPYJgSEZyQyPwLbDeZ1qzJQbUGePB7Lm-a8XSSe33SmmyR24OfMAOnaU_qKu41JzcgRuLDddUR_0gqWyGVIxvBVNCZ4zMF7RJ73HmsF7O7NE7kMeStsZmzl2xrYMDXpKMpdV7mQgKuyZ5Q3V1XfRxJoMEgtJ8CjLgzwrriQVB203qxkUd3EA2nGUZ9r2yh9gyPFfyuKF0E1tEHhPM8MqCO-Vy7HX6GP58t7xmGdX9PkIKTXQMU2_lS-NAmPPiHTBAT70c0mGTwM6akWQIR4iYDZlJ7gHxzOFZBufi4DAC_SxUAbwRP2H9rCIylzTgYUe39aqAD7n1UKOGqRthgwZ1IXTCc96gmZpiIIiVpmtfJj8RBdG-d0YEntreZfsSZUvmwCfeRWRFMYp_NnXASToC05wfQe8Xvbf7v8lyDpINb3_OBdkA3G0VMBE4UWjpAEQXCpKKRJh552354oEV71jScQIF-zB2phj8NpWlXNJCZM9Jrn3HOZ1mBiTpqjgPpojYzo24h1FD4D-LmrkJvs0iGDHIzsSCRkFKju9oXXf4iN2wnbWZ4FiXpggDoT0ISV385b-EJGZrt9Sqc5mnNvY9SNL_IjYxlpgxaDfKDDuAy8eEJ7lGOV3xPtp9czSOatYKwa_sP5e8Slwj-HuUcGwmyQveRZ-WSuS-XWtwoSDd_T5SPity0LbakaVBBdYWNom-mX1dFyEifcpV0virtVNjK4Um3Ir8o5jSNkEf34VF6yEnyo6PrxzL8C8O9vNuayiz50CcgUeIpNv6kND6xj4I7k4LQ7EoN_Jfo565LIRWvsJeYz-HZQ-p-oNnPO0SA2DStRj9jv8hqHL47pdPdNiV1_6j0hlCCdiRdJBlggOYS69zTk4-YKNLzjHj5SX6-9NQ2_r5F_veNPJuY5CBVmKEOlbSsrm5ZyRw5qJ-4xyYCh5_xTTX8XYeef_zQgwpE3leD6aBeyjyjbBCg9az-g0IZfbWyBRVdWXfOvZXKLo7aeUiReIPukEytZ44SjNlbrmETsoRF6-5mL-SV4ergB9vMVRufPWQHjOoxId6fDpW1_NOygdan899Tf17_0Bx6R9AtR25nZhOZ6eNdq2EGdCnLSf5cTDsZIgT3imErAa0lGHrUWH-PR3rwjKPiobi_TJq-tZ-xkrz7oDA41Yv8iqAQYE1Sb0U81k6IxakG7H5Dx_k4mtFPF9zZ_9-Z2MM5x8t28KHRd2rdA6hph_K9aEIXbq-LXckCCrlQGF-rmTINgaQO56rOUEpw6GeXd5BDphvJBEUDdck8wSTpI-OTwRrM1u67jeA7QZQXxzPfuxsbESwHr7l0EYRi3SpzpSsk3gQ0caRJ3Y7WkU2WsQ1djvtShoV72Q9LLFjklVCuajfWNCNDjsvGEpa5qSFCW-8vMTxMMQOISQu6z2YEz03mMqWe_FcpHImXTd15rayNAwyeoo6BS8N-QQNQA5wgf4heoHAaxsR2BwKuMRbA6NrPn1zwmfnIwjyhg-QS-tAUIWEgtiG4tWFSyYNJsiL_bR1-Ud8i6hOuqbaWxIwhutmeK3XcQjhG2ix2qWkbtOtvu1Ay2Ea0yOFGYVPJ-fzCH-FTfe6EHA-kI-vxrvRFOgxwHV2msl0SQ74pwArWO--Ap0tB-bx0pCwcgsFNcQhDIQdfy9YIoD2C6ksNy5jscRRAB2nqQ9wbUBq-O4R8SH6jdecYie2xgJNbVVFljFDWgFnyZImT2f38m8TflrKyIn6OnNlN7YDvkstED2TwyvYpxzCpcGSEmPKvadhktPgmUmm97zreNY0oofifPXQAH41L4CR-xlcgLHoya5nu4bLeR01bw1xq_lh8sbr55K0v3wbjyh9NfRdlxpw1KAWdBwbW4Gn4maxMkZmDZVEO_GcCkHAnfGlcwd6z_bQc5n1vF5yqCV2iBYLUIHyB4H3B57-teKQmDB4s7VrTWS3PZZOC6i-uLUqDSytcgCI9ajgfgTH3w8osYntLEuAZe75jcewGNmL2W_jTvtnAhAPDRIc6ESFdouoyKg"},{"id":"p_abs","name":"ABS LTF · دخول/وقف/أهداف","g":"🎯","iv":"JFzSB4a6w_uhNCTf","ct":"QJuKR4vkw1P0ZvSXENEBfynSuF_pNZSnh-FSZdJjCIArJgVkkODAjUdHbK-nuuSzGBPPfqOInNSym2aMP22kjNPP-dZvGetrpc_RYylDodnbuQjvTWr_M6vuEfUOEP8bFYnQIpesjp938k22MtnxQKMD3gzghIJPnfuztGwKBCr8K3Dq3KEwQWzv88fQNIiAxxYVfoai7YnV130jaYvC59aYOCm6igsGk1ESpjMBD6lLabNfc2VQS5bHCKExk6kwrGJioPRHqYo9-CjQL9-MTquyRm5tdRdnUXfBIurpi12GQZK7i8xAmbvkO382SIammXTYxjKKZR1Ad60y05ss2KJteuo0KWpzAlfc8s28xcBonnBwt0pjHIf09feg1B9jBM5N8BMygUfe6YmfGU1D4p6KXR4h2QAkXLgOwh9hLRKEB0ClTOFOV8dPGSsVLV_x3psdi2Jt8rPpIt6-LoktB6XKdsTBR_n5zGAA3MQ2T95AXl7E2cwqMrnK2s0SgvPmlSCwXl5f9ie0mnqeEv7BFS1mSwUe3imW3qr9Rc-fJNnwK-WQT4abQu1_EyiNe_UQm00BRRxuqPjEdVmxNbRmLOnf2oBBY1ko5pk7RCgC_Hj_mMrUby7Pi45eqF6x4bQ3y7O0z1MnhNZQkrM-7J3RbeQVHc4DAmzkReq_Qo4gxjRTFk4ooRmeh5WtvzJKbPoTmjQz7FMNPGaOeCnNqybGCiWHy3rEyXYNByDTC9Dio0L8ZGfaEwYQMnEHPf4Q9KYguugSJwmP0sD68mH77lfivYmki8aTHcRQ26u9NMqri-W17dRY9HKTccyAewrwS_s168VcZdpEKNbrZYwWaYKDRo5aM5CGU1Z7GGvQC5-ydHhPgZlCoheHzYP0RIxUVOavEik83JBpldJhMnCTfMql9Rt0F40rRmOaQySMfzfC0qbOXS325EX6Hd5j1vI9bH1TgI5QkEX2AsY8weEx6RPEKbYcWR25GtNj_Jk0GHc0_0l7IimXYpvgo4H00FefYRDK-t0fZ8Tt02ng8yqNETI2fVztDXPOhYwblTHMQ6urzOx8HYKQAwXBnA630sqTi8J5f7-2loBTqcIqTWl3cB7P4TU-OeZPU81eEEqbjiSCxzpWXAEtyYXvPWAARXYvO7b13k-6Xj8k4Y0r55i-w07c8s_va8UYKB1J6Fn-EGK5dZur8weWUMj8nzIMrLiGHv0sAKToNMnqWsrpYYAOY8iVDOzmhi5ukSp19OXZHDdJVb4YHyyYr0MJtcBOy5sy0Sn3-mH9DtFMJkJXbijdWT6dAy7mnoqrRASwzxCQl4bWegdJc4w4bBTZfeqJHdgdjP_eqvXhxM1qb62v3dgpD9hN5IxbvecSvEubokQDf81yDZeGpDEF5bF-6UbpEZnFKxqjl7gqvLo0OCaG3p-lWD-I2hJgcMZGoZH5IXewsPzZmg1R6sAe09jiRWTHwDslBpEYHOgX2A-XXhzUHc4CHOpUu27W1Jfq2uOyykT4-sJiYiq6wq-mMgBNgKDlpbpvAe6_AvSb7Cd4EUCnwzVTcDg6zcKrgfuqOJ1T5rkejrlFrS5BGjYXtVFV67mpqpbRr_hG9S4EhorqsPHIVp-xWPl9NNnchcS0ViVZfEZ6G-766qrQmXjvuBXPs3H7lbmuQwrIQFkgNTWYCyP_b9rgomng0k00WEzIinOp9Qy7QvtF1omwOyyLWUrwptNSaoVDJQLFiTsSrOhjJn4nmk-pF7gNGZYvy3A68QXYD3dk-CBya0OAoQeQo11OPyefPvprPgedALYVR5XSu-qykS1MPQa157Hb7RwqycwZShbXE65WAaq4xnhEWd_exiYW_vpLuR78ztVgNsd65pPds5M6RJtIg9bC05Ky0dHJ-DZuKD1nDsD4m8pnw0ACI4oI4BBvfRWdkGaMXUULL5D-H7CVrTbbvuyn92jblpHtHgzmeXkk7LgOiVhW4omAbdmYOACaU8uRiA03nWTTZ4lcv2ugHI1diAFflidxr9JyEjkazG0wRWx7wGbVzilw8T_czTtfACv_m5Nx7g5I11uzWvkuTKnjQ5ruf71uqwAquruVIXBz1ptgl5VMccdNAl27-ReIy5DcKirTsdrUuVXjGZN83_h8YNo-tbWRt9uLt5kbQSvBhd9zNxIrLe-5FRfXCC7eWGIJfoh-ngJT0FFxOYZEUtOOzn52BuiY-VdvxHV3RkfK7FeY5yJoq1ZItQBtnhq4FfTogiK12pwsSciFixuUpscLdSRKQU5Gb3W5DQx3WN-eO3TozzK1l6hlEl9XPXTn-FFdijXbYHeGbsQyUYj7yKgRrXkUKPVUtzS5MFqedfKqZiD1pj6aWxlmYNFKjS9llRElig1dWrEuuZDX4KlIOGkZnw8ScCLl6C1mjf7CwpWpOl8TrZ6hU75PuYLu8yeM_bCTz3khCI8ZYHXVhQPRPcbCzKk8w1qrmHtrvL0OlUNH0AW_4uliV0DGg1eob9P9eCi2zAwWH-Qu0awOwfj2tt6QcD3BW1DiZqmPvQT5EdqkgROCT8jBF69rP8-mdZbBiRYUEQXODSPbxyNAVEsvxdKt_uxUxmlgZGtr3i9v6BA_LDOB6rwvbKmc6cxpKU_d8-UzfrReyGka8TFZ8qZUXG-IBUaYx-7cjZ1qVeboh7Qhbas_tdt2FOyF60NR8ohZ_UCRuIa03EJHqeR55MYwuM4e8yzceZUHZq8Bsl9ZQsVzTFmEjEGSpHFb8LgM5Sq3WDrkAl-t_eHGP-aXjFqDQBJ7tyd_JEnx2N4j-xRWN8Xhe9LipEN5mLQK0LuYUteiCFywdCAIjE_9nqCezAg0oTNAwhrUzoxn4wwMxiWGNU___DxMfgFTWuIZxFgaCPjjEL9hfJ5-8N5ycD0v_q_AeTDVso4tMxgzsgk33kyOZ43Ah0xemZiWAyDC8gbe8jjyxFZ4sHDdcUNV05t6owfQUlR0c4D2Nt5U029kY-JvrN5koMy5hFj5Iob-qbty59HukA8bEghyu2eY7vPakevllhhbmtWvrNhGVx7g-Vv6iaFTPjbnobN2zdIbaKgLFFc9qaKpr4EeOT4i4NFEdMMKTx6S9NWXekiMYLn9yc2yBQ08MM3q_oc8XD6NYQJBfTKdx3UhRBda8SCmbnQ1OJW68z_NyLYurX-AO-tO84efSTga_dPZuTuubkd-zSL7Gzx63QRgFpXycQYWAPuO37v3CCuPzBsWpFfGGiJ0kbnqqmwSYKxpRTL4zIlkArPsbQ_j3WqinkdM9FK1qlt7wXM5ChbkvjwtsVkx8y9eGZmms1KBQ3k6SAux7q29TEn0agDTX1oe1vGhmPuyPKBbg1z0Mt3x3lUeeLIvDqZ8l_t29n723_32MsnVkwe1iA86vvni8dIL4B2q_S3AYia6wSJgbhckYp8dBxv05KPDYX0BrKCISNuV86hmpHtgXjkZQn6qHjsXTNGuI14q9xfelmi3yac3Mo5RG_0vWnx7l3te3seM4XE9bsQKr3oMfjGqZexp3Ty2OM_bvilTxCn_Pf8fbCKt1KjHV9X1hkC1lXZTsMNeAHFSii_qs9WLuV0MoJUxTdyivQwZKgY-pEjx4yOpP-aa5P2XPSe3FUXgtUHz4QhMkDZpvFYnXp6evvOER1OssYQnkmkaMw4Wv6-glEVilghIQVZLjKDjyKi8qJRIptzJNgHSZvOpvAknELWf7xW2-eEQudz-xqg1iBACoc8U2Zy2kydcY_t_cqY0H_lVTk0GI3vtQ36gx7FuZHY5h9OM5GYEYeshmGII5ctgeFYKWxo_4VchMraK-SI6FYfm8DVn4p47_o5-EFFnciOHB0ZmDqWMXY6cvdaBvPcYJF-p4NWOGkeuz1wucRhRsELUBSZ0-YvbD0pIy96EwhWETe1PFSs9M0jX9V8vH25ONwNX5ePzM2wJQSeUruBK-Jrghr50f89-z2Ym5qpjAopPxjjtgp0llQd-2yplZi-k6zlUpKyE5i62SU_RhtbeTZ410j0kmcexrT8s6Lems4UyaaWHpQuhXFt_FvGfl-dsJgapiaqstq0M1uXFmCwobritrY0vCk3s3tDeNG8xpBFpXu7oXAhh_352YQ4kXteItYBpqVve83sydSrJ4o66kxBgoTx80s_jUiCXVA4ogbhHkAwMs5-xP0zwvnI086bDUGs_R78i-RHRSQOLMezP9v-tyQCpDiS8gnKwiFXQm9Top-vw2Moox_Kt-SREnQ084W7ckrYrVyF6aF7mWKD4ZYSnqlpOU3iZDELS1lnTDoVaNPJnwUsS7vp949gqi329G6tctpNOFoT_4gvUB42xqvG0KQTfLiVmoVCXIGkUUODlw_nvfxr1COmYiXOmJQowx8DkvaYhvgJm7yi7jATtetKzyBfk1QTnwaHhk5U8wJ98afeQ_jfz6DgMfo8CriKFz6VFNIy-pAWAtQ49WVUU_oPxcnhdmsEbyfNAO3q0CAUPTmWVj5CoOlgjAZTMdkjO_aETguLXqwaX5Z8hRV5wlwWjeg81175L965hwp98lbDDXdbolAiC3uHOcvyJrjFwmk5pwogbYmINhmrbSKbL-mISlabzeURD67YZ9U5MmKZLnxIOH0dwOFIAv7BCUa4BEUzuguoTIw3RCJ5NlPEQTBWSTyx8qgsTmm1_-_JQTXerXHy1GgvkCUHbmYEmfGw01bHWIsgH66AElFY_Z6JbxaHIJa4Zck_OG2EKE9iaUFJe3BbehHMJmyVJkY6ym4eGs5YHEyV_D-ixmzcckucN219NiqbgyHaAhU9oBv20jX505TIhIdZSWkRI3ys3F5pjW0QqULIDtG1uwA7cli3um8tPeo3zZtQdJR2qoH9eZMgOVjZxRqNOjPNOSOyxW2GPfjGzAr_qp3DXoBtAgB76Xodp7mC9_W-IUKnHuKf_aqwEra8iqMSmHY2co3pG14ZK6A6jbFdjSnlHuR-JYpMlg9UHExSX9pvNhkn5-FN5jf57UlZkWThWxFF4G5hjnvOSp66_1jaraDFdWip0WoE2U9uFSybhIBIjLDSm-ehwRDhQi86tot7BorRYkm7c1bPfo6H8YDTulrO-P96uKayi6Yv8wY0-wWVnfxOnuX7tGtgOsTZrNMNveV7_GuHES2sirXsSgMoQKWLax-h-KnqzzQ1MvCaqe5R5puZ5CCk1tw4YOuNXMVUXyumisLYDJFuXUSUurnvrqN7H_cPfODGqcmEQgYqqWQo35gGpy7wH86Km_dR_dS1L-ksA9tAbdm6PDh3v3cNY2A"}];
+/* ===== core · v1.3.5 ===== */
+const VERSION='1.3.5';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const LS={get(k,d){try{const v=localStorage.getItem('aafx_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('aafx_'+k,JSON.stringify(v))}catch(e){}}};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -286,7 +287,7 @@ const TZFIX={sy:3,sa:3,ae:4};
 function hhmmFix(ms,k){const d=new Date(ms+TZFIX[k]*36e5);return String(d.getUTCHours()).padStart(2,'0')+':'+String(d.getUTCMinutes()).padStart(2,'0')}
 function labFix(ms,k){const d=new Date(ms+TZFIX[k]*36e5),h=d.getUTCHours(),m=d.getUTCMinutes();return hhmmFix(ms,k)+' ('+period(h,m)+')'}
 
-/* ===== indicator engine (Pine-like, vectorised) · v1.3.4 ===== */
+/* ===== indicator engine (Pine-like, vectorised) · v1.3.5 ===== */
 const NaNs=n=>new Array(n).fill(NaN);
 const isNum=v=>typeof v==='number'&&isFinite(v);
 function mkTA(H,L,C,V){
@@ -417,7 +418,7 @@ const BUILTIN={
  cvd:{g:'تدفق الأوامر · Order flow',c:`indicator('Delta / CVD',{overlay:false});const d=calc(i=>2*buyvol[i]-volume[i]);let a=0;plot(d,{style:'hist',title:'Delta'});plot(calc(i=>a+=d[i]),{color:'#f3d27a',title:'CVD'})`},
 };
 
-/* ===== chart, data, indicators rendering · v1.3.4 ===== */
+/* ===== chart, data, indicators rendering · v1.3.5 ===== */
 const LW=LightweightCharts;
 const CH_OPTS={layout:{background:{type:'solid',color:'#0b0e13'},textColor:'#8a95a6',fontFamily:'Inter,system-ui,sans-serif',fontSize:11},
  grid:{vertLines:{color:'#151b24'},horzLines:{color:'#151b24'}},rightPriceScale:{borderColor:'#232b38',minimumWidth:80},
@@ -573,16 +574,16 @@ function lvDraw(){lvLines.forEach(l=>{try{cs.removePriceLine(l)}catch(e){}});lvL
  [['pd','D','#f59e0b'],['pw','W','#a855f7'],['pm','M','#38bdf8']].forEach(([k,t,c])=>{const v=LV.d[k];if(!VIEW[k]||!v)return;
   lvLines.push(cs.createPriceLine({price:v.h,color:c,lineWidth:1,lineStyle:1,axisLabelVisible:true,title:'P'+t+'H'}),cs.createPriceLine({price:v.l,color:c,lineWidth:1,lineStyle:1,axisLabelVisible:true,title:'P'+t+'L'}))})}
 
-// » v1.3.4 back-to-real-time button: shows when the chart is scrolled back, one tap jumps to the current candle
+// » v1.3.5 back-to-real-time button: shows when the chart is scrolled back, one tap jumps to the current candle
 function rtCheck(){const b=document.getElementById('rtBtn');if(!b)return;let back=false;try{back=ts.scrollPosition()< -2}catch(e){}
  b.hidden=!back;if(back){try{b.style.right=(ch.priceScale('right').width()+10)+'px'}catch(e){}}}
 ['pointerdown','mousedown','touchstart'].forEach(t=>document.getElementById('rtBtn').addEventListener(t,e=>e.stopPropagation(),{passive:true}));document.getElementById('rtBtn').addEventListener('click',e=>{e.stopPropagation();const r=ts.getVisibleLogicalRange(),n=(R.on?view():S.bars).length-1;if(r&&n>0){const w=r.to-r.from;ts.setVisibleLogicalRange({from:n+8-w,to:n+8})}else ts.scrollToRealTime();setTimeout(rtCheck,50)});
 
-// 🔤 v1.3.4 symbol + timeframe watermark behind the candles (like TradingView), toggle in View
+// 🔤 v1.3.5 symbol + timeframe watermark behind the candles (like TradingView), toggle in View
 function wmUpdate(){try{const big=window.innerWidth>700;ch.applyOptions({watermark:{visible:!!VIEW.wmk,text:`${symDisp(S.sym)} · ${S.tf}`,fontSize:big?64:34,fontFamily:'Inter, Tajawal, sans-serif',fontStyle:'700',color:wmLight()?'rgba(30,40,55,0.10)':'rgba(200,210,225,0.09)',horzAlign:'center',vertAlign:'center'}})}catch(e){}}
 function wmLight(){const c=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();const m=c.match(/^#?([0-9a-f]{6})$/i);if(!m)return false;const n=parseInt(m[1],16);return((n>>16)*.299+((n>>8)&255)*.587+(n&255)*.114)>140}
 
-/* ===== overlay: drawing tools, auto objects, VP, sessions · v1.3.4 ===== */
+/* ===== overlay: drawing tools, auto objects, VP, sessions · v1.3.5 ===== */
 const ov=$('#ov'),cx=ov.getContext('2d');
 function t2i(t){const v=view(),tf=tfSec();if(!v.length)return 0;let lo=0,hi=v.length-1;if(t>=v[hi].time)return hi+(t-v[hi].time)/tf;if(t<=v[0].time)return(t-v[0].time)/tf;
  while(hi-lo>1){const m=(lo+hi)>>1;if(v[m].time<=t)lo=m;else hi=m}return lo+(t-v[lo].time)/(v[hi].time-v[lo].time)}
@@ -771,7 +772,7 @@ function endDrag(ev){if(!drag)return;const r=mc.getBoundingClientRect(),moved=dr
 mc.addEventListener('pointerup',endDrag,true);mc.addEventListener('pointercancel',endDrag,true);
 function drawHandles(){if(!sel)return;const s=scr(sel),lk=LOCK.draw||sel.locked;if(lk&&s[0]&&s[0].x!=null)txt('🔒',s[0].x+8,s[0].y-14,'#f3d27a','left');s.forEach(q=>{if(q.x==null||q.y==null)return;cx.fillStyle='#0b0e13';cx.strokeStyle=lk?'#8a95a6':'#f3d27a';cx.lineWidth=2;cx.beginPath();cx.arc(q.x,q.y,5,0,7);cx.fill();cx.stroke()})}
 
-/* ===== demo trading, replay, footprint · v1.3.4 ===== */
+/* ===== demo trading, replay, footprint · v1.3.5 ===== */
 const T={accs:LS.get('accs',null),cur:LS.get('curAcc',null)};
 const newAcc=(name,bal)=>({id:uid(),name,init:bal,bal,pos:[],ord:[],hist:[]});
 if(!T.accs||!T.accs.length){T.accs=[newAcc('حساب تجريبي 1 · Demo 1',10000)]}
@@ -898,7 +899,7 @@ function tEnd(){if(!tdrag)return;const{m,price}=tdrag;tdrag=null;hint('');ch.app
 mc.addEventListener('pointerup',tEnd,true);mc.addEventListener('pointercancel',tEnd,true);
 function suggestFor(p){const l=smartLevels(p.side,p.entry);if(!l)return toast('لا توجد بيانات كافية · Not enough data');if(!p.sl)p.sl=l.sl;if(!p.tps||!p.tps.length){p.tps=l.tps;p.tp=l.tps.at(-1)}saveT();refreshTradeLines();renderBottom();toast(`🧠 SL ${fp(p.sl)} · 🎯 ${p.tps.map(fp).join(' · ')}<br><small>${esc(l.src)}</small>`,7000)}
 
-/* ===== alerts, webhook, Telegram, news, sessions bar · v1.3.4 ===== */
+/* ===== alerts, webhook, Telegram, news, sessions bar · v1.3.5 ===== */
 let ALERTS=LS.get('alerts',[]),ALOG=LS.get('alog',[]);
 const saveA=()=>{LS.set('alerts',ALERTS);LS.set('alog',ALOG.slice(0,200))};
 function sendOut(text,extra={}){
@@ -943,7 +944,7 @@ async function loadNews(){const urls=[CAL_URL,'https://nfs.faireconomy.media/ff_
  const c=LS.get('newsCache',null);if(c){NEWS.list=c.list;NEWS.err='cached'}if($('#bTabs .on')?.dataset.t==='news')renderBottom()}
 function newsTick(){if(!NEWS.list||!S.cfg.newsWarn)return;const now=Date.now();NEWS.list.forEach(e=>{if(e.impact!=='High')return;const d=e.ms-now,k=e.title+e.ms;if(d>0&&d<15*60000&&!NEWS.warned.has(k)){NEWS.warned.add(k);toast(`📰 خبر قوي بعد ${Math.round(d/60000)} دقيقة · High impact in ${Math.round(d/60000)}m<br><b>${esc(e.country)}</b> ${esc(e.title)} · ${timeLabel(e.ms)}`,15000);beep(520,.4)}})}
 setInterval(newsTick,30000);
-// 🔄 v1.3.4 refresh every 2 min so the actual (الحالي) value appears right after release
+// 🔄 v1.3.5 refresh every 2 min so the actual (الحالي) value appears right after release
 setInterval(()=>{if(NEWS.list)loadNews()},120000);
 /* ---- sessions bar + clocks (Berlin first, then Syria/Saudi, UAE) ---- */
 function renderSess(){const now=Date.now(),bp=tzParts(now,'Europe/Berlin'),d0=zoned(+bp.year,+bp.month-1,+bp.day,0,0,'Europe/Berlin'),d1=d0+864e5,pct=ms=>(ms-d0)/(d1-d0)*100;
@@ -958,7 +959,7 @@ function renderSess(){const now=Date.now(),bp=tzParts(now,'Europe/Berlin'),d0=zo
  $('#clocks').innerHTML=`<span>🇩🇪 برلين <b class="num">${be.hour}:${be.minute}</b> (${period(+be.hour,+be.minute)})</span><span>🇸🇾 سوريا <b class="num">${labFix(now,'sy')}</b></span><span>🇸🇦 السعودية <b class="num">${labFix(now,'sa')}</b></span><span>🇦🇪 الإمارات <b class="num">${labFix(now,'ae')}</b></span>`}
 setInterval(renderSess,20000);
 
-/* ===== custom + premium indicators, licensing · v1.3.4 ===== */
+/* ===== custom + premium indicators, licensing · v1.3.5 ===== */
 let CUSTOM=LS.get('custom',[]);const saveC=()=>LS.set('custom',CUSTOM);
 let PREM=[];let LIC=null;
 // 👑 رابط المالك/التفعيل: …/platform/#owner=KEY يحفظ المفتاح في هذا المتصفح أو التطبيق مرة واحدة ثم يُزال من شريط العنوان
@@ -1000,7 +1001,7 @@ function edSave(id){const name=$('#edN').value.trim()||'Custom',code=$('#edC').v
  let c=CUSTOM.find(x=>x.id===id);if(c){c.name=name;c.code=code}else{c={id:'c_'+uid(),name,code};CUSTOM.push(c)}saveC();
  const inst=INST.find(i=>i.id===c.id);if(inst){unmount(inst);inst.out=null}else INST.push({id:c.id,p:{},ser:[],pls:[],out:null});saveInst();S.indDirty=true;closeModal();renderSide()}
 
-// 🔑 v1.3.4 activation box reachable from anywhere (the side panel is hidden on phones)
+// 🔑 v1.3.5 activation box reachable from anywhere (the side panel is hidden on phones)
 function licModal(){modal(`<h3>🔑 تفعيل مؤشرات أبو أيوب · Activate</h3><p class="mut" style="font-size:13px">الصق مفتاح الاشتراك أو رابط المالك كاملاً · Paste your subscription key or the full owner link</p>
  <textarea id="licIn2" rows="5" class="num" style="width:100%" lang="en" dir="ltr" placeholder="https://qutada.github.io/platform/#owner=…"></textarea>
  <div class="row" style="margin-top:8px"><button data-lic="go" style="font-weight:700">🔑 تفعيل · Activate</button><button data-lic="paste">📋 لصق · Paste</button><button data-a="mClose">إغلاق · Close</button></div>
@@ -1010,7 +1011,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-lic]
  if(a==='paste'){try{$('#licIn2').value=await navigator.clipboard.readText()}catch(x){toast('اضغط مطولاً داخل الخانة ثم «لصق» · Long-press the box and choose Paste')}return}
  if(a==='go'){const v=$('#licIn2').value;await activate(v);if(LIC&&LIC.valid){closeModal();try{promoBtn()}catch(x){}}}});
 
-/* ===== analysis schools + trade setups · v1.3.4 ===== */
+/* ===== analysis schools + trade setups · v1.3.5 ===== */
 // Each school: its own elements (indicators) + its own setup (buy/sell · entry zone · SL · up to 3 targets),
 // with separate show/hide for buy, sell, entry, SL and targets.
 const SCHOOLS=[
@@ -1119,7 +1120,7 @@ function smartLevels(side,entry){const v=view();if(v.length<60||!(entry>0))retur
  for(const m of[1.5,2.5,4]){if(tps.length>=3)break;const x=entry+side*m*risk;if(!tps.some(y=>side>0?y>=x-.6*a:y<=x+.6*a))tps.push(x)}tps.sort((x,y)=>side>0?x-y:y-x);
  const out={sl,tps:tps.slice(0,3),rr:Math.abs(tps.at(-1)-entry)/risk,src:'هيكل السوق · Structure'};smartCache={k:key,v:out};return out}
 
-/* ===== themes + languages · v1.3.4 ===== */
+/* ===== themes + languages · v1.3.5 ===== */
 const THEMES={
  dark:{n:'داكن · Dark',bg:'#0b0e13',pn:'#121720',pn2:'#171d28',ln:'#232b38',ink:'#dfe5ee',mut:'#8a95a6',inp:'#0e131b',grid:'#151b24'},
  light:{g2:'#8a6100',on:'#fbefcf',n:'فاتح · Light',bg:'#ffffff',pn:'#f5f7fa',pn2:'#eef1f5',ln:'#d5dbe4',ink:'#141a23',mut:'#5b6676',inp:'#ffffff',grid:'#eef1f5'},
@@ -1217,7 +1218,7 @@ function bridgeCard(){return`<div class="card"><h4>🔗 جسر MT5 عبر بوت
  <div class="row"><button data-a="brSave">💾 حفظ · Save</button><button data-a="brTest">🔄 اختبار · Test</button></div></div>`}
 if(BR.live)setTimeout(()=>{const q=document.getElementById('qQty');if(q)q.value=BR.lot},0);
 
-/* ===== undo/redo · templates · multi-chart · English digits · v1.3.4 ===== */
+/* ===== undo/redo · templates · multi-chart · English digits · v1.3.5 ===== */
 /* ---- ↶ ↷ undo / redo (drawings + indicators) ---- */
 const H={u:[],r:[],cur:null,busy:false};
 const hSnap=()=>JSON.stringify({dr:DR,inst:INST.map(({id,p})=>({id,p}))});
@@ -1269,7 +1270,7 @@ function fixNum(el){if(el.lang!=='en')el.lang='en';if(el.tagName==='INPUT'&&el.t
 document.addEventListener('input',e=>{const t=e.target;if(t&&'value'in t&&typeof t.value==='string'&&AR_DIG.test(t.value)){AR_DIG.lastIndex=0;const p=t.selectionStart;t.value=arToEn(t.value);try{t.setSelectionRange(p,p)}catch(x){}}AR_DIG.lastIndex=0},true);
 new MutationObserver(ms=>{for(const m of ms)m.addedNodes.forEach(n=>{if(n.nodeType===1){if(n.matches&&n.matches('input,select,textarea,.num'))fixNum(n);enNums(n)}})}).observe(document.documentElement,{childList:true,subtree:true});
 
-/* ===== workspace toggles · presentation cursor · freehand drawing box · v1.3.4 ===== */
+/* ===== workspace toggles · presentation cursor · freehand drawing box · v1.3.5 ===== */
 /* ---- ⛶ show / hide / collapse panels for more chart space ---- */
 const WS=Object.assign({side:true,bottom:true,tools:true},LS.get('ws',{}));
 function applyWS(){const b=document.body;b.classList.toggle('hide-side',!WS.side);b.classList.toggle('hide-bottom',!WS.bottom);b.classList.toggle('hide-tools',!WS.tools);LS.set('ws',WS);
@@ -1320,7 +1321,7 @@ function penCommit(xy){const n=xy.length,[x0,y0]=xy[0],[x1,y1]=xy[n-1];let xs=xy
  if(!d){const pts=xy.map(p=>toPt(p[0],p[1])).filter(Boolean);if(pts.length<2)return;d={...base,tool:'pen',pts}}
  DR.push(d);saveDr();if(d.tool!=='pen')toast(d.tool==='trend'?'📐 خط مستقيم · Straight line':d.tool==='rect'?'📐 مستطيل · Rectangle':'📐 دائرة · Circle',1500)}
 
-/* ===== Join / promo card · v1.3.4 ===== */
+/* ===== Join / promo card · v1.3.5 ===== */
 const PROMO_L={ch:'https://t.me/Abu_Ayoub_Trading_Strategy_Tutor',dm:'https://t.me/Abu_Ayoub_QF',yt:'https://youtube.com/@qutadaalfannad',tt:'https://www.tiktok.com/@qutadaalfannad78',xs:'https://my.xs.com/ar/links/go/4430',site:'../'};
 let PRO=LS.get('promo',{reg:null,snooze:0,never:false,shown:0});const savePro=()=>LS.set('promo',PRO);
 const prA=(h,t,cls='')=>`<a class="prBtn ${cls}" href="${h}" target="_blank" rel="noopener">${t}</a>`;
@@ -1360,7 +1361,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-pr]');if(!
 function promoAuto(){promoBtn();if(PRO.never||LIC?.valid)return;if(Date.now()<PRO.snooze)return;if(PRO.reg&&Date.now()-PRO.shown<7*864e5)return;
  setTimeout(()=>{if($('#modal').hidden)promoOpen()},6000)}
 
-/* ===== extra markets: forex, metals, indices, crypto dominance & TOTAL · v1.3.4 ===== */
+/* ===== extra markets: forex, metals, indices, crypto dominance & TOTAL · v1.3.5 ===== */
 const KR='https://api.kraken.com/0/public',CG='https://api.coingecko.com/api/v3';
 const PROXY=()=>(S.cfg.dataProxy||'').trim();
 const EXT={};
@@ -1459,10 +1460,31 @@ document.addEventListener('click',e=>{const h=e.target.closest('[data-wg]');if(h
  const a=e.target.closest('[data-mkall]');if(a){e.preventDefault();const g=a.dataset.mkall;Object.keys(EXT).filter(s=>EXT[s].g===g&&!S.watch.includes(s)).forEach(s=>S.watch.push(s));LS.set('watch',S.watch);openWatch();toast('✅ أضيفت للمراقبة · Added to watchlist');}});
 document.addEventListener('change',e=>{if(e.target.matches('[data-view="broker"]'))setTimeout(()=>{renderWatch();const el=$('#legSym');if(el)el.innerHTML=legHead()},0)});
 
-/* ===== signal alerts: notify when a buy/sell signal by school appears on the opened charts · v1.3.4 ===== */
+/* ===== signal alerts: notify when a buy/sell signal by school appears on the opened charts · v1.3.5 ===== */
 // تنبيه + إشعار عند ظهور إشارة بيع/شراء جديدة (حسب المدارس) على الأصل المفتوح على الشارت وعلى الشارتات المتعددة
 let SIGAL=Object.assign({on:true,notif:true,sound:true,minis:true,tg:false,all:true},LS.get('sigal',{}));const saveSigal=()=>LS.set('sigal',SIGAL);
 let SIGSEEN=LS.get('sigseen',{});
+// سجل الإشارات + الإشارات القائمة الآن · signal log + live signals for the assets on the chart(s)
+let SIGLOG=LS.get('siglog',[]),SIGNOW=[],SIGUNREAD=LS.get('sigunread',0);
+const sigRec=f=>({t:Date.now(),sym:f.sym,tf:f.tf,sid:f.s.id,sn:f.s.n,k:f.q.dir>0?'buy':'sell',e1:f.q.e1,e2:f.q.e2,sl:f.q.sl,tps:f.q.tps,rr:f.q.rr});
+function sigBadge(){const b=document.getElementById('sigBadge');if(!b)return;b.hidden=!SIGUNREAD;b.textContent=SIGUNREAD>99?'99+':SIGUNREAD}
+function sigRead(){if(SIGUNREAD){SIGUNREAD=0;LS.set('sigunread',0);sigBadge()}}
+function sigItem(r,isNew){const buy=r.k==='buy',p=v=>fp(v,dec(v));return`<div class="sgi ${buy?'b':'s'}${isNew?' new':''}" data-sigshow="${esc(r.sym)}|${r.tf}|${r.sid}|${r.k}">
+ <div class="row" style="justify-content:space-between"><b class="${buy?'up':'dn'}">${buy?'🟢 تحليل لصفقة شراء · BUY':'🔴 تحليل لصفقة بيع · SELL'}</b><small>${new Date(r.t).toLocaleString('en-GB',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</small></div>
+ <div><b>${esc(symDisp(r.sym))}</b> · ${r.tf} · <small>${esc(symName(r.sym)||'')}</small></div><div>📚 ${esc(r.sn)}</div>
+ <div class="num" dir="ltr" style="text-align:start">📍 ${p(r.e2)} – ${p(r.e1)} · 🛑 ${p(r.sl)}<br>🎯 ${r.tps.map(p).join(' · ')} · R:R ${(+r.rr).toFixed(2)}</div></div>`}
+function sigPanel(){const syms=[...new Set([S.sym,...(SIGAL.minis&&typeof MINI!=='undefined'?MINI.filter(m=>m&&m.cfg).map(m=>m.cfg.s):[])])].map(symDisp).join(' · ');
+ const now=SIGNOW.map(f=>sigItem(sigRec(f),false)).join('')||'<p class="mut" style="font-size:12.5px">لا توجد إشارة قائمة الآن · No active signal right now</p>';
+ const log=SIGLOG.slice(0,60).map((r,j)=>sigItem(r,j<SIGUNREAD)).join('')||'<p class="mut" style="font-size:12.5px">لم تُسجَّل إشارات بعد · No signals logged yet</p>';
+ return`<div class="card" style="border-color:var(--gold)"><h4>📡 إشارات المدارس · School signals</h4><p class="mut" style="font-size:11.5px;margin:0 0 6px">الأصول المفحوصة · Scanned: <b>${esc(syms)}</b> — كل 20 ثانية · every 20 s. اضغط على أي إشارة لعرضها على الشارت · Tap a signal to show it on the chart.</p>
+ <div class="row" style="flex-wrap:wrap"><button data-sigscan="1">🔄 فحص الآن · Scan now</button><button data-sigclr="1">🗑 مسح السجل · Clear log</button><button data-t2="schools">⚙️ إعدادات التنبيه · Alert settings</button></div></div>
+ <div class="card"><h4>⚡ القائمة الآن · Active now (${SIGNOW.length})</h4>${now}</div>
+ <div class="card"><h4>🕘 سجل الإشعارات · Notification log (${SIGLOG.length})</h4>${log}</div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sigscan],[data-sigclr],[data-t2]');if(!b)return;
+ if(b.dataset.sigscan){sigTick(true);return setTimeout(()=>sideTab==='sigs'&&renderSide(),400)}
+ if(b.dataset.sigclr){SIGLOG=[];LS.set('siglog',[]);return renderSide()}
+ if(b.dataset.t2){sideTab=b.dataset.t2;renderSide()}});
+setTimeout(sigBadge,500);
 // system notification: through the service worker when possible (Android / installed app), else the page API
 async function notifyOS(title,body,tag){try{if(!('Notification'in window)||Notification.permission!=='granted')return;
  const o={body,tag,icon:'icons/icon-192.png',badge:'icons/icon-192.png',renotify:true,vibrate:[200,100,200],data:{url:location.href.split('#')[0]}};
@@ -1475,17 +1497,19 @@ function sigScan(bars,sym,tf){if(!bars||bars.length<60)return[];const v=bars.map
    for(const k of['buy','sell']){const q=st[k];if(!q)continue;if(!SIGAL.all&&!SCH[s.id][k])continue;
     out.push({sym,tf,s,q,a,mid:(q.e1+q.e2)/2,key:`${sym}|${tf}|${s.id}|${k}`})}}
   return out}finally{S.tf=old}}
-function sigTick(){if(!SIGAL.on||(typeof R!=='undefined'&&R.on))return;const now=Date.now(),found=[];
+function sigTick(force){if(!(SIGAL.on||force)||(typeof R!=='undefined'&&R.on))return;const now=Date.now(),found=[];
  found.push(...sigScan(S.bars,S.sym,S.tf));
  if(SIGAL.minis&&typeof MINI!=='undefined')MINI.forEach(m=>{if(m&&m.bars&&m.cfg)found.push(...sigScan(m.bars,m.cfg.s,m.cfg.tf))});
+ SIGNOW=found;if(sideTab==='sigs'&&!force){try{const sb=$('#sBody'),y=sb.scrollTop;renderSide();sb.scrollTop=y}catch(e){}}
  for(const k in SIGSEEN){const r=SIGSEEN[k];if(typeof r!=='object'||now-r.t>12*36e5)delete SIGSEEN[k]}
  // same school + direction on the same asset/timeframe alerts again only after 6 h or if the entry zone moved more than 2 ATR
  const fresh=found.filter(f=>{const r=SIGSEEN[f.key];return!r||now-r.t>6*36e5||Math.abs(f.mid-r.m)>2*f.a});fresh.forEach(f=>SIGSEEN[f.key]={t:now,m:f.mid});LS.set('sigseen',SIGSEEN);
- fresh.slice(0,4).forEach((f,j)=>setTimeout(()=>sigFire(f),j*1200));if(fresh.length>4)toast(`➕ ${fresh.length-4} إشارات أخرى · more signals — تبويب المدارس · Schools tab`)}
+ if(fresh.length){fresh.forEach(f=>SIGLOG.unshift(sigRec(f)));SIGLOG=SIGLOG.slice(0,200);LS.set('siglog',SIGLOG);if(sideTab!=='sigs'){SIGUNREAD+=fresh.length;LS.set('sigunread',SIGUNREAD)}sigBadge();if(sideTab==='sigs')renderSide()}
+ fresh.slice(0,2).forEach((f,j)=>setTimeout(()=>sigFire(f),j*1200));if(fresh.length>2&&sideTab!=='sigs')toast(`➕ ${fresh.length-2} إشارات أخرى · more signals — تبويب 📡 الإشارات · Signals tab`)}
 function sigFire(f){const{q,s,sym,tf}=f,buy=q.dir>0,nm=symName(sym)||sym,ds=symDisp(sym);
  const head=`${buy?'🟢 تحليل لصفقة شراء · BUY':'🔴 تحليل لصفقة بيع · SELL'} — ${ds} · ${tf}`,line=`📚 ${s.n}\n📍 ${fp(q.e2,dec(q.e2))} – ${fp(q.e1,dec(q.e1))} · 🛑 ${fp(q.sl,dec(q.sl))} · 🎯 ${q.tps.map(t=>fp(t,dec(t))).join(' · ')} · R:R ${q.rr.toFixed(2)}`;
  ALOG.unshift({t:Date.now(),msg:head+'\n'+line});saveA();
- toast(`<b class="${buy?'up':'dn'}">${esc(head)}</b><br><small>${esc(nm)}</small><br>${esc(line).replace(/\n/g,'<br>')}<div class="row" style="margin-top:6px"><button data-sigshow="${esc(sym)}|${tf}|${s.id}|${buy?'buy':'sell'}">📍 اعرض على الشارت · Show</button></div>`,15000);
+ if(sideTab!=='sigs')toast(`<b class="${buy?'up':'dn'}">${esc(head)}</b><br><small>${esc(nm)}</small><br>${esc(line).replace(/\n/g,'<br>')}<div class="row" style="margin-top:6px"><button data-sigshow="${esc(sym)}|${tf}|${s.id}|${buy?'buy':'sell'}">📍 اعرض على الشارت · Show</button></div>`,8000);
  if(SIGAL.sound){beep(buy?880:520,.25);setTimeout(()=>beep(buy?1175:392,.3),300)}
  if(SIGAL.notif)notifyOS(head,line.replace(/\n/g,' · '),f.key);
  if(SIGAL.tg){const o=S.sym,ot=S.tf;S.sym=sym;S.tf=tf;try{sendOut(setupMsg(s,q),{type:'signal',school:s.id,symbol:sym,timeframe:tf})}finally{S.sym=o;S.tf=ot}}}
@@ -1507,7 +1531,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-sigp
 // in the background tabs timers are throttled, so a 20 s scan is a good balance
 setInterval(sigTick,20000);setTimeout(sigTick,6000);
 
-/* ===== UI panels, events, init · v1.3.4 ===== */
+/* ===== UI panels, events, init · v1.3.5 ===== */
 let sideTab='trade',botTab='pos';
 const nameOf=id=>{const b=BUILTIN[id];if(b){const m=b.c.match(/indicator\('([^']+)'/);return m?m[1]:id}return CUSTOM.find(x=>x.id===id)?.name||PREM.find(x=>x.id===id)?.name||id};
 function renderSide(){const B=$('#sBody');$$('#sTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===sideTab));
@@ -1528,6 +1552,7 @@ function renderSide(){const B=$('#sBody');$$('#sTabs button').forEach(b=>b.class
   <div class="big"><button class="s" data-a="oSell">بيع · SELL<br><span class="num" id="sBid">${fp(q.bid)}</span></button><button class="b" data-a="oBuy">شراء · BUY<br><span class="num" id="sAsk">${fp(q.ask)}</span></button></div></div>
   <p class="mut" style="font-size:12px">التداول هنا بأموال تجريبية فقط، والأسعار من بيانات Binance المباشرة · Paper trading only, on live Binance prices.</p>`;updAcc()}
  else if(sideTab==='watch'){B.innerHTML=`<div class="row" style="margin-bottom:6px"><input id="wAdd" list="symList" placeholder="BTCUSDT" style="flex:1;text-transform:uppercase"><button data-a="wAdd">➕ إضافة · Add</button></div><div id="wl"></div>`;renderWatch()}
+ else if(sideTab==='sigs'){B.innerHTML=sigPanel();sigRead()}
  else if(sideTab==='alerts'){B.innerHTML=`<button data-a="alertNew" style="width:100%;margin-bottom:8px">➕ تنبيه جديد · New alert</button>`+(ALERTS.length?ALERTS.map(a=>`<div class="li row"><input type="checkbox" data-al="${a.id}" ${a.on?'checked':''} aria-label="on"><div style="flex:1"><b>${esc(a.sym)}</b> <span class="mut">${esc(a.desc)}</span>${a.msg?`<br><small>${esc(a.msg)}</small>`:''}</div><button data-aldel="${a.id}">🗑</button></div>`).join(''):'<p class="mut">لا توجد تنبيهات · No alerts yet</p>')+`<p class="mut" style="font-size:12px">التنبيهات تعمل والصفحة مفتوحة · Alerts run while this page is open.</p>`}
  else if(sideTab==='mine'){const lic=LIC;B.innerHTML=(lic?.valid?'':`<div class="card">${promoBody(false)}</div>`)+`<div class="card"><h4>⭐ المؤشرات المدفوعة · Premium indicators</h4>${PREM.map(p=>`<label class="row li"><input type="checkbox" data-ind="${p.id}" ${p.locked?'disabled':''} ${INST.some(i=>i.id===p.id)?'checked':''}> ${esc(p.name)} ${p.locked?'<span class="lock">🔒 مقفل · Locked</span>':'<span class="up">✓</span>'}</label>`).join('')}
   <div style="margin-top:8px">${lic?`<div class="kv"><span>المشترك · Subscriber</span><span>${esc(lic.n)}</span><span>الخطة · Plan</span><span>${lic.p==='o'?'👑 المالك · Owner — دائم · lifetime':lic.p==='y'?'سنوي · Yearly':lic.p==='m'?'شهري · Monthly':'مخصص · Custom'}</span><span>الصلاحية · Valid until</span><span class="num ${lic.valid?'up':'dn'}">${new Date(lic.e).toLocaleDateString('en-GB')} (${Math.max(0,Math.ceil((lic.e-Date.now())/864e5))}d)</span></div>`:'<p class="mut">غير مفعّل · Not activated</p>'}
