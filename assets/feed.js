@@ -179,7 +179,8 @@ function renderSummary(el) {
         return ' · <b class="fc-mg ' + (m.st === 'sl' ? 'dn' : 'up') + '">' + (m.st === 'sl' ? '❌ وقف بإغلاق شمعة الفريم ' : m.st === 'be' ? '🛡 TP1 ✅ جُني 75% ثم خروج على الدخول + السبريد ' : m.st === 'trail' ? '🛡 TP1 ✅ جُني 75% ثم خروج على الوقف المتحرك ' : m.st === 'tp' ? '🏆 تحققت الأهداف ' : m.stg ? `TP${m.stg} ✅ جُني 75% · 🛡 الوقف ${m.sl != null ? '<bdi dir="ltr">' + fmt(m.sl) + '</bdi>' : 'على الدخول + السبريد'} ` : '⏳ مفعّلة ') + P + '</b>'; }
       const lock = (txt, href, cta) => `<a class="fc-sig fc-lock" href="${href || 'platform/?join=1'}"${href ? '' : ' target="_blank" rel="noopener"'}>🔒 ${txt} — <b>${cta || 'سجّل مجاناً ↗'}</b></a>`;
       const sub = () => lock('انتهت فترة الإشارات المجانية (14 يوماً بعد التسجيل) — اشترك في إحدى الباقات الأساسية لتحصل على باقتك والإشارات مجاناً وأغلب أدوات المنصة', 'pricing.html', 'اختر باقتك ↗');
-      const sgl = isReg() && !reg ? `<div class="fc-sigs">${sub()}</div>`
+      const sgl = SA && SA.closed ? `<div class="fc-sigs"><span class="fc-sig">🔒 السوق مغلق — عطلة نهاية الأسبوع · لا صفقات على المعادن والمؤشرات والنفط والفوركس · التحديثات على صفقات الكريبتو فقط</span></div>`
+        : isReg() && !reg ? `<div class="fc-sigs">${sub()}</div>`
         : !isReg() && !guestOk() ? `<div class="fc-sigs">${lock('انتهت فترة المعاينة المجانية (3 أيام) — إشارات المدارس على كل الفريمات للمسجّلين فقط')}</div>`
         : LL.length ? `<div class="fc-sigs">${LS2.map(sigLine).join('')}${!reg && LL.length > 1 ? lock(`${LL.length - 1} إشارة أخرى على فريمات أخرى للمسجّلين · معاينة مجانية: متبقٍّ ${({ 1: 'يوم واحد', 2: 'يومان' })[guestLeft()] || guestLeft() + ' أيام'}`) : ''}</div>` : '';
       const op = D.open ? `<small class="fc-open">⏳ صفقة ${D.open.side === 'b' ? 'شراء' : 'بيع'} جارية <bdi dir="ltr">${sg(D.open.pp)} Pips</bdi></small>` : '';

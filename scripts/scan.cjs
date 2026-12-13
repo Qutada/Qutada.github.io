@@ -108,12 +108,18 @@ function mgSet(sig, bars, A) {
   sig.m = { v: 5, st: m.st, stg: m.stg || 0, pp: m.pnl != null ? Math.round(m.pnl / pp * 10) / 10 : 0, sl: m.sl != null ? r6(m.sl) : null };
 }
 
+/* 🔒 v1.6 الأسواق التقليدية مغلقة من الجمعة 22:00 حتى الأحد 22:00 UTC — التحديث على الكريبتو فقط */
+const CRYPTO = /^(BTC|ETH)/;
+function mktClosed(t) { const d = new Date(t), w = d.getUTCDay(), h = d.getUTCHours(); return (w === 5 && h >= 22) || w === 6 || (w === 0 && h < 22); }
+
 (async () => {
   let prev = {}; try { prev = JSON.parse(fs.readFileSync(OUT, 'utf8')); } catch (e) {}
   const ABS = await absLoad().catch(e => { console.log('ABS load failed: ' + e.message); return null; });
-  const now = Date.now(), res = { v: '1.5', t: now, assets: {} };
+  const now = Date.now(), res = { v: '1.6', t: now, assets: {} };
   for (const [A, [ysym, ar]] of Object.entries(ASSETS)) {
-    const P = (prev.assets && prev.assets[A]) || {}, seen = Object.assign({}, P.seen || {});
+    const P0 = (prev.assets && prev.assets[A]) || {};
+    if (!CRYPTO.test(A) && mktClosed(now)) { res.assets[A] = Object.assign({}, P0, { ar, closed: 1 }); console.log(A, 'market closed'); continue; }   // 🔒 عطلة نهاية الأسبوع
+    const P = P0, seen = Object.assign({}, P.seen || {});
     for (const k in seen) if (now - seen[k].t > 24 * 36e5) delete seen[k];
     let last = P.last || null, px = null, cnt = 0, errs = [];
     const tfs = Object.assign({}, P.tfs || {});
