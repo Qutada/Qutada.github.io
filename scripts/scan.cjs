@@ -1,4 +1,4 @@
-/* scan.cjs · v2.3 · 2026-12-14 — v2.3: 🟠 OANDA مصدر أسعار فوريكس فورية (قبل العقود الآجلة) · v2.2: 🕯 شموع الوسيط الحقيقي (XS) من بوت التداول بدل العقود الآجلة عند توفرها · v2.1: 🤖 exec.txt لبوت التداول MT5 (تنفيذ مباشر بلا بوت الإدارة) · v2.0: 📅 وقت تفعيل الصفقة (دخول المنطقة) ووقت إغلاقها في m.et / m.xt
+/* scan.cjs · v2.4 · 2026-12-14 — v2.4: رمز المدرسة في exec.txt · v2.3: 🟠 OANDA مصدر أسعار فوريكس فورية (قبل العقود الآجلة) · v2.2: 🕯 شموع الوسيط الحقيقي (XS) من بوت التداول بدل العقود الآجلة عند توفرها · v2.1: 🤖 exec.txt لبوت التداول MT5 (تنفيذ مباشر بلا بوت الإدارة) · v2.0: 📅 وقت تفعيل الصفقة (دخول المنطقة) ووقت إغلاقها في m.et / m.xt
    v1.7 · 2026-12-13 — v1.7: 🟡 Binance مصدر إضافي للبيتكوين والإيثيريوم (نفس شموع المنصة) · v1.6 عطلة نهاية الأسبوع · v1.5 وقف متحرك · v1.4 كل مدرسة على حدة
    v1.2 · 2026-12-13
    v1.2: ➕ إشارات مؤشر ABS LTF (دخول 1/2 · وقف · أهداف) على فريمات 15m · 1h · 4h — يُفك تشفير المؤشر من حزمة المنصة بمفتاح
@@ -149,7 +149,7 @@ function mktClosed(t) { const d = new Date(t), w = d.getUTCDay(), h = d.getUTCHo
   let prev = {}; try { prev = JSON.parse(fs.readFileSync(OUT, 'utf8')); } catch (e) {}
   const BRK = await brokerLoad(); console.log('broker bars:', BRK ? Object.keys(BRK).join(',') : 'none');
   const ABS = await absLoad().catch(e => { console.log('ABS load failed: ' + e.message); return null; });
-  const now = Date.now(), res = { v: '2.3', src: BRK ? 'broker' : OA_TOK ? 'oanda' : 'futures', t: now, assets: {} };
+  const now = Date.now(), res = { v: '2.4', src: BRK ? 'broker' : OA_TOK ? 'oanda' : 'futures', t: now, assets: {} };
   for (const [A, [ysym, ar]] of Object.entries(ASSETS)) {
     const P0 = (prev.assets && prev.assets[A]) || {};
     if (!CRYPTO.test(A) && mktClosed(now)) { res.assets[A] = Object.assign({}, P0, { ar, closed: 1 }); console.log(A, 'market closed'); continue; }   // 🔒 عطلة نهاية الأسبوع
@@ -197,7 +197,7 @@ function mktClosed(t) { const d = new Date(t), w = d.getUTCDay(), h = d.getUTCHo
   }
   fs.writeFileSync(OUT, JSON.stringify(res));
   // v2.1 🤖 ملف مختصر لبوت التداول MT5 (exec.txt): الصفقات الجارية التي لم تحقق TP1 — يقرؤه البوت مباشرة من GitHub
-  // السطر: id;asset;tf;side(1/-1);px;sl;tp1;tp2;tp3;et(ms);step;school
+  // السطر: id;asset;tf;side(1/-1);px;sl;tp1;tp2;tp3;et(ms);step;school;sid
   const hid = x => { let h = 0; for (let i = 0; i < x.length; i++) h = (h * 31 + x.charCodeAt(i)) | 0; return (h >>> 0).toString(36); };
   const ex = ['#AAFX exec v1;' + now];
   for (const [A, S] of Object.entries(res.assets)) {
@@ -205,7 +205,7 @@ function mktClosed(t) { const d = new Date(t), w = d.getUTCDay(), h = d.getUTCHo
     for (const [kk, L] of Object.entries(S.tfs)) {
       const m = L.m || {}; if (m.st !== 'open' || m.stg || !m.et || !L.tps || !L.tps.length || L.tf === '1d') continue;
       if (S.bsrc ? L.src !== S.bsrc : (L.src === 'bn' && S.tfs[kk.replace(/\|bn$/, '')])) continue;   // v2.2 حساب مربوط ← إشارات أسعار الوسيط فقط
-      ex.push([hid(A + '|' + kk + '|' + L.t), A, L.tf, L.k === 'buy' ? 1 : -1, S.px, L.sl, L.tps[0], L.tps[1] || 0, L.tps[2] || 0, m.et, r6(50 * (PIP[A] || 1)), String(L.sn || L.sid).split(' · ')[0].replace(/;/g, ',')].join(';'));
+      ex.push([hid(A + '|' + kk + '|' + L.t), A, L.tf, L.k === 'buy' ? 1 : -1, S.px, L.sl, L.tps[0], L.tps[1] || 0, L.tps[2] || 0, m.et, r6(50 * (PIP[A] || 1)), String(L.sn || L.sid).split(' · ')[0].replace(/;/g, ','), L.sid || ''].join(';'));   // v2.4 + رمز المدرسة (لتعليق الصفقة في MT5)
     }
   }
   fs.writeFileSync(path.join(path.dirname(path.resolve(OUT)), 'exec.txt'), ex.join('\n') + '\n');
