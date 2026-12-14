@@ -615,3 +615,11 @@ section[id], .pro-sec .sec { scroll-margin-top: 90px; }
 .sb .sb-sec>summary small{opacity:.7;font-size:12px}
 .sb .sb-list{display:flex;flex-direction:column;gap:6px;padding:0 12px 12px;max-height:440px;overflow:auto}
 .sb .sb-sub{padding:0 10px 6px}
+
+/* v2.7 حالة الصفقات وملخص اليوم جنباً إلى جنب على شاشات الكمبيوتر الواسعة — كما هما على الموبايل والتابلت */
+@media (min-width:1280px){
+  .tw2{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start;width:min(1800px,96vw);position:relative;inset-inline-start:50%;transform:translateX(50%)}
+  [dir=ltr] .tw2{transform:translateX(-50%)}
+  .tw2-col{min-width:0}
+  .tw2 .sb .sb-list{max-height:620px}
+}
