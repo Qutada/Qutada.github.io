@@ -1,4 +1,4 @@
-/* scan.cjs · v2.2 · 2026-12-14 — v2.2: 🕯 شموع الوسيط الحقيقي (XS) من بوت التداول بدل العقود الآجلة عند توفرها · v2.1: 🤖 exec.txt لبوت التداول MT5 (تنفيذ مباشر بلا بوت الإدارة) · v2.0: 📅 وقت تفعيل الصفقة (دخول المنطقة) ووقت إغلاقها في m.et / m.xt
+/* scan.cjs · v2.3 · 2026-12-14 — v2.3: 🟠 OANDA مصدر أسعار فوريكس فورية (قبل العقود الآجلة) · v2.2: 🕯 شموع الوسيط الحقيقي (XS) من بوت التداول بدل العقود الآجلة عند توفرها · v2.1: 🤖 exec.txt لبوت التداول MT5 (تنفيذ مباشر بلا بوت الإدارة) · v2.0: 📅 وقت تفعيل الصفقة (دخول المنطقة) ووقت إغلاقها في m.et / m.xt
    v1.7 · 2026-12-13 — v1.7: 🟡 Binance مصدر إضافي للبيتكوين والإيثيريوم (نفس شموع المنصة) · v1.6 عطلة نهاية الأسبوع · v1.5 وقف متحرك · v1.4 كل مدرسة على حدة
    v1.2 · 2026-12-13
    v1.2: ➕ إشارات مؤشر ABS LTF (دخول 1/2 · وقف · أهداف) على فريمات 15m · 1h · 4h — يُفك تشفير المؤشر من حزمة المنصة بمفتاح
@@ -50,6 +50,15 @@ async function brokerLoad() {
         .filter(b => b.time > 0 && isFinite(b.close));
       if (v.length >= 100) (out[A] = out[A] || {})[tf] = v; }
     return out; } catch (e) { console.log('broker bars: ' + e.message); return null; }
+}
+/* 🟠 v2.3 OANDA (v20 REST · أسعار فوريكس فورية حقيقية) — يحتاج سر OANDA_TOKEN في GitHub (حساب تجريبي مجاني) */
+const OA_TOK = process.env.OANDA_TOKEN || '', OA_HOST = process.env.OANDA_ENV === 'live' ? 'https://api-fxtrade.oanda.com' : 'https://api-fxpractice.oanda.com';
+const OA_SYM = { XAUUSD: 'XAU_USD', XAGUSD: 'XAG_USD', US30: 'US30_USD', NAS100: 'NAS100_USD', USOIL: 'WTICO_USD', BTCUSD: 'BTC_USD', ETHUSD: 'ETH_USD' };
+const OA_TF = { '15m': 'M15', '30m': 'M30', '1h': 'H1', '4h': 'H4' };
+async function oanda(ins, tf) {
+  const r = await fetch(`${OA_HOST}/v3/instruments/${ins}/candles?granularity=${OA_TF[tf]}&count=400&price=M&alignmentTimezone=UTC&dailyAlignment=0`, { headers: { Authorization: 'Bearer ' + OA_TOK } });
+  if (!r.ok) throw new Error('OANDA HTTP ' + r.status);
+  return (await r.json()).candles.map(c => ({ time: Math.floor(Date.parse(c.time) / 1000), open: +c.mid.o, high: +c.mid.h, low: +c.mid.l, close: +c.mid.c, volume: c.volume || 0 }));
 }
 function agg(bars, n, sec) {                                              // 1h → 4h (UTC-aligned)
   if (n === 1) return bars; const out = [];
@@ -140,24 +149,28 @@ function mktClosed(t) { const d = new Date(t), w = d.getUTCDay(), h = d.getUTCHo
   let prev = {}; try { prev = JSON.parse(fs.readFileSync(OUT, 'utf8')); } catch (e) {}
   const BRK = await brokerLoad(); console.log('broker bars:', BRK ? Object.keys(BRK).join(',') : 'none');
   const ABS = await absLoad().catch(e => { console.log('ABS load failed: ' + e.message); return null; });
-  const now = Date.now(), res = { v: '2.2', src: BRK ? 'broker' : 'futures', t: now, assets: {} };
+  const now = Date.now(), res = { v: '2.3', src: BRK ? 'broker' : OA_TOK ? 'oanda' : 'futures', t: now, assets: {} };
   for (const [A, [ysym, ar]] of Object.entries(ASSETS)) {
     const P0 = (prev.assets && prev.assets[A]) || {};
     if (!CRYPTO.test(A) && mktClosed(now)) { res.assets[A] = Object.assign({}, P0, { ar, closed: 1 }); console.log(A, 'market closed'); continue; }   // 🔒 عطلة نهاية الأسبوع
     const P = P0, seen = Object.assign({}, P.seen || {});
     for (const k in seen) if (now - seen[k].t > 24 * 36e5) delete seen[k];
-    let last = P.last || null, px = null, cnt = 0, errs = [];
+    let last = P.last || null, px = null, cnt = 0, errs = [], bsrc;
     const tfs = Object.assign({}, P.tfs || {});
     for (const k in tfs) if (k.startsWith('1d|') || now - tfs[k].t > 48 * 36e5 || (/^[^|]+$/.test(k))) delete tfs[k];   // + مفاتيح v1.3 القديمة           // إشارات أقدم من 48 ساعة تُحذف
     for (const [tf, iv, rg, n] of TFS) {
-      const brk = BRK && BRK[A] && BRK[A][tf];                               // 🕯 v2.2 أسعار الوسيط أولاً، والآجلة احتياط
-      const SRC = brk ? [['|xs', async () => brk], ['', () => yahoo(ysym, iv, rg).then(x => agg(x, n, 14400)), 1]]   // 1 = إدارة إشارات الآجلة القديمة فقط بلا جديد
+      // 🕯 ترتيب مصادر الأسعار: 1) الوسيط الحقيقي المربوط (XS عبر بوت التداول) 2) OANDA 3) العقود الآجلة (Yahoo) احتياطاً
+      let prim = null;
+      if (BRK && BRK[A] && BRK[A][tf]) prim = ['|xs', BRK[A][tf]];
+      else if (OA_TOK && OA_SYM[A]) { try { const b = await oanda(OA_SYM[A], tf); if (b.length >= 100) prim = ['|oa', b]; } catch (e) { errs.push(tf + '|oa: ' + e.message); } }
+      if (prim) bsrc = bsrc || prim[0].slice(1);
+      const SRC = prim ? [[prim[0], async () => prim[1]], ['', () => yahoo(ysym, iv, rg).then(x => agg(x, n, 14400)), 1]]   // 1 = إدارة إشارات الآجلة القديمة فقط بلا جديد
                       : [['', () => yahoo(ysym, iv, rg).then(x => agg(x, n, 14400))]];
       if (BN[A]) SRC.push(['|bn', () => binance(BN[A], BN_TF[tf])]);       // 🟡 v1.7 Binance مصدر إضافي للكريبتو (نفس بيانات المنصة)
       for (const [sx, getB, noNew] of SRC) {
       let bars; try { bars = await getB(); } catch (e) { errs.push(tf + sx + ': ' + e.message); continue; }
-      if (bars.length && sx === (brk ? '|xs' : '')) px = bars.at(-1).close;
-      const VV = bars.slice(-400), found = noNew ? [] : scanBars(VV, tf), SRCT = { '|bn': 'bn', '|xs': 'xs' }[sx];
+      if (bars.length && sx === (prim ? prim[0] : '')) px = bars.at(-1).close;
+      const VV = bars.slice(-400), found = noNew ? [] : scanBars(VV, tf), SRCT = { '|bn': 'bn', '|xs': 'xs', '|oa': 'oa' }[sx];
       const sOf = q => VV[Math.min(VV.length - 1, Math.max((q.i | 0) + 1, VV.length - 60))].time * 1000;   // بداية الإعداد كما في المنصة
       if (ABS && ABS_TFS.includes(tf) && !noNew) {                                   // 🎯 ABS LTF
         const a = absSignal(ABS, bars.slice(-400), A, tf);
@@ -174,12 +187,12 @@ function mktClosed(t) { const d = new Date(t), w = d.getUTCDay(), h = d.getUTCHo
         tfs[key] = sig;                                                    // v1.4: كل مدرسة/اتجاه/فريم/مصدر على حدة
         if (!last || sig.t > last.t || (sig.t === last.t && TF_RANK[sig.tf] > TF_RANK[last.tf])) last = sig;
       }
-      const sfx = kk => kk.endsWith('|bn') ? '|bn' : kk.endsWith('|xs') ? '|xs' : '';
+      const sfx = kk => (kk.match(/\|(bn|xs|oa)$/) || [''])[0];
       for (const kk in tfs) if (kk.split('|')[0] === tf && sfx(kk) === sx) mgSet(tfs[kk], bars, A);
       }
     }
     if (last) { const L = Object.values(tfs).find(x => x.t === last.t && x.tf === last.tf && x.sid === last.sid && x.k === last.k); if (L) last = L; }
-    res.assets[A] = { bsrc: BRK && BRK[A] ? 'xs' : undefined, ar, px: px != null ? r6(px) : (P.px || null), last, tfs, active: cnt, seen, err: errs.length ? errs : undefined };
+    res.assets[A] = { bsrc, ar, px: px != null ? r6(px) : (P.px || null), last, tfs, active: cnt, seen, err: errs.length ? errs : undefined };
     console.log(A, 'active', cnt, 'last', last ? `${last.tf} ${last.sid} ${last.k}` : '-', errs.join(' | '));
   }
   fs.writeFileSync(OUT, JSON.stringify(res));
@@ -191,7 +204,7 @@ function mktClosed(t) { const d = new Date(t), w = d.getUTCDay(), h = d.getUTCHo
     if (!S || S.closed || !S.tfs || S.px == null) continue;
     for (const [kk, L] of Object.entries(S.tfs)) {
       const m = L.m || {}; if (m.st !== 'open' || m.stg || !m.et || !L.tps || !L.tps.length || L.tf === '1d') continue;
-      if (S.bsrc === 'xs' ? L.src !== 'xs' : (L.src === 'bn' && S.tfs[kk.replace(/\|bn$/, '')])) continue;   // v2.2 حساب مربوط ← إشارات أسعار الوسيط فقط
+      if (S.bsrc ? L.src !== S.bsrc : (L.src === 'bn' && S.tfs[kk.replace(/\|bn$/, '')])) continue;   // v2.2 حساب مربوط ← إشارات أسعار الوسيط فقط
       ex.push([hid(A + '|' + kk + '|' + L.t), A, L.tf, L.k === 'buy' ? 1 : -1, S.px, L.sl, L.tps[0], L.tps[1] || 0, L.tps[2] || 0, m.et, r6(50 * (PIP[A] || 1)), String(L.sn || L.sid).split(' · ')[0].replace(/;/g, ',')].join(';'));
     }
   }
