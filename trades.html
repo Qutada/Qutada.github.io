@@ -24,7 +24,7 @@
   <meta name="twitter:image" content="https://qutada.github.io/assets/og-share.jpg">
   <!-- /SEO -->
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/site.css?v=19">
+  <link rel="stylesheet" href="assets/site.css?v=20">
 </head>
 <body>
 
@@ -55,6 +55,12 @@
   <section style="padding-top: 20px;">
     <div class="container">
       <div id="tradeCards" class="tgrid"><div class="fcard fc-empty">⏳ جاري جلب بطاقات الصفقات من بوت الإدارة...</div></div>
+      <div class="section-head" style="margin-top:70px">
+        <div class="eyebrow">حالة الصفقات · Trades status</div>
+        <h2 class="section-title">قيد الانتظار · الجارية · المؤمّنة · المغلقة</h2>
+        <p class="section-copy">كل صفقات ماسح المدارس على كل الأصول والفريمات خلال آخر 48 ساعة، مرتبة حسب حالتها — الأحدث فالأقدم.</p>
+      </div>
+      <div id="stBoard"><div class="fcard fc-empty">⏳ جاري الجلب...</div></div>
       <div class="section-head" style="margin-top:70px">
         <div class="eyebrow">ملخص اليوم · Daily summary</div>
         <h2 class="section-title">ملخص صفقات اليوم</h2>
@@ -88,7 +94,7 @@
       </ul>
     </div>
   </footer>
-<script src="assets/feed.js?v=24"></script>
+<script src="assets/feed.js?v=25"></script>
 <script>AAFXFeed.boot({ trades: '#tradeCards', summary: '#daySummary' }); AAFXFeed.reqBox(document.getElementById('anaReq'));</script>
 <script src="assets/join.js?v=2"></script>
 <script src="assets/ticker.js?v=5"></script>

@@ -606,3 +606,12 @@ section[id], .pro-sec .sec { scroll-margin-top: 90px; }
 .fc-demo { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; }
 .fc-live { font-style: normal; color: #46e0a8; font-weight: 800; animation: lvBlk 1.6s infinite; } @keyframes lvBlk { 50% { opacity: .35; } }
 .fc-srow { scroll-margin-top: 110px; } .fc-flash { animation: fcFlash 1.2s 3; } @keyframes fcFlash { 50% { box-shadow: 0 0 0 2px #dcb961, 0 0 30px rgba(220,185,97,.45); } }
+
+/* 📋 v2.5 لوحة حالة الصفقات */
+.sb .sb-sec{border:1px solid rgba(231,194,106,.18);border-radius:12px;margin:10px 0;background:rgba(255,255,255,.02)}
+.sb .sb-sec>summary{cursor:pointer;padding:10px 14px;list-style:none;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sb .sb-sec>summary::-webkit-details-marker{display:none}
+.sb .sb-sec>summary i{font-style:normal;background:rgba(231,194,106,.18);color:#e7c26a;border-radius:10px;padding:0 8px;font-size:12px}
+.sb .sb-sec>summary small{opacity:.7;font-size:12px}
+.sb .sb-list{display:flex;flex-direction:column;gap:6px;padding:0 12px 12px;max-height:440px;overflow:auto}
+.sb .sb-sub{padding:0 10px 6px}

@@ -1,4 +1,5 @@
 # 📡 ماسح إشارات المدارس و ABS LTF للموقع · School + ABS LTF signal scanner for the website · v1.4
+# v1.5: ينشر board.txt (حالات الصفقات) لداشبورد بوت التداول
 # v1.4: سر OANDA_TOKEN اختياري (أسعار OANDA الفورية)
 # v1.3: ينشر exec.txt لبوت التداول MT5
 # v1.2: يعمل أيضاً فور رفع تعديل على الماسح (push) — لا ينتظر الجدولة
@@ -36,7 +37,7 @@ jobs:
         run: node scripts/scan.cjs signals.json
       - name: Publish to data branch
         run: |
-          mkdir -p /tmp/pub && cp signals.json exec.txt /tmp/pub/ && cd /tmp/pub
+          mkdir -p /tmp/pub && cp signals.json exec.txt board.txt /tmp/pub/ && cd /tmp/pub
           git init -q -b data && git config user.name aafx-bot && git config user.email aafx-bot@users.noreply.github.com
-          git add signals.json exec.txt && git commit -qm "signals $(date -u +%FT%TZ)"
+          git add signals.json exec.txt board.txt && git commit -qm "signals $(date -u +%FT%TZ)"
           git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" data
