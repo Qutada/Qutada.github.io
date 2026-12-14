@@ -45,7 +45,7 @@
     let run = 0, done = 0;
     for (const k in (j && j.assets) || {}) {
       const x = j.assets[k]; if (!AS[k] || x.closed) continue;
-      const T = x.tfs || {}, L = Object.keys(T).filter(q => q.endsWith('|bn') || !T[q + '|bn']).map(q => T[q]).filter(L => L.m && L.m.st !== 'wait');
+      const T = Object.fromEntries(Object.entries(x.tfs || {}).filter(([q, L]) => L.tf !== '1d')), L = Object.keys(T).filter(q => q.endsWith('|bn') || !T[q + '|bn']).map(q => T[q]).filter(L => L.m && L.m.st !== 'wait');
       if (!L.length) continue;
       const r = L.filter(L => L.m.st === 'open'), d = L.filter(L => L.m.st !== 'open'), pp = L.reduce((a, L) => a + (L.m.pp || 0), 0);
       run += r.length; done += d.length;

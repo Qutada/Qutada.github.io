@@ -14,7 +14,7 @@ const ASSETS = {
   XAUUSD: ['GC=F', 'الذهب'], XAGUSD: ['SI=F', 'الفضة'], BTCUSD: ['BTC-USD', 'البيتكوين'], ETHUSD: ['ETH-USD', 'الإيثيريوم'],
   US30: ['YM=F', 'داو جونز'], NAS100: ['NQ=F', 'ناسداك 100'], USOIL: ['CL=F', 'النفط WTI']
 };
-const TFS = [['15m', '15m', '5d', 1], ['30m', '30m', '10d', 1], ['1h', '60m', '30d', 1], ['4h', '60m', '120d', 4], ['1d', '1d', '2y', 1]];
+const TFS = [['15m', '15m', '5d', 1], ['30m', '30m', '10d', 1], ['1h', '60m', '30d', 1], ['4h', '60m', '120d', 4]];   // v1.9: بدون الفريم اليومي
 const TF_RANK = { '15m': 1, '30m': 2, '1h': 3, '4h': 4, '1d': 5 };
 const OUT = process.argv[2] || 'signals.json';
 
@@ -125,7 +125,7 @@ function mktClosed(t) { const d = new Date(t), w = d.getUTCDay(), h = d.getUTCHo
 (async () => {
   let prev = {}; try { prev = JSON.parse(fs.readFileSync(OUT, 'utf8')); } catch (e) {}
   const ABS = await absLoad().catch(e => { console.log('ABS load failed: ' + e.message); return null; });
-  const now = Date.now(), res = { v: '1.7', t: now, assets: {} };
+  const now = Date.now(), res = { v: '1.9', t: now, assets: {} };
   for (const [A, [ysym, ar]] of Object.entries(ASSETS)) {
     const P0 = (prev.assets && prev.assets[A]) || {};
     if (!CRYPTO.test(A) && mktClosed(now)) { res.assets[A] = Object.assign({}, P0, { ar, closed: 1 }); console.log(A, 'market closed'); continue; }   // 🔒 عطلة نهاية الأسبوع
@@ -133,7 +133,7 @@ function mktClosed(t) { const d = new Date(t), w = d.getUTCDay(), h = d.getUTCHo
     for (const k in seen) if (now - seen[k].t > 24 * 36e5) delete seen[k];
     let last = P.last || null, px = null, cnt = 0, errs = [];
     const tfs = Object.assign({}, P.tfs || {});
-    for (const k in tfs) if (now - tfs[k].t > 48 * 36e5 || (/^[^|]+$/.test(k))) delete tfs[k];   // + مفاتيح v1.3 القديمة           // إشارات أقدم من 48 ساعة تُحذف
+    for (const k in tfs) if (k.startsWith('1d|') || now - tfs[k].t > 48 * 36e5 || (/^[^|]+$/.test(k))) delete tfs[k];   // + مفاتيح v1.3 القديمة           // إشارات أقدم من 48 ساعة تُحذف
     for (const [tf, iv, rg, n] of TFS) {
       const SRC = [['', () => yahoo(ysym, iv, rg).then(x => agg(x, n, 14400))]];
       if (BN[A]) SRC.push(['|bn', () => binance(BN[A], BN_TF[tf])]);       // 🟡 v1.7 Binance مصدر إضافي للكريبتو (نفس بيانات المنصة)
