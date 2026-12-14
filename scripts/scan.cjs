@@ -1,4 +1,4 @@
-/* scan.cjs · v2.4 · 2026-12-14 — v2.4: رمز المدرسة في exec.txt · v2.3: 🟠 OANDA مصدر أسعار فوريكس فورية (قبل العقود الآجلة) · v2.2: 🕯 شموع الوسيط الحقيقي (XS) من بوت التداول بدل العقود الآجلة عند توفرها · v2.1: 🤖 exec.txt لبوت التداول MT5 (تنفيذ مباشر بلا بوت الإدارة) · v2.0: 📅 وقت تفعيل الصفقة (دخول المنطقة) ووقت إغلاقها في m.et / m.xt
+/* scan.cjs · v2.5 · 2026-12-14 — v2.5: 🟡 بدون أسعار الوسيط: الذهب والفضة تُزاح للسعر الفوري (Swissquote) بدل العقود الآجلة · v2.4: رمز المدرسة في exec.txt · v2.3: 🟠 OANDA مصدر أسعار فوريكس فورية (قبل العقود الآجلة) · v2.2: 🕯 شموع الوسيط الحقيقي (XS) من بوت التداول بدل العقود الآجلة عند توفرها · v2.1: 🤖 exec.txt لبوت التداول MT5 (تنفيذ مباشر بلا بوت الإدارة) · v2.0: 📅 وقت تفعيل الصفقة (دخول المنطقة) ووقت إغلاقها في m.et / m.xt
    v1.7 · 2026-12-13 — v1.7: 🟡 Binance مصدر إضافي للبيتكوين والإيثيريوم (نفس شموع المنصة) · v1.6 عطلة نهاية الأسبوع · v1.5 وقف متحرك · v1.4 كل مدرسة على حدة
    v1.2 · 2026-12-13
    v1.2: ➕ إشارات مؤشر ABS LTF (دخول 1/2 · وقف · أهداف) على فريمات 15m · 1h · 4h — يُفك تشفير المؤشر من حزمة المنصة بمفتاح
@@ -42,6 +42,12 @@ async function binance(sym, iv) {
 }
 /* 🕯 v2.2 شموع الوسيط الحقيقي (XS عبر بوت التداول ← بوت الإدارة) — المصدر الأساسي عند توفرها (أحدث من 20 دقيقة) */
 const BOT = 'https://script.google.com/macros/s/AKfycbzKmNdppq-e_VoHG47yG-zosu6m7g4_jSLLf4F1DcNI3QAYh0z00bs8GatwuMchN-a7/exec';
+/* 🟡 v2.5 Swissquote: السعر الفوري للذهب والفضة — يُزاح به سعر العقود الآجلة عند غياب أسعار الوسيط */
+async function sqSpot() { const o = {};
+  for (const [A, m] of [['XAUUSD', 'XAU'], ['XAGUSD', 'XAG']]) { try { const j = await (await fetch(`https://forex-data-feed.swissquote.com/public-quotes/bboquotes/instrument/${m}/USD`)).json();
+    const p = j[0].spreadProfilePrices.find(x => x.spreadProfile === 'prime') || j[0].spreadProfilePrices[0]; o[A] = (p.bid + p.ask) / 2; } catch (e) {} }
+  return o; }
+const spotFix = (bars, m) => { if (!m || !bars.length) return bars; const off = m - bars.at(-1).close; return bars.map(b => ({ ...b, open: b.open + off, high: b.high + off, low: b.low + off, close: b.close + off })); };
 async function brokerLoad() {
   try { const r = await fetch(BOT + '?site=bars'); if (!r.ok) return null; const j = await r.json();
     if (!j.ok || !j.bars || Date.now() - j.t > 20 * 60000) return null;
@@ -147,9 +153,10 @@ function mktClosed(t) { const d = new Date(t), w = d.getUTCDay(), h = d.getUTCHo
 
 (async () => {
   let prev = {}; try { prev = JSON.parse(fs.readFileSync(OUT, 'utf8')); } catch (e) {}
+  const SQ = await sqSpot(); console.log('swissquote spot:', JSON.stringify(SQ));
   const BRK = await brokerLoad(); console.log('broker bars:', BRK ? Object.keys(BRK).join(',') : 'none');
   const ABS = await absLoad().catch(e => { console.log('ABS load failed: ' + e.message); return null; });
-  const now = Date.now(), res = { v: '2.4', src: BRK ? 'broker' : OA_TOK ? 'oanda' : 'futures', t: now, assets: {} };
+  const now = Date.now(), res = { v: '2.5', src: BRK ? 'broker' : OA_TOK ? 'oanda' : 'futures', t: now, assets: {} };
   for (const [A, [ysym, ar]] of Object.entries(ASSETS)) {
     const P0 = (prev.assets && prev.assets[A]) || {};
     if (!CRYPTO.test(A) && mktClosed(now)) { res.assets[A] = Object.assign({}, P0, { ar, closed: 1 }); console.log(A, 'market closed'); continue; }   // 🔒 عطلة نهاية الأسبوع
@@ -165,7 +172,7 @@ function mktClosed(t) { const d = new Date(t), w = d.getUTCDay(), h = d.getUTCHo
       else if (OA_TOK && OA_SYM[A]) { try { const b = await oanda(OA_SYM[A], tf); if (b.length >= 100) prim = ['|oa', b]; } catch (e) { errs.push(tf + '|oa: ' + e.message); } }
       if (prim) bsrc = bsrc || prim[0].slice(1);
       const SRC = prim ? [[prim[0], async () => prim[1]], ['', () => yahoo(ysym, iv, rg).then(x => agg(x, n, 14400)), 1]]   // 1 = إدارة إشارات الآجلة القديمة فقط بلا جديد
-                      : [['', () => yahoo(ysym, iv, rg).then(x => agg(x, n, 14400))]];
+                      : [['', () => yahoo(ysym, iv, rg).then(x => spotFix(agg(x, n, 14400), SQ[A]))]];   // v2.5 الآجلة مُزاحة إلى السعر الفوري
       if (BN[A]) SRC.push(['|bn', () => binance(BN[A], BN_TF[tf])]);       // 🟡 v1.7 Binance مصدر إضافي للكريبتو (نفس بيانات المنصة)
       for (const [sx, getB, noNew] of SRC) {
       let bars; try { bars = await getB(); } catch (e) { errs.push(tf + sx + ': ' + e.message); continue; }
