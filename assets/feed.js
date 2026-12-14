@@ -1,5 +1,5 @@
 /* ===================================================================
-   feed.js · v2.5 · 2026-12-14 — v2.5: 📋 لوحة حالة الصفقات (انتظار · جارية · مؤمّنة · مغلقة) · v2.4: v2.4: الأسعار الحية لكل الأصول من البروكر المتصل (الأولوية XS) · v2.3: v2.3: وسم OANDA · v2.2: v2.2: وسم XS لإشارات أسعار الوسيط الحقيقي · v2.1: v2.1: 📅 تاريخ ووقت تفعيل الصفقة وإغلاقها في السطر وبطاقة التحديث
+   feed.js · v2.6 · 2026-12-14 — v2.6: التحديث اللحظي لا يغيّر الأقسام المفتوحة ولا موضع التمرير ولا يعيد الرسم والماوس فوق اللوحة · v2.5: v2.5: 📋 لوحة حالة الصفقات (انتظار · جارية · مؤمّنة · مغلقة) · v2.4: v2.4: الأسعار الحية لكل الأصول من البروكر المتصل (الأولوية XS) · v2.3: v2.3: وسم OANDA · v2.2: v2.2: وسم XS لإشارات أسعار الوسيط الحقيقي · v2.1: v2.1: 📅 تاريخ ووقت تفعيل الصفقة وإغلاقها في السطر وبطاقة التحديث
    (v1.0 · 2026-12-13)
    Live cards from the ABU AYOUB FX management bot (?site=feed) and the
    economic calendar (?cal=week): news update · news impact · daily
@@ -191,8 +191,11 @@ function renderTrades(el) {
      <div class="tc-meta"><span class="tc-badge">+${x.pips} Pips · ${esc(ST[x.st] || x.lbl || '')}</span><b>${A.ic} ${esc(A.ar)} · ${x.dir === 'SELL' ? 'بيع' : 'شراء'} · ${esc(x.tf || '')}</b><small>${dayStr(x.t)} · ${tz(x.t, 'Europe/Berlin').s} برلين</small></div></a>`; }).join('');
 }
 /* 📋 v2.5 لوحة حالة الصفقات (كل الأصول): قيد الانتظار ← جارية (الأحدث فالأقدم) ← مؤمّنة بعد جني 75% ← مغلقة (أهداف · تأمين · وقف) */
+const SBST = {};   // v2.6 حالة الأقسام المفتوحة وموضع التمرير داخل كل قسم — لا تتغير مع التحديث اللحظي
 function renderBoard(el) {
   if (!el || !SIGS || !SIGS.assets) return;
+  if (SBST._done && el.matches(':hover')) return;   // الماوس فوق اللوحة ← لا إعادة رسم (يتحدث فور خروج الماوس)
+  el.querySelectorAll('details[data-k]').forEach(d => { const l = d.querySelector(':scope>.sb-list'); SBST[d.dataset.k] = { o: d.open, s: l ? l.scrollTop : 0 }; });
   const all = [];
   for (const [k, SA] of Object.entries(SIGS.assets)) for (const [q, L] of Object.entries(SA.tfs || {})) {
     if (L.tf === '1d' || Date.now() - (L.t || 0) > 2 * 864e5 || (q.endsWith('|bn') ? false : !!SA.tfs[q + '|bn'])) continue;
@@ -203,16 +206,19 @@ function renderBoard(el) {
   G.W.sort((a, b) => b.L.t - a.L.t); [G.R, G.S].forEach(A => A.sort((a, b) => (b.m.et || b.L.t) - (a.m.et || a.L.t))); [G.T, G.B, G.X].forEach(A => A.sort((a, b) => (b.m.xt || 0) - (a.m.xt || 0)));
   const reg = regOk(), pp = m => m.pp != null ? `<b class="${m.pp >= 0 ? 'up' : 'dn'}"><bdi dir="ltr">${m.pp > 0 ? '+' : ''}${(+m.pp).toFixed(1)} Pips</bdi></b>` : '';
   const row = x => { const L = x.L, m = x.m; return `<span data-u="${SIGU.push({ L, k: x.k, px: x.px }) - 1}" class="fc-sig fc-click ${L.k === 'buy' ? 'b' : 's'}" title="اضغط لعرض بطاقة التحديث"><b>${L.k === 'buy' ? '🟢 شراء' : '🔴 بيع'}</b> · <b>${esc((AS[x.k] && AS[x.k].ar) || x.k)}</b> <small>${x.k}</small> · ${TFL[L.tf] || L.tf} · ${esc(String(L.sn || L.sid).split(' · ')[0])}${m.st && m.st !== 'wait' ? ' · ' + pp(m) : ''}<small class="fc-dt"> · 📅 ${m.xt ? 'إغلاق <bdi dir="ltr">' + DT(m.xt) + '</bdi>' : m.et ? 'تفعيل <bdi dir="ltr">' + DT(m.et) + '</bdi>' : 'رُصدت <bdi dir="ltr">' + DT(L.t) + '</bdi>'}</small></span>`; };
-  const sec = (ic, t, A, open, note) => `<details class="sb-sec"${open ? ' open' : ''}><summary>${ic} <b>${t}</b> <i>${A.length}</i>${note ? ' <small>' + note + '</small>' : ''}</summary><div class="sb-list">${A.length ? (reg ? A : A.slice(0, 2)).map(row).join('') + (!reg && A.length > 2 ? `<a class="fc-sig fc-lock" href="platform/?join=1" target="_blank" rel="noopener">🔒 ${A.length - 2} صفقة أخرى — <b>سجّل مجاناً ↗</b></a>` : '') : '<span class="fc-sig mid">لا يوجد · None</span>'}</div></details>`;
+  const sec = (ic, t, A, open, note, key) => `<details class="sb-sec" data-k="${key}"${(SBST[key] ? SBST[key].o : open) ? ' open' : ''}><summary>${ic} <b>${t}</b> <i>${A.length}</i>${note ? ' <small>' + note + '</small>' : ''}</summary><div class="sb-list">${A.length ? (reg ? A : A.slice(0, 2)).map(row).join('') + (!reg && A.length > 2 ? `<a class="fc-sig fc-lock" href="platform/?join=1" target="_blank" rel="noopener">🔒 ${A.length - 2} صفقة أخرى — <b>سجّل مجاناً ↗</b></a>` : '') : '<span class="fc-sig mid">لا يوجد · None</span>'}</div></details>`;
   const cl = G.T.length + G.B.length + G.X.length, sum = A => A.reduce((a, x) => a + (+x.m.pp || 0), 0), sg = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(Math.round(v * 10) / 10);
   el.innerHTML = `<div class="fcard sb">${head('📋 حالة الصفقات · Trades status', 'كل الأصول والفريمات · آخر 48 ساعة · اضغط أي صفقة لعرض بطاقتها')}
-   ${sec('⏳', 'قيد الانتظار للتفعيل · Pending', G.W, true, 'رُصدت ولم يدخل السعر منطقة الدخول بعد')}
-   ${sec('⚡', 'الجارية · Running', G.R, true, 'الأحدث فالأقدم')}
-   ${sec('🛡', 'جُني 75% وتم التأمين · Secured', G.S, true, 'TP1 ✅ · الوقف على الدخول + السبريد أو متحرك')}
-   <details class="sb-sec"><summary>🏁 <b>المغلقة · Closed</b> <i>${cl}</i> <small dir="ltr">${sg(sum(G.T) + sum(G.B) + sum(G.X))} Pips</small></summary><div class="sb-sub">
-    ${sec('🏆', 'حققت الهدف / الأهداف', G.T, false, '<bdi dir="ltr">' + sg(sum(G.T)) + ' Pips</bdi>')}
-    ${sec('🛡', 'خروج على التأمين', G.B, false, 'بعد جني 75% · <bdi dir="ltr">' + sg(sum(G.B)) + ' Pips</bdi>')}
-    ${sec('❌', 'خروج على وقف الخسارة قبل أي هدف', G.X, false, '<bdi dir="ltr">' + sg(sum(G.X)) + ' Pips</bdi>')}</div></details></div>`;
+   ${sec('⏳', 'قيد الانتظار للتفعيل · Pending', G.W, true, 'رُصدت ولم يدخل السعر منطقة الدخول بعد', 'W')}
+   ${sec('⚡', 'الجارية · Running', G.R, true, 'الأحدث فالأقدم', 'R')}
+   ${sec('🛡', 'جُني 75% وتم التأمين · Secured', G.S, true, 'TP1 ✅ · الوقف على الدخول + السبريد أو متحرك', 'S')}
+   <details class="sb-sec" data-k="C"${SBST.C && SBST.C.o ? ' open' : ''}><summary>🏁 <b>المغلقة · Closed</b> <i>${cl}</i> <small dir="ltr">${sg(sum(G.T) + sum(G.B) + sum(G.X))} Pips</small></summary><div class="sb-sub">
+    ${sec('🏆', 'حققت الهدف / الأهداف', G.T, false, '<bdi dir="ltr">' + sg(sum(G.T)) + ' Pips</bdi>', 'T')}
+    ${sec('🛡', 'خروج على التأمين', G.B, false, 'بعد جني 75% · <bdi dir="ltr">' + sg(sum(G.B)) + ' Pips</bdi>', 'B')}
+    ${sec('❌', 'خروج على وقف الخسارة قبل أي هدف', G.X, false, '<bdi dir="ltr">' + sg(sum(G.X)) + ' Pips</bdi>', 'X')}</div></details></div>`;
+  el.querySelectorAll('details[data-k]').forEach(d => { const k = d.dataset.k, l = d.querySelector(':scope>.sb-list'); if (l && SBST[k]) l.scrollTop = SBST[k].s;
+    d.addEventListener('toggle', () => { SBST[k] = { o: d.open, s: l ? l.scrollTop : 0 }; }); });
+  SBST._done = 1;
 }
 function renderSummary(el) {
   SIGU.length = 0;
