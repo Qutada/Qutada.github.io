@@ -623,3 +623,20 @@ section[id], .pro-sec .sec { scroll-margin-top: 90px; }
   .tw2-col{min-width:0}
   .tw2 .sb .sb-list{max-height:620px}
 }
+
+
+.tw2-div{display:none}
+/* 🏛 v2.8 تصميم أسطوري: زخارف ذهبية على أطراف الموقع + فاصل مزخرف بين القسمين + توسيع وتسوية القسمين (الكمبيوتر فقط) */
+@media (min-width:1280px){
+  body::before,body::after{content:"";position:fixed;top:0;bottom:0;width:36px;z-index:5;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='72' viewBox='0 0 36 72'%3E%3Cg fill='none' stroke='%23dcb961' stroke-width='1'%3E%3Cpath d='M3 0V72M33 0V72' opacity='.55'/%3E%3Cpath d='M7 0V72M29 0V72' opacity='.25'/%3E%3Crect x='10' y='22' width='16' height='16' transform='rotate(45 18 30)'/%3E%3Crect x='10' y='22' width='16' height='16'/%3E%3Ccircle cx='18' cy='30' r='3.2' fill='%23dcb961' fill-opacity='.6'/%3E%3Cpath d='M18 44l4 6-4 6-4-6z' fill='%23dcb961' fill-opacity='.35'/%3E%3Cpath d='M18 0l3 5-3 5-3-5z' fill='%23dcb961' fill-opacity='.35'/%3E%3C/g%3E%3C/svg%3E") repeat-y center top;opacity:.55;
+    -webkit-mask:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
+  body::before{left:6px} body::after{right:6px}
+  .tw2{grid-template-columns:minmax(0,1fr) 56px minmax(0,1fr);gap:18px;width:min(2400px,calc(100vw - 110px))}
+  .tw2-div{display:block;align-self:stretch;position:relative;min-height:600px;margin-top:40px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='96' viewBox='0 0 44 96'%3E%3Cg fill='none' stroke='%23dcb961' stroke-width='1.1'%3E%3Cpath d='M22 0V30M22 66V96' opacity='.7'/%3E%3Cpath d='M16 0V96M28 0V96' opacity='.18'/%3E%3Crect x='12' y='38' width='20' height='20' transform='rotate(45 22 48)'/%3E%3Crect x='12' y='38' width='20' height='20'/%3E%3Ccircle cx='22' cy='48' r='5' /%3E%3Ccircle cx='22' cy='48' r='2.2' fill='%23dcb961'/%3E%3Cpath d='M22 30l3 4-3 4-3-4zM22 58l3 4-3 4-3-4z' fill='%23dcb961' fill-opacity='.55'/%3E%3C/g%3E%3C/svg%3E") repeat-y center 60px;opacity:.9}
+  .tw2-div::before,.tw2-div::after{content:"";position:absolute;left:50%;width:60px;height:44px;transform:translateX(-50%);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='44' viewBox='0 0 60 44'%3E%3Cg fill='none' stroke='%23dcb961' stroke-width='1.2'%3E%3Cpath d='M30 2l8 12-8 12-8-12z' fill='%23dcb961' fill-opacity='.25'/%3E%3Cpath d='M30 26V44'/%3E%3Cpath d='M8 14c8 0 14 4 22 12 8-8 14-12 22-12' opacity='.8'/%3E%3Ccircle cx='30' cy='14' r='3' fill='%23dcb961'/%3E%3Ccircle cx='6' cy='14' r='2' fill='%23dcb961' fill-opacity='.7'/%3E%3Ccircle cx='54' cy='14' r='2' fill='%23dcb961' fill-opacity='.7'/%3E%3C/g%3E%3C/svg%3E") no-repeat center}
+  .tw2-div::before{top:0} .tw2-div::after{bottom:0;transform:translateX(-50%) scaleY(-1)}
+  .tw2 .section-head{min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+  .tw2 .section-head .section-copy{max-width:92%}
+  .tw2 .fcard{border-color:rgba(220,185,97,.35);box-shadow:0 0 0 1px rgba(220,185,97,.08),0 18px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(244,220,150,.08)}
+  .tw2 .sb .sb-list{max-height:720px}
+}
