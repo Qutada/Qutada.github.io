@@ -1,5 +1,6 @@
 /* ===================================================================
-   feed.js · v1.0 · 2026-12-13
+   feed.js · v2.1 · 2026-12-14 — v2.1: 📅 تاريخ ووقت تفعيل الصفقة وإغلاقها في السطر وبطاقة التحديث
+   (v1.0 · 2026-12-13)
    Live cards from the ABU AYOUB FX management bot (?site=feed) and the
    economic calendar (?cal=week): news update · news impact · daily
    multi-timeframe analysis (rotating) · winning trade updates · day summary
@@ -64,6 +65,7 @@ const regT = () => { try { const p = JSON.parse(localStorage.getItem('aafx_promo
 const regOk = () => LICV || (regT() && Date.now() - regT() < REG_DAYS * 864e5);
 const regLeft = () => Math.max(1, Math.ceil((REG_DAYS * 864e5 - (Date.now() - regT())) / 864e5));
 const TFL = { '15m': 'M15', '30m': 'M30', '1h': 'H1', '4h': 'H4', '1d': 'D1' }, TFR = { '15m': 1, '30m': 2, '1h': 3, '4h': 4, '1d': 5 };
+const DT = t => { if (!t) return '—'; const d = new Date(t), z = n => String(n).padStart(2, '0'); return `${z(d.getDate())}/${z(d.getMonth() + 1)} ${z(d.getHours())}:${z(d.getMinutes())}`; };   // v2.1 تاريخ ووقت بتوقيت جهاز الزائر
 const ago = t => { const m = Math.max(0, Math.round((Date.now() - t) / 60000)); return m < 60 ? 'منذ ' + m + ' د' : m < 1440 ? 'منذ ' + Math.floor(m / 60) + ' س' : 'منذ ' + Math.floor(m / 1440) + ' يوم'; };
 const cal = () => getJSON(BOT + '?cal=week', 'aafx_cal', 120000).then(d => CAL = (d && d.ev) || []);
 
@@ -87,7 +89,7 @@ function updCard(u) {
     <h4 class="uc-t">${buy ? '🟢' : '🔴'} تحديث تحليل لصفقة ${buy ? 'شراء' : 'بيع'} ${A.ar}</h4>${times(now)}
     <div class="uc-pp ${pp > 0 ? 'up' : pp < 0 ? 'dn' : 'mid'}"><div><b>${title}</b><small>${st === 'open' ? 'الأرباح الجارية الآن' : done ? 'النتيجة النهائية' : 'السعر الحالي'} · ${px ? fmt(px, px) : '—'}</small></div><em><bdi dir="ltr">${m.st && st !== 'wait' ? P(pp) : '0.0'}</bdi> <span>Pips</span></em><small class="uc-usd"><bdi dir="ltr">≈ ${P(pp / 10)}$ · 0.01 lot</bdi></small></div>
     <div class="uc-grid">${L.tps.slice(0, 3).map(tp).join('')}${sl}</div>
-    <div class="fc-row"><span>منطقة الدخول</span><b>${fmt(L.e2, L.e2)} – ${fmt(L.e1, L.e1)}</b></div><div class="fc-row"><span>الإطار الزمني · المدرسة</span><b>${TFL[L.tf] || L.tf} · ${String(L.sn).split(' · ')[0]}</b></div>
+    <div class="fc-row"><span>منطقة الدخول</span><b>${fmt(L.e2, L.e2)} – ${fmt(L.e1, L.e1)}</b></div><div class="fc-row"><span>📡 رصد الإشارة</span><b dir="ltr">${DT(L.t)}</b></div><div class="fc-row"><span>⚡ تفعيل الصفقة</span><b dir="ltr">${m.et ? DT(m.et) : st === 'wait' || !m.st ? 'لم تُفعَّل بعد' : '—'}</b></div>${m.xt ? `<div class="fc-row"><span>🏁 إغلاق الصفقة</span><b dir="ltr">${DT(m.xt)}</b></div>` : ''}<div class="fc-row"><span>الإطار الزمني · المدرسة</span><b>${TFL[L.tf] || L.tf} · ${String(L.sn).split(' · ')[0]}</b></div>
     <div class="uc-act"><h5>📌 الإجراء الآن</h5>${acts.map(a => `<p>• ${a}</p>`).join('')}</div>
     <div class="fc-mm">الإلتزام بإدارة رأس المال عقد ${VMIN(k)} لكل 500$</div>${foot}</div>`;
 }
@@ -210,7 +212,7 @@ function renderSummary(el) {
       const SA = SIGS && SIGS.assets && SIGS.assets[k];
       const TT = SA && SA.tfs ? Object.fromEntries(Object.entries(SA.tfs).filter(([q, L]) => L.tf !== '1d')) : {}, LL = SA ? (SA.tfs ? Object.keys(TT).filter(q => q.endsWith('|bn') || !TT[q + '|bn']).map(q => TT[q]) : (SA.last ? [SA.last] : [])).sort((x, y) => pri(y) - pri(x) || y.t - x.t || (TFR[y.tf] || 0) - (TFR[x.tf] || 0)).slice(0, 14) : [];   // الصفقات الجارية أولاً · 🟡 نفس الإشارة من Binance تُفضَّل (كما على شارت المنصة)
       const reg = regOk(), LS2 = reg ? LL : LL.slice(0, 1);
-      const sigLine = (L, i) => `<span data-u="${SIGU.push({ L, k, px: SA.px }) - 1}" title="اضغط لعرض بطاقة التحديث" class="fc-sig fc-click ${L.k === 'buy' ? 'b' : 's'}${L.sid === 'abs' ? ' abs' : ''}">${L.sid === 'abs' ? '🎯' : '📡'} ${L.m && L.m.st === 'open' ? '⚡ جارية: ' : i ? '' : 'آخر إشارة: '}<b>${L.k === 'buy' ? '🟢 شراء' : '🔴 بيع'}</b> · <b>${TFL[L.tf] || L.tf}</b> · ${String(L.sn).split(' · ')[0]}${L.src === 'bn' ? ' <small class="fc-bn">Binance</small>' : ''} · <bdi dir="ltr">${fmt(L.e2)} – ${fmt(L.e1)}</bdi> · 🛑 <bdi dir="ltr">${fmt(L.sl)}</bdi> · 🎯 <bdi dir="ltr">${L.tps.slice(0, 3).map(t => fmt(t)).join(' · ')}</bdi> ${mgTxt(L.m)} · <small>${ago(L.t)}</small></span>`;
+      const sigLine = (L, i) => `<span data-u="${SIGU.push({ L, k, px: SA.px }) - 1}" title="اضغط لعرض بطاقة التحديث" class="fc-sig fc-click ${L.k === 'buy' ? 'b' : 's'}${L.sid === 'abs' ? ' abs' : ''}">${L.sid === 'abs' ? '🎯' : '📡'} ${L.m && L.m.st === 'open' ? '⚡ جارية: ' : i ? '' : 'آخر إشارة: '}<b>${L.k === 'buy' ? '🟢 شراء' : '🔴 بيع'}</b> · <b>${TFL[L.tf] || L.tf}</b> · ${String(L.sn).split(' · ')[0]}${L.src === 'bn' ? ' <small class="fc-bn">Binance</small>' : ''} · <bdi dir="ltr">${fmt(L.e2)} – ${fmt(L.e1)}</bdi> · 🛑 <bdi dir="ltr">${fmt(L.sl)}</bdi> · 🎯 <bdi dir="ltr">${L.tps.slice(0, 3).map(t => fmt(t)).join(' · ')}</bdi> ${mgTxt(L.m)} · <small class="fc-dt">📅 ${L.m && L.m.et ? 'تفعيل <bdi dir="ltr">' + DT(L.m.et) + '</bdi>' + (L.m.xt ? ' · إغلاق <bdi dir="ltr">' + DT(L.m.xt) + '</bdi>' : '') : 'رُصدت <bdi dir="ltr">' + DT(L.t) + '</bdi>'} · ${ago(L.m && L.m.et || L.t)}</small></span>`;
       function mgTxt(m) { if (!m) return ' · <b class="fc-mg mid">⏳ قيد المتابعة</b>'; if (m.st === 'wait') return ' · <b class="fc-mg mid">⏳ بانتظار الوصول لمنطقة الدخول</b>'; const P = `<bdi dir="ltr">${m.pp > 0 ? '+' : ''}${(m.pp || 0).toFixed(1)} Pips</bdi>`;
         return ' · <b class="fc-mg ' + (m.st === 'sl' || (m.pp || 0) < 0 ? 'dn' : 'up') + '">' + (m.st === 'sl' ? '❌ وقف بإغلاق شمعة الفريم ' : m.st === 'be' ? '🛡 TP1 ✅ جُني 75% ثم خروج على الدخول + السبريد ' : m.st === 'trail' ? '🛡 TP1 ✅ جُني 75% ثم خروج على الوقف المتحرك ' : m.st === 'tp' ? '🏆 تحققت الأهداف ' : m.stg ? `TP${m.stg} ✅ جُني 75% · 🛡 الوقف ${m.sl != null ? '<bdi dir="ltr">' + fmt(m.sl) + '</bdi>' : 'على الدخول + السبريد'} ` : '⏳ مفعّلة ') + P + '</b>'; }
       const lock = (txt, href, cta) => `<a class="fc-sig fc-lock" href="${href || 'platform/?join=1'}"${href ? '' : ' target="_blank" rel="noopener"'}>🔒 ${txt} — <b>${cta || 'سجّل مجاناً ↗'}</b></a>`;

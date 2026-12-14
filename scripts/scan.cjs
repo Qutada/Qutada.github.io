@@ -1,4 +1,5 @@
-/* scan.cjs · v1.7 · 2026-12-13 — v1.7: 🟡 Binance مصدر إضافي للبيتكوين والإيثيريوم (نفس شموع المنصة) · v1.6 عطلة نهاية الأسبوع · v1.5 وقف متحرك · v1.4 كل مدرسة على حدة
+/* scan.cjs · v2.0 · 2026-12-14 — v2.0: 📅 وقت تفعيل الصفقة (دخول المنطقة) ووقت إغلاقها في m.et / m.xt
+   v1.7 · 2026-12-13 — v1.7: 🟡 Binance مصدر إضافي للبيتكوين والإيثيريوم (نفس شموع المنصة) · v1.6 عطلة نهاية الأسبوع · v1.5 وقف متحرك · v1.4 كل مدرسة على حدة
    v1.2 · 2026-12-13
    v1.2: ➕ إشارات مؤشر ABS LTF (دخول 1/2 · وقف · أهداف) على فريمات 15m · 1h · 4h — يُفك تشفير المؤشر من حزمة المنصة بمفتاح
          سري في GitHub Secrets (AAFX_PACK_KEY) فلا يظهر كود المؤشر في المستودع · بدون المفتاح تُتخطّى ABS وتبقى المدارس
@@ -98,9 +99,9 @@ function tradeMgmt(q, v, sp, step) {
   const d = q.k === 'buy' ? 1 : -1, e = d > 0 ? q.e1 : q.e2, t1 = q.tps[0], R = { st: 'wait' }, be = e + d * sp;
   let k = 0; for (; k < v.length; k++) { const b = v[k]; if (b.low <= q.e1 && b.high >= q.e2) break; }
   if (k >= v.length || t1 == null) return R;
-  let stg = 0, sl = null, best = null; R.st = 'open';
-  const fin = (st, xp) => { R.st = st; R.stg = stg; R.sl = sl; R.pnl = stg ? MG_PART * (t1 - e) * d + (1 - MG_PART) * (xp - e) * d : (xp - e) * d; return R; };
-  for (let j = k; j < v.length; j++) { const b = v[j];
+  let stg = 0, sl = null, best = null; R.st = 'open'; R.et = v[k].time * 1000;   // v2.0 وقت التفعيل (دخول المنطقة)
+  let jj = k; const fin = (st, xp) => { R.st = st; R.xt = v[jj].time * 1000; R.stg = stg; R.sl = sl; R.pnl = stg ? MG_PART * (t1 - e) * d + (1 - MG_PART) * (xp - e) * d : (xp - e) * d; return R; };
+  for (let j = k; j < v.length; j++) { const b = v[j]; jj = j;
     if (!stg) { if (j > k && (d > 0 ? b.high >= t1 : b.low <= t1)) { stg = 1; sl = be; best = d > 0 ? b.high : b.low; continue; }
       if (d > 0 ? b.close < q.sl : b.close > q.sl) return fin('sl', b.close); continue; }
     if (d > 0 ? b.low <= sl : b.high >= sl) return fin(sl === be ? 'be' : 'trail', sl);
@@ -112,10 +113,12 @@ function tradeMgmt(q, v, sp, step) {
   R.stg = stg; R.sl = sl; const c = v.at(-1).close; R.pnl = stg ? MG_PART * (t1 - e) * d + (1 - MG_PART) * (c - e) * d : (c - e) * d; return R;
 }
 function mgSet(sig, bars, A) {
-  if (sig.m && ['sl', 'be', 'trail', 'tp'].includes(sig.m.st) && sig.m.v === 6) return;                 // انتهت — تبقى كما هي
   const v = bars.filter(b => b.time * 1000 >= (sig.s || sig.t)); if (!v.length) return;
-  const pp = PIP[A] || 1, m = tradeMgmt(sig, v, SPREAD[A] || v.at(-1).close * 0.0002, 50 * pp);
-  sig.m = { v: 6, st: m.st, stg: m.stg || 0, pp: m.pnl != null ? Math.round(m.pnl / pp * 10) / 10 : 0, sl: m.sl != null ? r6(m.sl) : null };
+  const pp = PIP[A] || 1, done = sig.m && ['sl', 'be', 'trail', 'tp'].includes(sig.m.st) && sig.m.v === 6;
+  if (done && sig.m.et) return;                                                                          // انتهت — تبقى كما هي
+  const m = tradeMgmt(sig, v, SPREAD[A] || v.at(-1).close * 0.0002, 50 * pp);
+  if (done) { if (m.st === sig.m.st && m.et) { sig.m.et = m.et; if (m.xt) sig.m.xt = m.xt; } else sig.m.et = sig.m.et || 0; return; }   // v2.0 إكمال الوقت فقط
+  sig.m = { v: 6, st: m.st, stg: m.stg || 0, pp: m.pnl != null ? Math.round(m.pnl / pp * 10) / 10 : 0, sl: m.sl != null ? r6(m.sl) : null, et: m.et || null, xt: m.xt || null };
 }
 
 /* 🔒 v1.6 الأسواق التقليدية مغلقة من الجمعة 22:00 حتى الأحد 22:00 UTC — التحديث على الكريبتو فقط */
@@ -125,7 +128,7 @@ function mktClosed(t) { const d = new Date(t), w = d.getUTCDay(), h = d.getUTCHo
 (async () => {
   let prev = {}; try { prev = JSON.parse(fs.readFileSync(OUT, 'utf8')); } catch (e) {}
   const ABS = await absLoad().catch(e => { console.log('ABS load failed: ' + e.message); return null; });
-  const now = Date.now(), res = { v: '1.9', t: now, assets: {} };
+  const now = Date.now(), res = { v: '2.0', t: now, assets: {} };
   for (const [A, [ysym, ar]] of Object.entries(ASSETS)) {
     const P0 = (prev.assets && prev.assets[A]) || {};
     if (!CRYPTO.test(A) && mktClosed(now)) { res.assets[A] = Object.assign({}, P0, { ar, closed: 1 }); console.log(A, 'market closed'); continue; }   // 🔒 عطلة نهاية الأسبوع
