@@ -1,5 +1,5 @@
 /* ===================================================================
-   feed.js · v2.3 · 2026-12-14 — v2.3: وسم OANDA · v2.2: v2.2: وسم XS لإشارات أسعار الوسيط الحقيقي · v2.1: v2.1: 📅 تاريخ ووقت تفعيل الصفقة وإغلاقها في السطر وبطاقة التحديث
+   feed.js · v2.4 · 2026-12-14 — v2.4: الأسعار الحية لكل الأصول من البروكر المتصل (الأولوية XS) · v2.3: v2.3: وسم OANDA · v2.2: v2.2: وسم XS لإشارات أسعار الوسيط الحقيقي · v2.1: v2.1: 📅 تاريخ ووقت تفعيل الصفقة وإغلاقها في السطر وبطاقة التحديث
    (v1.0 · 2026-12-13)
    Live cards from the ABU AYOUB FX management bot (?site=feed) and the
    economic calendar (?cal=week): news update · news impact · daily
@@ -212,7 +212,7 @@ function renderSummary(el) {
       const SA = SIGS && SIGS.assets && SIGS.assets[k];
       const TT = SA && SA.tfs ? Object.fromEntries(Object.entries(SA.tfs).filter(([q, L]) => L.tf !== '1d')) : {}, LL = SA ? (SA.tfs ? Object.keys(TT).filter(q => q.endsWith('|bn') || !TT[q + '|bn']).map(q => TT[q]) : (SA.last ? [SA.last] : [])).sort((x, y) => pri(y) - pri(x) || y.t - x.t || (TFR[y.tf] || 0) - (TFR[x.tf] || 0)).slice(0, 14) : [];   // الصفقات الجارية أولاً · 🟡 نفس الإشارة من Binance تُفضَّل (كما على شارت المنصة)
       const reg = regOk(), LS2 = reg ? LL : LL.slice(0, 1);
-      const sigLine = (L, i) => `<span data-u="${SIGU.push({ L, k, px: SA.px }) - 1}" title="اضغط لعرض بطاقة التحديث" class="fc-sig fc-click ${L.k === 'buy' ? 'b' : 's'}${L.sid === 'abs' ? ' abs' : ''}">${L.sid === 'abs' ? '🎯' : '📡'} ${L.m && L.m.st === 'open' ? '⚡ جارية: ' : i ? '' : 'آخر إشارة: '}<b>${L.k === 'buy' ? '🟢 شراء' : '🔴 بيع'}</b> · <b>${TFL[L.tf] || L.tf}</b> · ${String(L.sn).split(' · ')[0]}${L.src === 'bn' ? ' <small class="fc-bn">Binance</small>' : L.src === 'xs' ? ' <small class="fc-bn" title="أسعار الوسيط الحقيقي">XS</small>' : L.src === 'oa' ? ' <small class="fc-bn" title="أسعار OANDA الفورية">OANDA</small>' : ''} · <bdi dir="ltr">${fmt(L.e2)} – ${fmt(L.e1)}</bdi> · 🛑 <bdi dir="ltr">${fmt(L.sl)}</bdi> · 🎯 <bdi dir="ltr">${L.tps.slice(0, 3).map(t => fmt(t)).join(' · ')}</bdi> ${mgTxt(L.m)} · <small class="fc-dt">📅 ${L.m && L.m.et ? 'تفعيل <bdi dir="ltr">' + DT(L.m.et) + '</bdi>' + (L.m.xt ? ' · إغلاق <bdi dir="ltr">' + DT(L.m.xt) + '</bdi>' : '') : 'رُصدت <bdi dir="ltr">' + DT(L.t) + '</bdi>'} · ${ago(L.m && L.m.et || L.t)}</small></span>`;
+      const sigLine = (L, i) => `<span data-u="${SIGU.push({ L, k, px: SA.px }) - 1}" title="اضغط لعرض بطاقة التحديث" class="fc-sig fc-click ${L.k === 'buy' ? 'b' : 's'}${L.sid === 'abs' ? ' abs' : ''}">${L.sid === 'abs' ? '🎯' : '📡'} ${L.m && L.m.st === 'open' ? '⚡ جارية: ' : i ? '' : 'آخر إشارة: '}<b>${L.k === 'buy' ? '🟢 شراء' : '🔴 بيع'}</b> · <b>${TFL[L.tf] || L.tf}</b> · ${String(L.sn).split(' · ')[0]}${L.src === 'bn' ? ' <small class="fc-bn">Binance</small>' : L.src === 'xs' ? ' <small class="fc-bn" title="أسعار الوسيط الحقيقي">' + esc(String((SIGS && SIGS.brk) || 'XS').split(' ')[0]) + '</small>' : L.src === 'oa' ? ' <small class="fc-bn" title="أسعار OANDA الفورية">OANDA</small>' : ''} · <bdi dir="ltr">${fmt(L.e2)} – ${fmt(L.e1)}</bdi> · 🛑 <bdi dir="ltr">${fmt(L.sl)}</bdi> · 🎯 <bdi dir="ltr">${L.tps.slice(0, 3).map(t => fmt(t)).join(' · ')}</bdi> ${mgTxt(L.m)} · <small class="fc-dt">📅 ${L.m && L.m.et ? 'تفعيل <bdi dir="ltr">' + DT(L.m.et) + '</bdi>' + (L.m.xt ? ' · إغلاق <bdi dir="ltr">' + DT(L.m.xt) + '</bdi>' : '') : 'رُصدت <bdi dir="ltr">' + DT(L.t) + '</bdi>'} · ${ago(L.m && L.m.et || L.t)}</small></span>`;
       function mgTxt(m) { if (!m) return ' · <b class="fc-mg mid">⏳ قيد المتابعة</b>'; if (m.st === 'wait') return ' · <b class="fc-mg mid">⏳ بانتظار الوصول لمنطقة الدخول</b>'; const P = `<bdi dir="ltr">${m.pp > 0 ? '+' : ''}${(m.pp || 0).toFixed(1)} Pips</bdi>`;
         return ' · <b class="fc-mg ' + (m.st === 'sl' || (m.pp || 0) < 0 ? 'dn' : 'up') + '">' + (m.st === 'sl' ? '❌ وقف بإغلاق شمعة الفريم ' : m.st === 'be' ? '🛡 TP1 ✅ جُني 75% ثم خروج على الدخول + السبريد ' : m.st === 'trail' ? '🛡 TP1 ✅ جُني 75% ثم خروج على الوقف المتحرك ' : m.st === 'tp' ? '🏆 تحققت الأهداف ' : m.stg ? `TP${m.stg} ✅ جُني 75% · 🛡 الوقف ${m.sl != null ? '<bdi dir="ltr">' + fmt(m.sl) + '</bdi>' : 'على الدخول + السبريد'} ` : '⏳ مفعّلة ') + P + '</b>'; }
       const lock = (txt, href, cta) => `<a class="fc-sig fc-lock" href="${href || 'platform/?join=1'}"${href ? '' : ' target="_blank" rel="noopener"'}>🔒 ${txt} — <b>${cta || 'سجّل مجاناً ↗'}</b></a>`;
@@ -274,6 +274,7 @@ function liveApply(k, px) {
     const d = L.k === 'buy' ? 1 : -1, e = d > 0 ? L.e1 : L.e2, t1 = L.tps[0];
     const v = m.stg ? 0.75 * (t1 - e) * d + 0.25 * (px - e) * d : (px - e) * d; m.pp = Math.round(v / pip * 10) / 10; });
 }
+const SPOT_U = 'https://script.google.com/macros/s/AKfycbzKmNdppq-e_VoHG47yG-zosu6m7g4_jSLLf4F1DcNI3QAYh0z00bs8GatwuMchN-a7/exec?site=spot';
 function liveSum(el) {
   if (liveSum.on) return; liveSum.on = 1;
   const redraw = () => { if (document.getElementById('ucModal')?.classList.contains('on')) return; const y = scrollY; renderSummary(el); scrollTo(0, y); };
@@ -281,7 +282,10 @@ function liveSum(el) {
     if (document.hidden || !SIGS) return;
     try { const syms = Object.values(LIVE_BN), r = await fetch('https://data-api.binance.vision/api/v3/ticker/price?symbols=' + encodeURIComponent(JSON.stringify(syms)));
       if (!r.ok) return; const j = await r.json(), P = {}; j.forEach(x => P[x.symbol] = +x.price);
-      for (const k in LIVE_BN) liveApply(k, P[LIVE_BN[k]]); redraw(); } catch (e) {}
+      for (const k in LIVE_BN) liveApply(k, P[LIVE_BN[k]]); } catch (e) {}
+    try { const r = await fetch(SPOT_U), j = await r.json();   // v2.4 الأسعار الحية لباقي الأصول من البروكر المتصل (الأولوية XS)
+      if (j && j.ok && j.brk && j.q) for (const k in j.q) if (!LIVE_BN[k] && SIGS.assets && SIGS.assets[k]) liveApply(k, (j.q[k].b + j.q[k].a) / 2); } catch (e) {}
+    redraw();
   };
   setInterval(tick, 5000); setTimeout(tick, 800);
   setInterval(async () => { try { sessionStorage.removeItem('aafx_sigs'); await sigs(); redraw(); tick(); } catch (e) {} }, 60000);

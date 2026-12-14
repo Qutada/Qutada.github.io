@@ -1,4 +1,4 @@
-/* scan.cjs · v2.5 · 2026-12-14 — v2.5: 🟡 بدون أسعار الوسيط: الذهب والفضة تُزاح للسعر الفوري (Swissquote) بدل العقود الآجلة · v2.4: رمز المدرسة في exec.txt · v2.3: 🟠 OANDA مصدر أسعار فوريكس فورية (قبل العقود الآجلة) · v2.2: 🕯 شموع الوسيط الحقيقي (XS) من بوت التداول بدل العقود الآجلة عند توفرها · v2.1: 🤖 exec.txt لبوت التداول MT5 (تنفيذ مباشر بلا بوت الإدارة) · v2.0: 📅 وقت تفعيل الصفقة (دخول المنطقة) ووقت إغلاقها في m.et / m.xt
+/* scan.cjs · v2.6 · 2026-12-14 — v2.6: شموع أي بروكر متصل (الأولوية XS) + اسم البروكر في res.brk · v2.5: 🟡 بدون أسعار الوسيط: الذهب والفضة تُزاح للسعر الفوري (Swissquote) بدل العقود الآجلة · v2.4: رمز المدرسة في exec.txt · v2.3: 🟠 OANDA مصدر أسعار فوريكس فورية (قبل العقود الآجلة) · v2.2: 🕯 شموع الوسيط الحقيقي (XS) من بوت التداول بدل العقود الآجلة عند توفرها · v2.1: 🤖 exec.txt لبوت التداول MT5 (تنفيذ مباشر بلا بوت الإدارة) · v2.0: 📅 وقت تفعيل الصفقة (دخول المنطقة) ووقت إغلاقها في m.et / m.xt
    v1.7 · 2026-12-13 — v1.7: 🟡 Binance مصدر إضافي للبيتكوين والإيثيريوم (نفس شموع المنصة) · v1.6 عطلة نهاية الأسبوع · v1.5 وقف متحرك · v1.4 كل مدرسة على حدة
    v1.2 · 2026-12-13
    v1.2: ➕ إشارات مؤشر ABS LTF (دخول 1/2 · وقف · أهداف) على فريمات 15m · 1h · 4h — يُفك تشفير المؤشر من حزمة المنصة بمفتاح
@@ -48,9 +48,10 @@ async function sqSpot() { const o = {};
     const p = j[0].spreadProfilePrices.find(x => x.spreadProfile === 'prime') || j[0].spreadProfilePrices[0]; o[A] = (p.bid + p.ask) / 2; } catch (e) {} }
   return o; }
 const spotFix = (bars, m) => { if (!m || !bars.length) return bars; const off = m - bars.at(-1).close; return bars.map(b => ({ ...b, open: b.open + off, high: b.high + off, low: b.low + off, close: b.close + off })); };
+let BRKN = '';
 async function brokerLoad() {
   try { const r = await fetch(BOT + '?site=bars'); if (!r.ok) return null; const j = await r.json();
-    if (!j.ok || !j.bars || Date.now() - j.t > 20 * 60000) return null;
+    if (!j.ok || !j.bars || Date.now() - j.t > 20 * 60000) return null; BRKN = String(j.brk || j.src || 'MT5').slice(0, 30);
     const out = {}; for (const A in j.bars) for (const tf in j.bars[A]) {
       const v = String(j.bars[A][tf]).split(';').map(x => { const f = x.split(',').map(Number); return { time: f[0], open: f[1], high: f[2], low: f[3], close: f[4], volume: f[5] || 0 }; })
         .filter(b => b.time > 0 && isFinite(b.close));
@@ -156,7 +157,7 @@ function mktClosed(t) { const d = new Date(t), w = d.getUTCDay(), h = d.getUTCHo
   const SQ = await sqSpot(); console.log('swissquote spot:', JSON.stringify(SQ));
   const BRK = await brokerLoad(); console.log('broker bars:', BRK ? Object.keys(BRK).join(',') : 'none');
   const ABS = await absLoad().catch(e => { console.log('ABS load failed: ' + e.message); return null; });
-  const now = Date.now(), res = { v: '2.5', src: BRK ? 'broker' : OA_TOK ? 'oanda' : 'futures', t: now, assets: {} };
+  const now = Date.now(), res = { v: '2.6', brk: BRK ? BRKN : undefined, src: BRK ? 'broker' : OA_TOK ? 'oanda' : 'futures', t: now, assets: {} };
   for (const [A, [ysym, ar]] of Object.entries(ASSETS)) {
     const P0 = (prev.assets && prev.assets[A]) || {};
     if (!CRYPTO.test(A) && mktClosed(now)) { res.assets[A] = Object.assign({}, P0, { ar, closed: 1 }); console.log(A, 'market closed'); continue; }   // 🔒 عطلة نهاية الأسبوع
