@@ -1,4 +1,4 @@
-/* scan.cjs · v2.7 · 2026-12-14 — v2.7: 📋 board.txt (كل الصفقات بحالاتها) لداشبورد بوت التداول · v2.6: شموع أي بروكر متصل (الأولوية XS) + اسم البروكر في res.brk · v2.5: 🟡 بدون أسعار الوسيط: الذهب والفضة تُزاح للسعر الفوري (Swissquote) بدل العقود الآجلة · v2.4: رمز المدرسة في exec.txt · v2.3: 🟠 OANDA مصدر أسعار فوريكس فورية (قبل العقود الآجلة) · v2.2: 🕯 شموع الوسيط الحقيقي (XS) من بوت التداول بدل العقود الآجلة عند توفرها · v2.1: 🤖 exec.txt لبوت التداول MT5 (تنفيذ مباشر بلا بوت الإدارة) · v2.0: 📅 وقت تفعيل الصفقة (دخول المنطقة) ووقت إغلاقها في m.et / m.xt
+/* scan.cjs · v2.8 · 2026-12-19 — v2.8: 🎯 خيارات الماسح السحابي (الأصول · الفريمات · المدارس) من بوت الإدارة (/scan_cfg) — غير المختار لا تُرصد له إشارات جديدة ولا يُرسل لبوت التداول (exec.txt) · v2.7: 📋 board.txt (كل الصفقات بحالاتها) لداشبورد بوت التداول · v2.6: شموع أي بروكر متصل (الأولوية XS) + اسم البروكر في res.brk · v2.5: 🟡 بدون أسعار الوسيط: الذهب والفضة تُزاح للسعر الفوري (Swissquote) بدل العقود الآجلة · v2.4: رمز المدرسة في exec.txt · v2.3: 🟠 OANDA مصدر أسعار فوريكس فورية (قبل العقود الآجلة) · v2.2: 🕯 شموع الوسيط الحقيقي (XS) من بوت التداول بدل العقود الآجلة عند توفرها · v2.1: 🤖 exec.txt لبوت التداول MT5 (تنفيذ مباشر بلا بوت الإدارة) · v2.0: 📅 وقت تفعيل الصفقة (دخول المنطقة) ووقت إغلاقها في m.et / m.xt
    v1.7 · 2026-12-13 — v1.7: 🟡 Binance مصدر إضافي للبيتكوين والإيثيريوم (نفس شموع المنصة) · v1.6 عطلة نهاية الأسبوع · v1.5 وقف متحرك · v1.4 كل مدرسة على حدة
    v1.2 · 2026-12-13
    v1.2: ➕ إشارات مؤشر ABS LTF (دخول 1/2 · وقف · أهداف) على فريمات 15m · 1h · 4h — يُفك تشفير المؤشر من حزمة المنصة بمفتاح
@@ -48,6 +48,11 @@ async function sqSpot() { const o = {};
     const p = j[0].spreadProfilePrices.find(x => x.spreadProfile === 'prime') || j[0].spreadProfilePrices[0]; o[A] = (p.bid + p.ask) / 2; } catch (e) {} }
   return o; }
 const spotFix = (bars, m) => { if (!m || !bars.length) return bars; const off = m - bars.at(-1).close; return bars.map(b => ({ ...b, open: b.open + off, high: b.high + off, low: b.low + off, close: b.close + off })); };
+/* 🎯 v2.8 خيارات الماسح: {a:[أصول]|'all', t:[فريمات]|'all', s:[مدارس]|'all'} من بوت الإدارة */
+let CFG = { a: 'all', t: 'all', s: 'all' };
+async function cfgLoad() { try { const r = await fetch(BOT + '?site=scancfg'); if (r.ok) { const j = await r.json(); if (j && j.ok) CFG = Object.assign(CFG, j.cfg || {}); } } catch (e) { console.log('scan cfg: ' + e.message); } }
+const inCfg = (k, v) => CFG[k] === 'all' || !Array.isArray(CFG[k]) || CFG[k].map(x => String(x).toLowerCase()).includes(String(v).toLowerCase());
+const allow = (A, tf, sid) => inCfg('a', A) && inCfg('t', tf) && (!sid || inCfg('s', sid));
 let BRKN = '';
 async function brokerLoad() {
   try { const r = await fetch(BOT + '?site=bars'); if (!r.ok) return null; const j = await r.json();
@@ -154,10 +159,11 @@ function mktClosed(t) { const d = new Date(t), w = d.getUTCDay(), h = d.getUTCHo
 
 (async () => {
   let prev = {}; try { prev = JSON.parse(fs.readFileSync(OUT, 'utf8')); } catch (e) {}
+  await cfgLoad(); console.log('scan cfg:', JSON.stringify(CFG));
   const SQ = await sqSpot(); console.log('swissquote spot:', JSON.stringify(SQ));
   const BRK = await brokerLoad(); console.log('broker bars:', BRK ? Object.keys(BRK).join(',') : 'none');
   const ABS = await absLoad().catch(e => { console.log('ABS load failed: ' + e.message); return null; });
-  const now = Date.now(), res = { v: '2.7', brk: BRK ? BRKN : undefined, src: BRK ? 'broker' : OA_TOK ? 'oanda' : 'futures', t: now, assets: {} };
+  const now = Date.now(), res = { v: '2.8', cfg: CFG, brk: BRK ? BRKN : undefined, src: BRK ? 'broker' : OA_TOK ? 'oanda' : 'futures', t: now, assets: {} };
   for (const [A, [ysym, ar]] of Object.entries(ASSETS)) {
     const P0 = (prev.assets && prev.assets[A]) || {};
     if (!CRYPTO.test(A) && mktClosed(now)) { res.assets[A] = Object.assign({}, P0, { ar, closed: 1 }); console.log(A, 'market closed'); continue; }   // 🔒 عطلة نهاية الأسبوع
@@ -178,9 +184,9 @@ function mktClosed(t) { const d = new Date(t), w = d.getUTCDay(), h = d.getUTCHo
       for (const [sx, getB, noNew] of SRC) {
       let bars; try { bars = await getB(); } catch (e) { errs.push(tf + sx + ': ' + e.message); continue; }
       if (bars.length && sx === (prim ? prim[0] : '')) px = bars.at(-1).close;
-      const VV = bars.slice(-400), found = noNew ? [] : scanBars(VV, tf), SRCT = { '|bn': 'bn', '|xs': 'xs', '|oa': 'oa' }[sx];
+      const VV = bars.slice(-400), found = (noNew || !allow(A, tf)) ? [] : scanBars(VV, tf).filter(f => allow(A, tf, f.sid)),   /* 🎯 v2.8 */ SRCT = { '|bn': 'bn', '|xs': 'xs', '|oa': 'oa' }[sx];
       const sOf = q => VV[Math.min(VV.length - 1, Math.max((q.i | 0) + 1, VV.length - 60))].time * 1000;   // بداية الإعداد كما في المنصة
-      if (ABS && ABS_TFS.includes(tf) && !noNew) {                                   // 🎯 ABS LTF
+      if (ABS && ABS_TFS.includes(tf) && !noNew && allow(A, tf, 'abs')) {                                   // 🎯 ABS LTF
         const a = absSignal(ABS, bars.slice(-400), A, tf);
         if (a) { if (SRCT) a.src = SRCT; const key = `${tf}|abs|${a.k}|${a.sl}${sx}`, kt = tf + '|abs' + sx; if (!seen[key]) { seen[key] = { t: now, m: a.sl };
           tfs[kt] = a; if (!last || a.t > last.t) last = a; } else if (!tfs[kt]) tfs[kt] = a; cnt++; }
@@ -212,6 +218,7 @@ function mktClosed(t) { const d = new Date(t), w = d.getUTCDay(), h = d.getUTCHo
     if (!S || S.closed || !S.tfs || S.px == null) continue;
     for (const [kk, L] of Object.entries(S.tfs)) {
       const m = L.m || {}; if (m.st !== 'open' || m.stg || !m.et || !L.tps || !L.tps.length || L.tf === '1d') continue;
+      if (!allow(A, L.tf, L.sid)) continue;                                // 🎯 v2.8 غير المختار لا يُرسل لبوت التداول
       if (S.bsrc ? L.src !== S.bsrc : (L.src === 'bn' && S.tfs[kk.replace(/\|bn$/, '')])) continue;   // v2.2 حساب مربوط ← إشارات أسعار الوسيط فقط
       ex.push([hid(A + '|' + kk + '|' + L.t), A, L.tf, L.k === 'buy' ? 1 : -1, S.px, L.sl, L.tps[0], L.tps[1] || 0, L.tps[2] || 0, m.et, r6(50 * (PIP[A] || 1)), String(L.sn || L.sid).split(' · ')[0].replace(/;/g, ','), L.sid || ''].join(';'));   // v2.4 + رمز المدرسة (لتعليق الصفقة في MT5)
     }
