@@ -1,5 +1,5 @@
 /* ===================================================================
-   feed.js · v2.6 · 2026-12-14 — v2.6: التحديث اللحظي لا يغيّر الأقسام المفتوحة ولا موضع التمرير ولا يعيد الرسم والماوس فوق اللوحة · v2.5: v2.5: 📋 لوحة حالة الصفقات (انتظار · جارية · مؤمّنة · مغلقة) · v2.4: v2.4: الأسعار الحية لكل الأصول من البروكر المتصل (الأولوية XS) · v2.3: v2.3: وسم OANDA · v2.2: v2.2: وسم XS لإشارات أسعار الوسيط الحقيقي · v2.1: v2.1: 📅 تاريخ ووقت تفعيل الصفقة وإغلاقها في السطر وبطاقة التحديث
+   feed.js · v2.7 · 2026-12-19 — v2.7: 🟢 أسعار الكريبتو (BTC · ETH) الحية من البروكر المتصل عبر بوت التداول أولاً، وBinance احتياطاً فقط · v2.6: التحديث اللحظي لا يغيّر الأقسام المفتوحة ولا موضع التمرير ولا يعيد الرسم والماوس فوق اللوحة · v2.5: v2.5: 📋 لوحة حالة الصفقات (انتظار · جارية · مؤمّنة · مغلقة) · v2.4: v2.4: الأسعار الحية لكل الأصول من البروكر المتصل (الأولوية XS) · v2.3: v2.3: وسم OANDA · v2.2: v2.2: وسم XS لإشارات أسعار الوسيط الحقيقي · v2.1: v2.1: 📅 تاريخ ووقت تفعيل الصفقة وإغلاقها في السطر وبطاقة التحديث
    (v1.0 · 2026-12-13)
    Live cards from the ABU AYOUB FX management bot (?site=feed) and the
    economic calendar (?cal=week): news update · news impact · daily
@@ -310,11 +310,12 @@ function liveSum(el) {
   const redraw = () => { if (document.getElementById('ucModal')?.classList.contains('on')) return; const y = scrollY; renderSummary(el); renderBoard($('#stBoard')); scrollTo(0, y); };
   const tick = async () => {
     if (document.hidden || !SIGS) return;
-    try { const syms = Object.values(LIVE_BN), r = await fetch('https://data-api.binance.vision/api/v3/ticker/price?symbols=' + encodeURIComponent(JSON.stringify(syms)));
-      if (!r.ok) return; const j = await r.json(), P = {}; j.forEach(x => P[x.symbol] = +x.price);
-      for (const k in LIVE_BN) liveApply(k, P[LIVE_BN[k]]); } catch (e) {}
-    try { const r = await fetch(SPOT_U), j = await r.json();   // v2.4 الأسعار الحية لباقي الأصول من البروكر المتصل (الأولوية XS)
-      if (j && j.ok && j.brk && j.q) for (const k in j.q) if (!LIVE_BN[k] && SIGS.assets && SIGS.assets[k]) liveApply(k, (j.q[k].b + j.q[k].a) / 2); } catch (e) {}
+    const got = {};
+    try { const r = await fetch(SPOT_U), j = await r.json();   // v2.7 كل الأصول (والكريبتو أيضاً) من البروكر المتصل أولاً (الأولوية XS)
+      if (j && j.ok && j.brk && j.q && Date.now() - (j.t || 0) < 120000) for (const k in j.q) if (SIGS.assets && SIGS.assets[k]) { liveApply(k, (j.q[k].b + j.q[k].a) / 2); got[k] = 1; } } catch (e) {}
+    const bn = Object.keys(LIVE_BN).filter(k => !got[k]);                  // Binance احتياطاً فقط للكريبتو غير المتوفر عند البروكر
+    if (bn.length) try { const syms = bn.map(k => LIVE_BN[k]), r = await fetch('https://data-api.binance.vision/api/v3/ticker/price?symbols=' + encodeURIComponent(JSON.stringify(syms)));
+      if (r.ok) { const j = await r.json(), P = {}; j.forEach(x => P[x.symbol] = +x.price); bn.forEach(k => liveApply(k, P[LIVE_BN[k]])); } } catch (e) {}
     redraw();
   };
   setInterval(tick, 5000); setTimeout(tick, 800);
