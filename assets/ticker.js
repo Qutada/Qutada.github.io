@@ -1,4 +1,4 @@
-/* ticker.js · v1.2 (الأخبار بلغة متصفح الزائر) · v1.1 (يتحرك من اليمين لليسار · الضغط على عاجل يطوي/يفتح الشريط) · v1.0 · 2026-12-13
+/* ticker.js · v1.3 (🎁 رسالة عائمة «اطلب تحليلاً لأصلك المفضل» في كل الصفحات) · v1.2 (الأخبار بلغة متصفح الزائر) · v1.1 (يتحرك من اليمين لليسار · الضغط على عاجل يطوي/يفتح الشريط) · v1.0 · 2026-12-13
    📰 شريط الأخبار الاقتصادية والعاجلة — في كل صفحات الموقع تحت الشريط العلوي الثابت
    البيانات من بوت الإدارة/الأخبار: ?site=feed (العواجل · نبض الأخبار · نتائج الأخبار وأثرها على الذهب) و ?cal=week (التقويم الاقتصادي)
    يتحدث كل 60 ثانية · العدّ التنازلي للخبر القادم كل ثانية · يتوقف عند مرور الماوس */
@@ -85,3 +85,29 @@ body.tk-on{padding-top:40px} body.tk-on .hero,body.tk-on .page-header{scroll-mar
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
+
+/* 🎁 v1.3 رسالة عائمة في كل صفحات الموقع: اطلب تحليلاً لأصلك المفضل ← غير المسجّل يُحوَّل للتسجيل أولاً، والمسجّل إلى قسم الطلب في صفحة الصفقات */
+(function () {
+  try { if (Date.now() - (+localStorage.getItem('aafx_anapop_x') || 0) < 864e5) return; } catch (e) {}
+  const reg = () => { try { const p = JSON.parse(localStorage.getItem('aafx_promo') || 'null'); return !!(p && p.reg); } catch (e) { return false; } };
+  const onTrades = /trades\.html/.test(location.pathname);
+  const css = document.createElement('style');
+  css.textContent = `.ana-pop{position:fixed;z-index:60;bottom:18px;right:18px;max-width:330px;display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:14px;
+    background:linear-gradient(135deg,#17130a,#0b0e13);border:1px solid #dcb961;box-shadow:0 0 0 1px #dcb96133,0 10px 34px #000a,0 0 22px #dcb96144;color:#f4dc96;font:600 13px/1.5 Tajawal,Inter,sans-serif;direction:rtl;
+    animation:anaIn .6s ease both,anaGlow 2.4s ease-in-out infinite}
+   .ana-pop b{display:block;font-size:14px;color:#f4dc96}.ana-pop small{display:block;color:#bba77a;font-weight:500}
+   .ana-pop a.go{flex:none;padding:8px 12px;border-radius:10px;background:linear-gradient(135deg,#f4dc96,#dcb961 60%,#8c722e);color:#120e05;text-decoration:none;font-weight:800;white-space:nowrap}
+   .ana-pop .x{position:absolute;top:4px;left:8px;background:none;border:0;color:#bba77a;font-size:15px;cursor:pointer}
+   @keyframes anaIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}@keyframes anaGlow{50%{box-shadow:0 0 0 1px #dcb96166,0 10px 34px #000a,0 0 34px #dcb96188}}
+   @media (max-width:600px){.ana-pop{left:10px;right:10px;bottom:10px;max-width:none}}`;
+  document.head.appendChild(css);
+  const go = () => reg() ? (onTrades ? '#anaReq' : 'trades.html#anaReq') : 'platform/?join=1';
+  setTimeout(() => {
+    const el = document.createElement('div'); el.className = 'ana-pop';
+    el.innerHTML = `<button class="x" aria-label="إغلاق">✕</button><span style="font-size:26px">🎁</span><span><b>اطلب تحليلاً لأصلك المفضل</b><small>${reg() ? 'بطاقات تحليل 4K متعددة الفريمات تصلك على تيليغرام' : 'سجّل مجاناً أولاً ثم اطلب تحليلك — بطاقات 4K على تيليغرام'}</small></span><a class="go" href="${go()}">${reg() ? 'اطلب الآن' : 'سجّل مجاناً ↗'}</a>`;
+    el.querySelector('.x').onclick = () => { el.remove(); try { localStorage.setItem('aafx_anapop_x', String(Date.now())); } catch (e) {} };
+    el.querySelector('a.go').addEventListener('click', ev => { if (onTrades && reg()) { ev.preventDefault(); const t = document.getElementById('anaReq'); if (t) { t.scrollIntoView({ behavior: 'smooth', block: 'center' }); t.classList.add('fc-flash'); setTimeout(() => t.classList.remove('fc-flash'), 2500); } } });
+    document.body.appendChild(el);
+  }, 2500);
+})();
+
