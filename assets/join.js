@@ -1,4 +1,5 @@
-/* join.js · v1.1 · 2026-12-13
+/* join.js · v1.2 · 2026-12-19 — v1.2: 👑 المالك (مفتاح المالك الموقّع في هذا المتصفح) يرى «مالك الموقع» مع اسمه بدل عبارات الحساب المجاني
+   join.js · v1.1 · 2026-12-13
    🎁 التسجيل المجاني داخل الموقع نفسه (بدون الانتقال للمنصة):
    أي رابط «سجّل مجاناً» (platform/?join=1) يفتح نافذة تسجيل هنا. يُحفظ التسجيل بنفس مفتاح المنصة (aafx_promo.reg)
    فيصبح الزائر مسجّلاً في الموقع والمنصة معاً. ثم تُنسخ رسالة التسجيل ويُفتح الخاص @Abu_Ayoub_QF كما في المنصة. */
@@ -86,7 +87,27 @@
     const st = document.createElement('style'); st.textContent = `.jc-me{text-align:center;background:rgba(70,224,168,.1);border:1px solid rgba(70,224,168,.45);color:#e9fff6;border-radius:12px;padding:10px;margin:8px 0 10px;font-size:14.5px}.jc-me b{color:#46e0a8}`;
     document.head.appendChild(st);
   }
-  const boot = () => { navBtns(); heroCard(); };
+  /* 👑 v1.2 مالك الموقع: مفتاح المالك (aafx_lic · p=o) موقّع بمفتاح المالك العام */
+  const OWNER_PUB = {"kty":"EC","crv":"P-256","x":"NSfJcP49KFFsk0bPuLoeYTxJU9asfVqKLaTdaFDwvtU","y":"XUFrtqolhZdkjyOzn8GRi0Z4arqYKcq7FsGg0_m_SxA","ext":true,"key_ops":["verify"]};
+  async function ownerCheck() {
+    try { let key = localStorage.getItem('aafx_lic'); if (!key) return false; try { key = JSON.parse(key); } catch (e) {}
+      const [p, sg] = String(key).trim().split('.'); if (!p || !sg) return false;
+      const d = x => Uint8Array.from(atob(x.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((x.length + 3) % 4)), c => c.charCodeAt(0));
+      const k = await crypto.subtle.importKey('jwk', OWNER_PUB, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']);
+      if (!await crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, k, d(sg), new TextEncoder().encode(p))) return false;
+      return JSON.parse(new TextDecoder().decode(d(p))).p === 'o'; } catch (e) { return false; }
+  }
+  async function ownerUi() {
+    if (!await ownerCheck()) return;
+    const R = get().reg, nm = R ? String(R.n).replace(/[<>&"]/g, '').slice(0, 20) : '', lbl = '👑 مالك الموقع' + (nm ? ' · ' + nm : '');
+    const st = document.createElement('style'); st.textContent = `.nav-cta.jn-owner{background:linear-gradient(135deg,#f4dc96,#dcb961 60%,#8c722e);color:#120e05;border:0;font-weight:800}.jc-owner{text-align:center;background:linear-gradient(135deg,#2a2210,#120e05);border:1px solid #dcb961;color:#f4dc96;border-radius:12px;padding:10px;margin:8px 0 10px;font-size:15px;font-weight:700}`;
+    document.head.appendChild(st);
+    const u = document.querySelector('.jn-nav'); if (u) u.innerHTML = `<a class="nav-cta jn-owner" href="platform/" target="_blank" rel="noopener" title="Site owner">${lbl}</a>`;
+    document.querySelectorAll('.jc-me').forEach(e => { e.className = 'jc-owner'; e.innerHTML = lbl; });
+    document.querySelectorAll('a[data-jnd]').forEach(a => { a.innerHTML = lbl; });
+    window.AAFX_OWNER = true;
+  }
+  const boot = () => { navBtns(); heroCard(); nameUi(); ownerUi(); setTimeout(ownerUi, 3600); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
   window.AAFXJoin = { open, isReg };
   document.addEventListener('click', e => {
