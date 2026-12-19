@@ -1,5 +1,5 @@
 /* ===================================================================
-   feed.js · v2.7 · 2026-12-19 — v2.7: 🟢 أسعار الكريبتو (BTC · ETH) الحية من البروكر المتصل عبر بوت التداول أولاً، وBinance احتياطاً فقط · v2.6: التحديث اللحظي لا يغيّر الأقسام المفتوحة ولا موضع التمرير ولا يعيد الرسم والماوس فوق اللوحة · v2.5: v2.5: 📋 لوحة حالة الصفقات (انتظار · جارية · مؤمّنة · مغلقة) · v2.4: v2.4: الأسعار الحية لكل الأصول من البروكر المتصل (الأولوية XS) · v2.3: v2.3: وسم OANDA · v2.2: v2.2: وسم XS لإشارات أسعار الوسيط الحقيقي · v2.1: v2.1: 📅 تاريخ ووقت تفعيل الصفقة وإغلاقها في السطر وبطاقة التحديث
+   feed.js · v2.8 · 2026-12-19 — v2.8: 🔒 قسم «حالة الصفقات» بنفس شروط «ملخص صفقات اليوم» (زائر 3 أيام · مسجّل 14 يوماً · عدد محدود لغير المشتركين) · 👑 المالك والمشترك بلا حدود · v2.7: 🟢 أسعار الكريبتو (BTC · ETH) الحية من البروكر المتصل عبر بوت التداول أولاً، وBinance احتياطاً فقط · v2.6: التحديث اللحظي لا يغيّر الأقسام المفتوحة ولا موضع التمرير ولا يعيد الرسم والماوس فوق اللوحة · v2.5: v2.5: 📋 لوحة حالة الصفقات (انتظار · جارية · مؤمّنة · مغلقة) · v2.4: v2.4: الأسعار الحية لكل الأصول من البروكر المتصل (الأولوية XS) · v2.3: v2.3: وسم OANDA · v2.2: v2.2: وسم XS لإشارات أسعار الوسيط الحقيقي · v2.1: v2.1: 📅 تاريخ ووقت تفعيل الصفقة وإغلاقها في السطر وبطاقة التحديث
    (v1.0 · 2026-12-13)
    Live cards from the ABU AYOUB FX management bot (?site=feed) and the
    economic calendar (?cal=week): news update · news impact · daily
@@ -50,7 +50,7 @@ const guestLeft = () => Math.max(1, Math.ceil((GUEST_DAYS * 864e5 - (Date.now() 
 // 💎 الاشتراك: مفتاح الترخيص من المنصة (aafx_lic) موقّع بمفتاح المالك ← الإشارات كاملة · subscribers (verified license) get everything
 const OWNER_PUB = {"kty":"EC","crv":"P-256","x":"NSfJcP49KFFsk0bPuLoeYTxJU9asfVqKLaTdaFDwvtU","y":"XUFrtqolhZdkjyOzn8GRi0Z4arqYKcq7FsGg0_m_SxA","ext":true,"key_ops":["verify"]};
 const REG_DAYS = 14;
-let LICV = false;
+let LICV = false, OWNER = false;
 async function licCheck() {
   try {
     let key = localStorage.getItem('aafx_lic'); if (!key) return false; try { key = JSON.parse(key); } catch (e) {}
@@ -58,7 +58,7 @@ async function licCheck() {
     const d = x => Uint8Array.from(atob(x.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((x.length + 3) % 4)), c => c.charCodeAt(0));
     const k = await crypto.subtle.importKey('jwk', OWNER_PUB, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']);
     if (!await crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, k, d(sg), new TextEncoder().encode(p))) return false;
-    const pl = JSON.parse(new TextDecoder().decode(d(p))); return pl.e > Date.now();
+    const pl = JSON.parse(new TextDecoder().decode(d(p))); if (pl.p === 'o') { OWNER = true; return true; } return pl.e > Date.now();   // v2.8 👑 المالك بلا حدود
   } catch (e) { return false; }
 }
 const regT = () => { try { const p = JSON.parse(localStorage.getItem('aafx_promo') || 'null'); return p && p.reg ? (+p.reg.t || Date.now()) : 0; } catch (e) { return 0; } };
@@ -204,11 +204,16 @@ function renderBoard(el) {
   const G = { W: [], R: [], S: [], T: [], B: [], X: [] };
   all.forEach(x => { const st = x.m.st; (st === 'open' ? (x.m.stg ? G.S : G.R) : st === 'tp' ? G.T : (st === 'be' || st === 'trail') ? G.B : st === 'sl' ? G.X : G.W).push(x); });
   G.W.sort((a, b) => b.L.t - a.L.t); [G.R, G.S].forEach(A => A.sort((a, b) => (b.m.et || b.L.t) - (a.m.et || a.L.t))); [G.T, G.B, G.X].forEach(A => A.sort((a, b) => (b.m.xt || 0) - (a.m.xt || 0)));
+  // 🔒 v2.8 نفس شروط «ملخص صفقات اليوم»: زائر 3 أيام (عدد محدود) · مسجّل 14 يوماً · المشترك/المالك بلا حدود
+  const lk = (txt, href, cta) => `<a class="fc-sig fc-lock" href="${href || 'platform/?join=1'}"${href ? '' : ' target="_blank" rel="noopener"'}>🔒 ${txt} — <b>${cta || 'سجّل مجاناً ↗'}</b></a>`;
+  if (!LICV && !isReg() && !guestOk()) { el.innerHTML = `<div class="fcard sb">${head('📋 حالة الصفقات · Trades status', 'كل الأصول والفريمات · آخر 48 ساعة')}<div class="fc-sigs">${lk('انتهت فترة المعاينة المجانية (3 أيام) — حالة الصفقات وبطاقاتها للمسجّلين فقط')}</div></div>`; SBST._done = 1; return; }
+  if (!LICV && isReg() && !regOk()) { el.innerHTML = `<div class="fcard sb">${head('📋 حالة الصفقات · Trades status', 'كل الأصول والفريمات · آخر 48 ساعة')}<div class="fc-sigs">${lk('انتهت فترة الإشارات المجانية (14 يوماً بعد التسجيل) — اشترك في إحدى الباقات لترى كل الصفقات وبطاقاتها', 'pricing.html', 'اختر باقتك ↗')}</div></div>`; SBST._done = 1; return; }
+  const CAP = LICV ? 1e9 : regOk() ? 10 : 2, more = n => LICV ? '' : regOk() ? lk(n + ' صفقة أخرى — كل الصفقات للمشتركين في الباقات', 'pricing.html', 'اختر باقتك ↗') : lk(n + ' صفقة أخرى'), guestTag = !isReg() && !LICV ? `<div class="fc-trial">👀 معاينة مجانية · متبقٍّ ${({ 1: 'يوم واحد', 2: 'يومان' })[guestLeft()] || guestLeft() + ' أيام'} — سجّل مجاناً لترى المزيد</div>` : '';
   const reg = regOk(), pp = m => m.pp != null ? `<b class="${m.pp >= 0 ? 'up' : 'dn'}"><bdi dir="ltr">${m.pp > 0 ? '+' : ''}${(+m.pp).toFixed(1)} Pips</bdi></b>` : '';
   const row = x => { const L = x.L, m = x.m; return `<span data-u="${SIGU.push({ L, k: x.k, px: x.px }) - 1}" class="fc-sig fc-click ${L.k === 'buy' ? 'b' : 's'}" title="اضغط لعرض بطاقة التحديث"><b>${L.k === 'buy' ? '🟢 شراء' : '🔴 بيع'}</b> · <b>${esc((AS[x.k] && AS[x.k].ar) || x.k)}</b> <small>${x.k}</small> · ${TFL[L.tf] || L.tf} · ${esc(String(L.sn || L.sid).split(' · ')[0])}${m.st && m.st !== 'wait' ? ' · ' + pp(m) : ''}<small class="fc-dt"> · 📅 ${m.xt ? 'إغلاق <bdi dir="ltr">' + DT(m.xt) + '</bdi>' : m.et ? 'تفعيل <bdi dir="ltr">' + DT(m.et) + '</bdi>' : 'رُصدت <bdi dir="ltr">' + DT(L.t) + '</bdi>'}</small></span>`; };
-  const sec = (ic, t, A, open, note, key) => `<details class="sb-sec" data-k="${key}"${(SBST[key] ? SBST[key].o : open) ? ' open' : ''}><summary>${ic} <b>${t}</b> <i>${A.length}</i>${note ? ' <small>' + note + '</small>' : ''}</summary><div class="sb-list">${A.length ? (reg ? A : A.slice(0, 2)).map(row).join('') + (!reg && A.length > 2 ? `<a class="fc-sig fc-lock" href="platform/?join=1" target="_blank" rel="noopener">🔒 ${A.length - 2} صفقة أخرى — <b>سجّل مجاناً ↗</b></a>` : '') : '<span class="fc-sig mid">لا يوجد · None</span>'}</div></details>`;
+  const sec = (ic, t, A, open, note, key) => `<details class="sb-sec" data-k="${key}"${(SBST[key] ? SBST[key].o : open) ? ' open' : ''}><summary>${ic} <b>${t}</b> <i>${A.length}</i>${note ? ' <small>' + note + '</small>' : ''}</summary><div class="sb-list">${A.length ? A.slice(0, CAP).map(row).join('') + (A.length > CAP ? more(A.length - CAP) : '') : '<span class="fc-sig mid">لا يوجد · None</span>'}</div></details>`;
   const cl = G.T.length + G.B.length + G.X.length, sum = A => A.reduce((a, x) => a + (+x.m.pp || 0), 0), sg = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(Math.round(v * 10) / 10);
-  el.innerHTML = `<div class="fcard sb">${head('📋 حالة الصفقات · Trades status', 'كل الأصول والفريمات · آخر 48 ساعة · اضغط أي صفقة لعرض بطاقتها')}
+  el.innerHTML = `<div class="fcard sb${LICV ? ' sb-all' : ''}">${head('📋 حالة الصفقات · Trades status', 'كل الأصول والفريمات · آخر 48 ساعة · اضغط أي صفقة لعرض بطاقتها')}${guestTag}
    ${sec('⏳', 'قيد الانتظار للتفعيل · Pending', G.W, true, 'رُصدت ولم يدخل السعر منطقة الدخول بعد', 'W')}
    ${sec('⚡', 'الجارية · Running', G.R, true, 'الأحدث فالأقدم', 'R')}
    ${sec('🛡', 'جُني 75% وتم التأمين · Secured', G.S, true, 'TP1 ✅ · الوقف على الدخول + السبريد أو متحرك', 'S')}
