@@ -227,7 +227,7 @@ function renderSummary(el) {
   const avg = o => o && o.n ? o.pp / o.n : 0;
   let N = 0, P = 0; ORDER.forEach(k => { const d = day[k]; if (!d) return; ['wl', 'ea'].forEach(x => { N += d[x].n; P += d[x].pp; }); });
   const tot = N ? P / N : 0;
-  /* 📊 v1.3 حصيلة إشارات اليوم لكل الأصول (من ماسح المدارس + ABS) — تتحدث مع كل فحص */
+  /* 📊 v1.3 حصيلة إشارات اليوم لكل الأصول (من رادار الصفقات + ABS) — تتحدث مع كل فحص */
   const sigOf = k => { const SA = SIGS && SIGS.assets && SIGS.assets[k]; if (!SA || SA.closed || !SA.tfs) return []; const T = Object.fromEntries(Object.entries(SA.tfs).filter(([q, L]) => L.tf !== '1d')); return Object.keys(T).filter(q => q.endsWith('|bn') || !T[q + '|bn']).map(q => T[q]).filter(L => L.m && L.m.st !== 'wait'); };
   const SG = {}; let gN = 0, gP = 0, gO = 0; ORDER.forEach(k => { const L = sigOf(k); const pp = L.reduce((a, x) => a + (x.m.pp || 0), 0), o = L.filter(x => x.m.st === 'open').length; SG[k] = { n: L.length, pp, o }; gN += L.length; gP += pp; gO += o; });
   el.innerHTML = `<div class="fcard">${head('🧾 ملخص صفقات اليوم', dayStr(Date.now()) + ' · حساب ديمو · خلاصة التحليل على فريمات متعددة')}
@@ -295,7 +295,7 @@ window.AAFXFeed = { reqBox, feed, cal, renderAnalysis, renderNews, renderTrades,
     if (o.summary && $(o.summary)) { renderSummary($(o.summary)); renderBoard($('#stBoard')); liveSum($(o.summary)); const h = location.hash && document.getElementById(location.hash.slice(1)); if (h) setTimeout(() => { h.scrollIntoView({ behavior: 'smooth', block: 'start' }); h.classList.add('fc-flash'); }, 300); }
   } };
 /* ⚡ v1.3 تحديث لحظي: أسعار الكريبتو من Binance كل 5 ثوانٍ ← نقاط الصفقات الجارية تُحسب فوراً بنفس قواعد الإدارة،
-   وملف الإشارات يُعاد جلبه كل 60 ثانية (الماسح يعمل كل 5 دقائق) */
+   وملف الإشارات يُعاد جلبه كل 60 ثانية (الرادار يعمل كل 5 دقائق) */
 const LIVE_BN = { BTCUSD: 'BTCUSDT', ETHUSD: 'ETHUSDT' };
 function liveApply(k, px) {
   const SA = SIGS && SIGS.assets && SIGS.assets[k]; if (!SA || !SA.tfs || !(px > 0)) return;
