@@ -1,5 +1,5 @@
 /* ===================================================================
-   feed.js · v2.8 · 2026-12-19 — v2.8: 🔒 قسم «حالة الصفقات» بنفس شروط «ملخص صفقات اليوم» (زائر 3 أيام · مسجّل 14 يوماً · عدد محدود لغير المشتركين) · 👑 المالك والمشترك بلا حدود · v2.7: 🟢 أسعار الكريبتو (BTC · ETH) الحية من البروكر المتصل عبر بوت التداول أولاً، وBinance احتياطاً فقط · v2.6: التحديث اللحظي لا يغيّر الأقسام المفتوحة ولا موضع التمرير ولا يعيد الرسم والماوس فوق اللوحة · v2.5: v2.5: 📋 لوحة حالة الصفقات (انتظار · جارية · مؤمّنة · مغلقة) · v2.4: v2.4: الأسعار الحية لكل الأصول من البروكر المتصل (الأولوية XS) · v2.3: v2.3: وسم OANDA · v2.2: v2.2: وسم XS لإشارات أسعار الوسيط الحقيقي · v2.1: v2.1: 📅 تاريخ ووقت تفعيل الصفقة وإغلاقها في السطر وبطاقة التحديث
+   feed.js · v2.9 · 2026-12-20 — v2.9: 🎁 قائمة أصول طلب التحليل موسّعة (معادن · طاقة · مؤشرات · أسهم · فوركس · كريبتو) · v2.8: 🔒 قسم «حالة الصفقات» بنفس شروط «ملخص صفقات اليوم» (زائر 3 أيام · مسجّل 14 يوماً · عدد محدود لغير المشتركين) · 👑 المالك والمشترك بلا حدود · v2.7: 🟢 أسعار الكريبتو (BTC · ETH) الحية من البروكر المتصل عبر بوت التداول أولاً، وBinance احتياطاً فقط · v2.6: التحديث اللحظي لا يغيّر الأقسام المفتوحة ولا موضع التمرير ولا يعيد الرسم والماوس فوق اللوحة · v2.5: v2.5: 📋 لوحة حالة الصفقات (انتظار · جارية · مؤمّنة · مغلقة) · v2.4: v2.4: الأسعار الحية لكل الأصول من البروكر المتصل (الأولوية XS) · v2.3: v2.3: وسم OANDA · v2.2: v2.2: وسم XS لإشارات أسعار الوسيط الحقيقي · v2.1: v2.1: 📅 تاريخ ووقت تفعيل الصفقة وإغلاقها في السطر وبطاقة التحديث
    (v1.0 · 2026-12-13)
    Live cards from the ABU AYOUB FX management bot (?site=feed) and the
    economic calendar (?cal=week): news update · news impact · daily
@@ -268,13 +268,19 @@ function renderSummary(el) {
 
 
 /* ---------- 🎁 v1.2 طلب تحليل مجاني ← بوت الإدارة يرسل البطاقات إلى تيليغرام المستخدم (للمسجّلين) ---------- */
+const REQ_A = [['🥇 المعادن · Metals',[['XAUUSD','الذهب · Gold'],['XAGUSD','الفضة · Silver'],['XPTUSD','البلاتين · Platinum'],['XPDUSD','البلاديوم · Palladium'],['XCUUSD','النحاس · Copper']]],
+ ['🛢 الطاقة · Energy',[['USOIL','النفط WTI · Oil'],['UKOIL','نفط برنت · Brent'],['NGAS','الغاز الطبيعي · Natural gas']]],
+ ['📈 المؤشرات · Indices',[['US30','داو جونز · Dow'],['NAS100','ناسداك 100 · Nasdaq'],['SPX500','S&P 500'],['GER40','داكس · DAX'],['FRA40','فرنسا 40 · CAC'],['ESP35','إسبانيا 35 · IBEX'],['AUS200','أستراليا 200 · ASX'],['DXY','مؤشر الدولار · DXY']]],
+ ['🏢 الأسهم · Stocks',[['NVDA','إنفيديا · Nvidia'],['MSFT','مايكروسوفت · Microsoft'],['AMZN','أمازون · Amazon']]],
+ ['💱 الفوركس · Forex',[['EURUSD','اليورو دولار · EURUSD'],['GBPUSD','الباوند دولار · GBPUSD'],['USDJPY','الدولار ين · USDJPY'],['GBPJPY','الباوند ين · GBPJPY'],['USDCHF','الدولار فرنك · USDCHF'],['AUDUSD','الأسترالي دولار · AUDUSD'],['USDCAD','الدولار كندي · USDCAD'],['NZDUSD','النيوزلندي دولار · NZDUSD']]],
+ ['🪙 العملات المشفرة (كريبتو) · Crypto',[['BTCUSD','بيتكوين · Bitcoin'],['ETHUSD','إيثيريوم · Ethereum'],['SOLUSD','سولانا · Solana'],['XRPUSD','ريبل · XRP'],['BNBUSD','بينانس كوين · BNB']]]];   // v2.9 كل أصول التحليل المعمول بها
 function reqBox(el) {
   if (!el) return;
   if (!isReg()) { el.innerHTML = `<div class="fcard rq"><h4>🎁 اطلب تحليلاً مجانياً يصلك على تيليغرام</h4><p>بطاقات التحليل الفني متعدد الفريمات من بوت الإدارة — للمسجّلين بالموقع</p><a class="rq-btn" href="platform/?join=1" target="_blank" rel="noopener">سجّل مجاناً أولاً ↗</a></div>`; return; }
   let u0 = ''; try { u0 = localStorage.getItem('aafx_tg_user') || ''; } catch (e) {}
   el.innerHTML = `<div class="fcard rq"><h4>🎁 اطلب تحليلاً مجانياً يصلك على تيليغرام</h4><p>اكتب اسم المستخدم في تيليغرام واختر الأصل — يرسل لك بوت الإدارة بطاقات التحليل الفني متعدد الفريمات بدقة 4K</p>
     <form class="rq-f"><input name="u" placeholder="@username" value="${u0 ? '@' + u0.replace(/[^\w]/g, '') : ''}" autocomplete="off" dir="ltr" required>
-    <select name="a">${ORDER.map(k => `<option value="${k}">${AS[k].ic} ${AS[k].ar}</option>`).join('')}</select><button class="rq-btn">📩 أرسل لي التحليل</button></form><div class="rq-out"></div>
+    <select name="a">${REQ_A.map(([g, L]) => `<optgroup label="${g}">${L.map(([k, n]) => `<option value="${k}">${n}</option>`).join('')}</optgroup>`).join('')}</select><button class="rq-btn">📩 أرسل لي التحليل</button></form><div class="rq-out"></div>
     <small>طلب واحد لكل أصل كل 12 ساعة · حتى 4 تحليلات يومياً · تحليل تعليمي وليس توصية</small></div>`;
   const f = el.querySelector('form'), out = el.querySelector('.rq-out');
   f.addEventListener('submit', async ev => {
