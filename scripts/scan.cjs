@@ -1,4 +1,4 @@
-/* scan.cjs · v3.1 · 2026-12-20 — v3.1: ⏱ فريمات صغيرة اختيارية 1m · 5m (تُفحص وتُرسل لبوت التداول فقط إذا اختارها المستخدم · «الكل» يبقى M15 · M30 · H1 · H4) · v3.0: 🤝 توافق مدرستين أو أكثر (نفس الأصل/الفريم/الاتجاه/المنطقة/الوقت) ← صفقة واحدة باسم المدارس، وتُلغى الصفقة المعاكسة للتوافق · v2.9: 🟢 الكريبتو من أسعار البروكر المتصل فقط عند توفرها (بلا Binance) · v2.8: 🎯 خيارات رادار الصفقات السحابي (الأصول · الفريمات · المدارس) من بوت الإدارة (/scan_cfg) — غير المختار لا تُرصد له إشارات جديدة ولا يُرسل لبوت التداول (exec.txt) · v2.7: 📋 board.txt (كل الصفقات بحالاتها) لداشبورد بوت التداول · v2.6: شموع أي بروكر متصل (الأولوية XS) + اسم البروكر في res.brk · v2.5: 🟡 بدون أسعار الوسيط: الذهب والفضة تُزاح للسعر الفوري (Swissquote) بدل العقود الآجلة · v2.4: رمز المدرسة في exec.txt · v2.3: 🟠 OANDA مصدر أسعار فوريكس فورية (قبل العقود الآجلة) · v2.2: 🕯 شموع الوسيط الحقيقي (XS) من بوت التداول بدل العقود الآجلة عند توفرها · v2.1: 🤖 exec.txt لبوت التداول MT5 (تنفيذ مباشر بلا بوت الإدارة) · v2.0: 📅 وقت تفعيل الصفقة (دخول المنطقة) ووقت إغلاقها في m.et / m.xt
+/* scan.cjs · v3.2 · 2026-12-20 — v3.2: ⏱ فريمات اختيارية 1 · 2 · 3 · 4 · 5 · 10 · 20 · 45 دقيقة · 2 · 3 ساعات (مجمّعة من فريم أصغر عند الحاجة) · v3.1: ⏱ فريمات صغيرة اختيارية 1m · 5m (تُفحص وتُرسل لبوت التداول فقط إذا اختارها المستخدم · «الكل» يبقى M15 · M30 · H1 · H4) · v3.0: 🤝 توافق مدرستين أو أكثر (نفس الأصل/الفريم/الاتجاه/المنطقة/الوقت) ← صفقة واحدة باسم المدارس، وتُلغى الصفقة المعاكسة للتوافق · v2.9: 🟢 الكريبتو من أسعار البروكر المتصل فقط عند توفرها (بلا Binance) · v2.8: 🎯 خيارات رادار الصفقات السحابي (الأصول · الفريمات · المدارس) من بوت الإدارة (/scan_cfg) — غير المختار لا تُرصد له إشارات جديدة ولا يُرسل لبوت التداول (exec.txt) · v2.7: 📋 board.txt (كل الصفقات بحالاتها) لداشبورد بوت التداول · v2.6: شموع أي بروكر متصل (الأولوية XS) + اسم البروكر في res.brk · v2.5: 🟡 بدون أسعار الوسيط: الذهب والفضة تُزاح للسعر الفوري (Swissquote) بدل العقود الآجلة · v2.4: رمز المدرسة في exec.txt · v2.3: 🟠 OANDA مصدر أسعار فوريكس فورية (قبل العقود الآجلة) · v2.2: 🕯 شموع الوسيط الحقيقي (XS) من بوت التداول بدل العقود الآجلة عند توفرها · v2.1: 🤖 exec.txt لبوت التداول MT5 (تنفيذ مباشر بلا بوت الإدارة) · v2.0: 📅 وقت تفعيل الصفقة (دخول المنطقة) ووقت إغلاقها في m.et / m.xt
    v1.7 · 2026-12-13 — v1.7: 🟡 Binance مصدر إضافي للبيتكوين والإيثيريوم (نفس شموع المنصة) · v1.6 عطلة نهاية الأسبوع · v1.5 وقف متحرك · v1.4 كل مدرسة على حدة
    v1.2 · 2026-12-13
    v1.2: ➕ إشارات مؤشر ABS LTF (دخول 1/2 · وقف · أهداف) على فريمات 15m · 1h · 4h — يُفك تشفير المؤشر من حزمة المنصة بمفتاح
@@ -15,8 +15,11 @@ const ASSETS = {
   XAUUSD: ['GC=F', 'الذهب'], XAGUSD: ['SI=F', 'الفضة'], BTCUSD: ['BTC-USD', 'البيتكوين'], ETHUSD: ['ETH-USD', 'الإيثيريوم'],
   US30: ['YM=F', 'داو جونز'], NAS100: ['NQ=F', 'ناسداك 100'], USOIL: ['CL=F', 'النفط WTI']
 };
-const TFS = [['1m', '1m', '2d', 1], ['5m', '5m', '5d', 1], ['15m', '15m', '5d', 1], ['30m', '30m', '10d', 1], ['1h', '60m', '30d', 1], ['4h', '60m', '120d', 4]];   // v1.9: بدون الفريم اليومي
-const TF_RANK = { '1m': -1, '5m': 0, '15m': 1, '30m': 2, '1h': 3, '4h': 4, '1d': 5 };
+const SEC = { '1m': 60, '2m': 120, '3m': 180, '4m': 240, '5m': 300, '10m': 600, '15m': 900, '20m': 1200, '30m': 1800, '45m': 2700, '1h': 3600, '2h': 7200, '3h': 10800, '4h': 14400, '1d': 86400 };
+const TFS = [['1m', '1m', '2d', 1], ['2m', '2m', '5d', 1], ['3m', '1m', '5d', 3], ['4m', '1m', '5d', 4], ['5m', '5m', '5d', 1], ['10m', '5m', '10d', 2], ['15m', '15m', '5d', 1], ['20m', '5m', '10d', 4], ['45m', '15m', '20d', 3], ['30m', '30m', '10d', 1], ['1h', '60m', '30d', 1], ['2h', '60m', '60d', 2], ['3h', '60m', '90d', 3], ['4h', '60m', '120d', 4]].sort((x, y) => SEC[x[0]] - SEC[y[0]]);   // v1.9: بدون الفريم اليومي
+const TF_RANK = Object.fromEntries(Object.entries(SEC).map(([k, v]) => [k, v]));
+/* ⏱ v3.2 الفريم المخصّص يُجمَّع من فريم أصغر عند الوسيط/OANDA/Binance */
+const TF_BASE = { '2m': '1m', '3m': '1m', '4m': '1m', '10m': '5m', '20m': '5m', '45m': '15m', '2h': '1h', '3h': '1h' };
 const OUT = process.argv[2] || 'signals.json';
 
 async function yahoo(sym, interval, range) {
@@ -32,7 +35,7 @@ async function yahoo(sym, interval, range) {
   }
 }
 /* 🟡 Binance (data-api.binance.vision — بيانات السوق العامة، نفس مصدر المنصة) */
-const BN = { BTCUSD: 'BTCUSDT', ETHUSD: 'ETHUSDT' }, BN_TF = { '1m': '1m', '5m': '5m', '15m': '15m', '30m': '30m', '1h': '1h', '4h': '4h', '1d': '1d' };
+const BN = { BTCUSD: 'BTCUSDT', ETHUSD: 'ETHUSDT' }, BN_TF = { '1m': '1m', '3m': '3m', '5m': '5m', '2h': '2h', '15m': '15m', '30m': '30m', '1h': '1h', '4h': '4h', '1d': '1d' };
 async function binance(sym, iv) {
   for (const host of ['https://data-api.binance.vision', 'https://api.binance.com']) {
     try { const r = await fetch(`${host}/api/v3/klines?symbol=${sym}&interval=${iv}&limit=1000`); if (!r.ok) throw new Error('HTTP ' + r.status);
@@ -53,7 +56,8 @@ let CFG = { a: 'all', t: 'all', s: 'all' };
 async function cfgLoad() { try { const r = await fetch(BOT + '?site=scancfg'); if (r.ok) { const j = await r.json(); if (j && j.ok) CFG = Object.assign(CFG, j.cfg || {}); } } catch (e) { console.log('scan cfg: ' + e.message); } }
 const inCfg = (k, v) => CFG[k] === 'all' || !Array.isArray(CFG[k]) || CFG[k].map(x => String(x).toLowerCase()).includes(String(v).toLowerCase());
 /* ⏱ v3.1 الفريمات الصغيرة (1m · 5m) اختيارية: تُفحص وتُرسل فقط إذا اختارها المستخدم صراحة — «الكل» = M15 · M30 · H1 · H4 */
-const SMALL_TF = ['1m', '5m'], tfOn = tf => SMALL_TF.includes(tf) ? Array.isArray(CFG.t) && CFG.t.map(String).includes(tf) : inCfg('t', tf);
+const SMALL_TF = ['1m', '2m', '3m', '4m', '5m', '10m', '20m', '45m', '2h', '3h'],   /* اختيارية · الافتراضي 15m · 30m · 1h · 4h */
+  tfOn = tf => SMALL_TF.includes(tf) ? Array.isArray(CFG.t) && CFG.t.map(String).includes(tf) : inCfg('t', tf);
 const allow = (A, tf, sid) => inCfg('a', A) && tfOn(tf) && (!sid || inCfg('s', sid));
 let BRKN = '';
 async function brokerLoad() {
@@ -68,7 +72,7 @@ async function brokerLoad() {
 /* 🟠 v2.3 OANDA (v20 REST · أسعار فوريكس فورية حقيقية) — يحتاج سر OANDA_TOKEN في GitHub (حساب تجريبي مجاني) */
 const OA_TOK = process.env.OANDA_TOKEN || '', OA_HOST = process.env.OANDA_ENV === 'live' ? 'https://api-fxtrade.oanda.com' : 'https://api-fxpractice.oanda.com';
 const OA_SYM = { XAUUSD: 'XAU_USD', XAGUSD: 'XAG_USD', US30: 'US30_USD', NAS100: 'NAS100_USD', USOIL: 'WTICO_USD', BTCUSD: 'BTC_USD', ETHUSD: 'ETH_USD' };
-const OA_TF = { '1m': 'M1', '5m': 'M5', '15m': 'M15', '30m': 'M30', '1h': 'H1', '4h': 'H4' };
+const OA_TF = { '1m': 'M1', '2m': 'M2', '4m': 'M4', '5m': 'M5', '10m': 'M10', '2h': 'H2', '3h': 'H3', '15m': 'M15', '30m': 'M30', '1h': 'H1', '4h': 'H4' };
 async function oanda(ins, tf) {
   const r = await fetch(`${OA_HOST}/v3/instruments/${ins}/candles?granularity=${OA_TF[tf]}&count=400&price=M&alignmentTimezone=UTC&dailyAlignment=0`, { headers: { Authorization: 'Bearer ' + OA_TOK } });
   if (!r.ok) throw new Error('OANDA HTTP ' + r.status);
@@ -94,8 +98,8 @@ function scanBars(v, tf) {
 const r6 = x => Math.round(x * 1e6) / 1e6;
 
 /* ---------- 🎯 ABS LTF (Pine) ---------- */
-const PINE_TF = { '1m': '1', '5m': '5', '15m': '15', '30m': '30', '1h': '60', '4h': '240', '1d': 'D' };
-const ABS_TFS = ['1m', '5m', '15m', '1h', '4h'];   // v3.1 الصغيرة فقط إذا فعّلها المستخدم
+const PINE_TF = { '1m': '1', '2m': '2', '3m': '3', '4m': '4', '5m': '5', '10m': '10', '20m': '20', '45m': '45', '2h': '120', '3h': '180', '15m': '15', '30m': '30', '1h': '60', '4h': '240', '1d': 'D' };
+const ABS_TFS = ['1m', '2m', '3m', '4m', '5m', '10m', '15m', '20m', '45m', '1h', '2h', '3h', '4h'];   // v3.1 الصغيرة فقط إذا فعّلها المستخدم
 async function absLoad() {
   const key = process.env.AAFX_PACK_KEY; if (!key) { console.log('ABS: no AAFX_PACK_KEY secret → skipped'); return null; }
   const html = fs.readFileSync(__dirname + '/../platform/index.html', 'utf8');
@@ -165,7 +169,7 @@ function mktClosed(t) { const d = new Date(t), w = d.getUTCDay(), h = d.getUTCHo
   const SQ = await sqSpot(); console.log('swissquote spot:', JSON.stringify(SQ));
   const BRK = await brokerLoad(); console.log('broker bars:', BRK ? Object.keys(BRK).join(',') : 'none');
   const ABS = await absLoad().catch(e => { console.log('ABS load failed: ' + e.message); return null; });
-  const now = Date.now(), res = { v: '3.1', cfg: CFG, brk: BRK ? BRKN : undefined, src: BRK ? 'broker' : OA_TOK ? 'oanda' : 'futures', t: now, assets: {} };
+  const now = Date.now(), res = { v: '3.2', cfg: CFG, brk: BRK ? BRKN : undefined, src: BRK ? 'broker' : OA_TOK ? 'oanda' : 'futures', t: now, assets: {} };
   for (const [A, [ysym, ar]] of Object.entries(ASSETS)) {
     const P0 = (prev.assets && prev.assets[A]) || {};
     if (!CRYPTO.test(A) && mktClosed(now)) { res.assets[A] = Object.assign({}, P0, { ar, closed: 1 }); console.log(A, 'market closed'); continue; }   // 🔒 عطلة نهاية الأسبوع
@@ -178,12 +182,14 @@ function mktClosed(t) { const d = new Date(t), w = d.getUTCDay(), h = d.getUTCHo
       if (SMALL_TF.includes(tf) && !tfOn(tf)) continue;                    // ⏱ v3.1 غير مفعّل ← لا يُفحص
       // 🕯 ترتيب مصادر الأسعار: 1) الوسيط الحقيقي المربوط (XS عبر بوت التداول) 2) OANDA 3) العقود الآجلة (Yahoo) احتياطاً
       let prim = null;
+      const bt = TF_BASE[tf], up = (b, f) => f === tf ? b : agg(b, SEC[tf] / SEC[f], SEC[tf]);
       if (BRK && BRK[A] && BRK[A][tf]) prim = ['|xs', BRK[A][tf]];
-      else if (OA_TOK && OA_SYM[A]) { try { const b = await oanda(OA_SYM[A], tf); if (b.length >= 100) prim = ['|oa', b]; } catch (e) { errs.push(tf + '|oa: ' + e.message); } }
+      else if (BRK && BRK[A] && bt && BRK[A][bt] && up(BRK[A][bt], bt).length >= 100) prim = ['|xs', up(BRK[A][bt], bt)];   // ⏱ v3.2 مجمّع من شموع الوسيط
+      else if (OA_TOK && OA_SYM[A]) { try { const of = OA_TF[tf] ? tf : bt, b = up(await oanda(OA_SYM[A], of), of); if (b.length >= 100) prim = ['|oa', b]; } catch (e) { errs.push(tf + '|oa: ' + e.message); } }
       if (prim) bsrc = bsrc || prim[0].slice(1);
-      const SRC = prim ? [[prim[0], async () => prim[1]], ['', () => yahoo(ysym, iv, rg).then(x => agg(x, n, 14400)), 1]]   // 1 = إدارة إشارات الآجلة القديمة فقط بلا جديد
-                      : [['', () => yahoo(ysym, iv, rg).then(x => spotFix(agg(x, n, 14400), SQ[A]))]];   // v2.5 الآجلة مُزاحة إلى السعر الفوري
-      if (BN[A] && !prim) SRC.push(['|bn', () => binance(BN[A], BN_TF[tf])]);   // 🟡 v1.7 Binance للكريبتو · v2.9 فقط عند غياب أسعار البروكر المتصل       // 🟡 v1.7 Binance مصدر إضافي للكريبتو (نفس بيانات المنصة)
+      const SRC = prim ? [[prim[0], async () => prim[1]], ['', () => yahoo(ysym, iv, rg).then(x => agg(x, n, SEC[tf])), 1]]   // 1 = إدارة إشارات الآجلة القديمة فقط بلا جديد
+                      : [['', () => yahoo(ysym, iv, rg).then(x => spotFix(agg(x, n, SEC[tf]), SQ[A]))]];   // v2.5 الآجلة مُزاحة إلى السعر الفوري
+      if (BN[A] && !prim) SRC.push(['|bn', () => { const bf = BN_TF[tf] ? tf : bt; return binance(BN[A], BN_TF[bf]).then(b => up(b, bf)); }]);   // 🟡 v1.7 Binance للكريبتو · v2.9 فقط عند غياب أسعار البروكر المتصل       // 🟡 v1.7 Binance مصدر إضافي للكريبتو (نفس بيانات المنصة)
       for (const [sx, getB, noNew] of SRC) {
       let bars; try { bars = await getB(); } catch (e) { errs.push(tf + sx + ': ' + e.message); continue; }
       if (bars.length && sx === (prim ? prim[0] : '')) px = bars.at(-1).close;
@@ -228,7 +234,7 @@ function mktClosed(t) { const d = new Date(t), w = d.getUTCDay(), h = d.getUTCHo
     }
     // 🤝 v3.0 توافق المدارس: نفس الأصل + الفريم + الاتجاه + المنطقة + الوقت ← صفقة واحدة باسم كل المدارس · وإذا عاكستها مدرسة واحدة بنفس الوقت والمنطقة تُلغى المعاكسة
     const TFS = { '1m': 60, '5m': 300, '15m': 900, '30m': 1800, '1h': 3600, '4h': 14400, '1d': 86400 };
-    const near = (x, y) => x.tf === y.tf && Math.abs(x.et - y.et) <= 2 * (TFS[x.tf] || 900) * 1000 &&
+    const near = (x, y) => x.tf === y.tf && Math.abs(x.et - y.et) <= 2 * (SEC[x.tf] || 900) * 1000 &&
       Math.max(x.lo, y.lo) <= Math.min(x.hi, y.hi) + Math.max(x.hi - x.lo, y.hi - y.lo, 0.001 * S.px);
     C.sort((x, y) => x.et - y.et || (x.sid < y.sid ? -1 : 1));
     const G = [];

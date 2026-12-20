@@ -1,4 +1,4 @@
-/* live.js · v1.2 (⏱ تسمية M1 · M5 للفريمات الصغيرة) · 2026-12-20 · v1.1 (بطاقة النتائج قابلة للضغط ← صفقات الأصل) · 2026-12-13
+/* live.js · v1.3 (⏱ تسميات كل فريمات الرادار) · v1.2 (⏱ تسمية M1 · M5 للفريمات الصغيرة) · 2026-12-20 · v1.1 (بطاقة النتائج قابلة للضغط ← صفقات الأصل) · 2026-12-13
    🔥 بطاقتان عائمتان متحركتان في كل صفحات الموقع (عدا الصفقات) — قابلتان للإخفاء:
    1) «ساخن الآن» نبض + عبارات متغيرة تجذب الزائر للصفقات والإشارات الجارية
    2) نتائج مصغّرة متحركة لكل أصل (Pips · جارية · منتهية)
@@ -8,7 +8,7 @@
   const KEY = 'aafx_live_hide', HIDE_MS = 6 * 36e5;
   try { const h = +localStorage.getItem(KEY) || 0; if (Date.now() - h < HIDE_MS) return; } catch (e) {}
   const AS = { XAUUSD: ['الذهب', '🥇'], XAGUSD: ['الفضة', '🥈'], BTCUSD: ['البيتكوين', '₿'], ETHUSD: ['الإيثيريوم', 'Ξ'], US30: ['داو جونز', '🏛'], NAS100: ['ناسداك 100', '💻'], USOIL: ['النفط', '🛢'] };
-  const TFL = { '1m': 'M1', '5m': 'M5', '15m': 'M15', '30m': 'M30', '1h': 'H1', '4h': 'H4', '1d': 'D1' };
+  const TFL = { '1m': 'M1', '2m': 'M2', '3m': 'M3', '4m': 'M4', '5m': 'M5', '10m': 'M10', '20m': 'M20', '45m': 'M45', '2h': 'H2', '3h': 'H3', '15m': 'M15', '30m': 'M30', '1h': 'H1', '4h': 'H4', '1d': 'D1' };
   const sg = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(Math.round(v * 10) / 10).toFixed(1);
   const css = `
 .lv-wrap{position:fixed;left:16px;bottom:16px;z-index:9000;display:flex;flex-direction:column;gap:10px;width:290px;max-width:calc(100vw - 32px);font-family:inherit;direction:rtl}
