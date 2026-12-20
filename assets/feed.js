@@ -276,9 +276,9 @@ const REQ_A = [['🥇 المعادن · Metals',[['XAUUSD','الذهب · Gold']
  ['🪙 العملات المشفرة (كريبتو) · Crypto',[['BTCUSD','بيتكوين · Bitcoin'],['ETHUSD','إيثيريوم · Ethereum'],['SOLUSD','سولانا · Solana'],['XRPUSD','ريبل · XRP'],['BNBUSD','بينانس كوين · BNB']]]];   // v2.9 كل أصول التحليل المعمول بها
 function reqBox(el) {
   if (!el) return;
-  if (!isReg()) { el.innerHTML = `<div class="fcard rq"><h4>📩 اطلب تحليلاً لأصلك يصلك على تيليغرام</h4><p>بطاقات التحليل الفني متعدد الفريمات من بوت الإدارة — لمشتركي باقة «بوت التحليل الآلي AI»</p><a class="rq-btn" href="platform/?join=1" target="_blank" rel="noopener">سجّل مجاناً أولاً ↗</a></div>`; return; }
+  if (!isReg()) { el.innerHTML = `<div class="fcard rq"><h4>📩 اطلب تحليلاً لأصلك يصلك على تيليغرام</h4><p>بطاقات التحليل الفني متعدد الفريمات من بوت الإدارة — لمشتركي «بوت التحليل الآلي AI» أو «الباقة الشاملة»</p><a class="rq-btn" href="platform/?join=1" target="_blank" rel="noopener">سجّل مجاناً أولاً ↗</a></div>`; return; }
   let u0 = ''; try { u0 = localStorage.getItem('aafx_tg_user') || ''; } catch (e) {}
-  el.innerHTML = `<div class="fcard rq"><h4>📩 اطلب تحليلاً لأصلك يصلك على تيليغرام</h4><p>لمشتركي باقة «بوت التحليل الآلي AI» — اكتب اسم المستخدم في تيليغرام المسجّل في اشتراكك واختر الأصل، فيرسل لك بوت الإدارة بطاقات التحليل الفني متعدد الفريمات بدقة 4K · <a href="pricing.html" style="color:#f4dc96">الاشتراكات ↗</a></p>
+  el.innerHTML = `<div class="fcard rq"><h4>📩 اطلب تحليلاً لأصلك يصلك على تيليغرام</h4><p>لمشتركي باقة «بوت التحليل الآلي AI» أو «الباقة الشاملة» — اكتب اسم المستخدم في تيليغرام المسجّل في اشتراكك واختر الأصل، فيرسل لك بوت الإدارة بطاقات التحليل الفني متعدد الفريمات بدقة 4K · <a href="pricing.html" style="color:#f4dc96">الاشتراكات ↗</a></p>
     <form class="rq-f"><input name="u" placeholder="@username" value="${u0 ? '@' + u0.replace(/[^\w]/g, '') : ''}" autocomplete="off" dir="ltr" required>
     <select name="a">${REQ_A.map(([g, L]) => `<optgroup label="${g}">${L.map(([k, n]) => `<option value="${k}">${n}</option>`).join('')}</optgroup>`).join('')}</select><button class="rq-btn">📩 أرسل لي التحليل</button></form><div class="rq-out"></div>
     <small>طلب واحد لكل أصل كل 12 ساعة · حتى 4 تحليلات يومياً · تحليل تعليمي وليس توصية</small></div>`;
