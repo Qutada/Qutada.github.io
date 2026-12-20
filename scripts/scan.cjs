@@ -1,4 +1,4 @@
-/* scan.cjs · v2.9 · 2026-12-19 — v2.9: 🟢 الكريبتو من أسعار البروكر المتصل فقط عند توفرها (بلا Binance) · v2.8: 🎯 خيارات رادار الصفقات السحابي (الأصول · الفريمات · المدارس) من بوت الإدارة (/scan_cfg) — غير المختار لا تُرصد له إشارات جديدة ولا يُرسل لبوت التداول (exec.txt) · v2.7: 📋 board.txt (كل الصفقات بحالاتها) لداشبورد بوت التداول · v2.6: شموع أي بروكر متصل (الأولوية XS) + اسم البروكر في res.brk · v2.5: 🟡 بدون أسعار الوسيط: الذهب والفضة تُزاح للسعر الفوري (Swissquote) بدل العقود الآجلة · v2.4: رمز المدرسة في exec.txt · v2.3: 🟠 OANDA مصدر أسعار فوريكس فورية (قبل العقود الآجلة) · v2.2: 🕯 شموع الوسيط الحقيقي (XS) من بوت التداول بدل العقود الآجلة عند توفرها · v2.1: 🤖 exec.txt لبوت التداول MT5 (تنفيذ مباشر بلا بوت الإدارة) · v2.0: 📅 وقت تفعيل الصفقة (دخول المنطقة) ووقت إغلاقها في m.et / m.xt
+/* scan.cjs · v3.0 · 2026-12-20 — v3.0: 🤝 توافق مدرستين أو أكثر (نفس الأصل/الفريم/الاتجاه/المنطقة/الوقت) ← صفقة واحدة باسم المدارس، وتُلغى الصفقة المعاكسة للتوافق · v2.9: 🟢 الكريبتو من أسعار البروكر المتصل فقط عند توفرها (بلا Binance) · v2.8: 🎯 خيارات رادار الصفقات السحابي (الأصول · الفريمات · المدارس) من بوت الإدارة (/scan_cfg) — غير المختار لا تُرصد له إشارات جديدة ولا يُرسل لبوت التداول (exec.txt) · v2.7: 📋 board.txt (كل الصفقات بحالاتها) لداشبورد بوت التداول · v2.6: شموع أي بروكر متصل (الأولوية XS) + اسم البروكر في res.brk · v2.5: 🟡 بدون أسعار الوسيط: الذهب والفضة تُزاح للسعر الفوري (Swissquote) بدل العقود الآجلة · v2.4: رمز المدرسة في exec.txt · v2.3: 🟠 OANDA مصدر أسعار فوريكس فورية (قبل العقود الآجلة) · v2.2: 🕯 شموع الوسيط الحقيقي (XS) من بوت التداول بدل العقود الآجلة عند توفرها · v2.1: 🤖 exec.txt لبوت التداول MT5 (تنفيذ مباشر بلا بوت الإدارة) · v2.0: 📅 وقت تفعيل الصفقة (دخول المنطقة) ووقت إغلاقها في m.et / m.xt
    v1.7 · 2026-12-13 — v1.7: 🟡 Binance مصدر إضافي للبيتكوين والإيثيريوم (نفس شموع المنصة) · v1.6 عطلة نهاية الأسبوع · v1.5 وقف متحرك · v1.4 كل مدرسة على حدة
    v1.2 · 2026-12-13
    v1.2: ➕ إشارات مؤشر ABS LTF (دخول 1/2 · وقف · أهداف) على فريمات 15m · 1h · 4h — يُفك تشفير المؤشر من حزمة المنصة بمفتاح
@@ -216,11 +216,26 @@ function mktClosed(t) { const d = new Date(t), w = d.getUTCDay(), h = d.getUTCHo
   const ex = ['#AAFX exec v1;' + now];
   for (const [A, S] of Object.entries(res.assets)) {
     if (!S || S.closed || !S.tfs || S.px == null) continue;
+    const C = [];
     for (const [kk, L] of Object.entries(S.tfs)) {
       const m = L.m || {}; if (m.st !== 'open' || m.stg || !m.et || !L.tps || !L.tps.length || L.tf === '1d') continue;
       if (!allow(A, L.tf, L.sid)) continue;                                // 🎯 v2.8 غير المختار لا يُرسل لبوت التداول
       if (S.bsrc ? L.src !== S.bsrc : (L.src === 'bn' && S.tfs[kk.replace(/\|bn$/, '')])) continue;   // v2.2 حساب مربوط ← إشارات أسعار الوسيط فقط
-      ex.push([hid(A + '|' + kk + '|' + L.t), A, L.tf, L.k === 'buy' ? 1 : -1, S.px, L.sl, L.tps[0], L.tps[1] || 0, L.tps[2] || 0, m.et, r6(50 * (PIP[A] || 1)), String(L.sn || L.sid).split(' · ')[0].replace(/;/g, ','), L.sid || ''].join(';'));   // v2.4 + رمز المدرسة (لتعليق الصفقة في MT5)
+      C.push({ id: hid(A + '|' + kk + '|' + L.t), tf: L.tf, sd: L.k === 'buy' ? 1 : -1, et: m.et, lo: Math.min(L.e1, L.e2), hi: Math.max(L.e1, L.e2), sl: L.sl, tps: L.tps, sn: String(L.sn || L.sid).split(' · ')[0].replace(/[;+]/g, ','), sid: L.sid || '' });
+    }
+    // 🤝 v3.0 توافق المدارس: نفس الأصل + الفريم + الاتجاه + المنطقة + الوقت ← صفقة واحدة باسم كل المدارس · وإذا عاكستها مدرسة واحدة بنفس الوقت والمنطقة تُلغى المعاكسة
+    const TFS = { '1m': 60, '5m': 300, '15m': 900, '30m': 1800, '1h': 3600, '4h': 14400, '1d': 86400 };
+    const near = (x, y) => x.tf === y.tf && Math.abs(x.et - y.et) <= 2 * (TFS[x.tf] || 900) * 1000 &&
+      Math.max(x.lo, y.lo) <= Math.min(x.hi, y.hi) + Math.max(x.hi - x.lo, y.hi - y.lo, 0.001 * S.px);
+    C.sort((x, y) => x.et - y.et || (x.sid < y.sid ? -1 : 1));
+    const G = [];
+    for (const c of C) { const g = G.find(g => g.sd === c.sd && g.m.some(o => near(o, c))); if (g) g.m.push(c); else G.push({ sd: c.sd, m: [c] }); }
+    for (const g of G) {
+      const opp = G.filter(o => o !== g && o.sd !== g.sd && o.m.some(x => g.m.some(y => near(x, y))));
+      if (opp.some(o => o.m.length > g.m.length) || (g.m.length === 1 && opp.some(o => o.m.length >= 2))) { console.log(A, 'cancel opposite', g.m.map(x => x.sn).join('+')); continue; }   // الأقلية المعاكسة تُلغى
+      const f = g.m[0], names = [...new Set(g.m.map(x => x.sn))].join('+');
+      ex.push([f.id, A, f.tf, f.sd, S.px, f.sl, f.tps[0], f.tps[1] || 0, f.tps[2] || 0, f.et, r6(50 * (PIP[A] || 1)), names, [...new Set(g.m.map(x => x.sid).filter(Boolean))].join('+')].join(';'));   // v2.4 + رمز المدرسة · v3.0 + أسماء المدارس المتوافقة
+      if (g.m.length > 1) console.log(A, 'consensus', f.tf, f.sd > 0 ? 'buy' : 'sell', names);
     }
   }
   fs.writeFileSync(path.join(path.dirname(path.resolve(OUT)), 'exec.txt'), ex.join('\n') + '\n');
