@@ -1,4 +1,4 @@
-/* ticker.js · v1.3 (🎁 رسالة عائمة «اطلب تحليلاً لأصلك المفضل» في كل الصفحات) · v1.2 (الأخبار بلغة متصفح الزائر) · v1.1 (يتحرك من اليمين لليسار · الضغط على عاجل يطوي/يفتح الشريط) · v1.0 · 2026-12-13
+/* ticker.js · v1.4 (⏰ تنبيه قبل الخبر بساعة وبربع ساعة ببطاقة تبقى حتى تُغلق) · v1.3 (🎁 رسالة عائمة «اطلب تحليلاً لأصلك المفضل» في كل الصفحات) · v1.2 (الأخبار بلغة متصفح الزائر) · v1.1 (يتحرك من اليمين لليسار · الضغط على عاجل يطوي/يفتح الشريط) · v1.0 · 2026-12-13
    📰 شريط الأخبار الاقتصادية والعاجلة — في كل صفحات الموقع تحت الشريط العلوي الثابت
    البيانات من بوت الإدارة/الأخبار: ?site=feed (العواجل · نبض الأخبار · نتائج الأخبار وأثرها على الذهب) و ?cal=week (التقويم الاقتصادي)
    يتحدث كل 60 ثانية · العدّ التنازلي للخبر القادم كل ثانية · يتوقف عند مرور الماوس */
@@ -65,6 +65,25 @@ body.tk-on{padding-top:40px} body.tk-on .hero,body.tk-on .page-header{scroll-mar
   }
   function tickNext() { const n = el.querySelector('.tk-next'), e = nextEv(); if (!e) { n.style.display = 'none'; return; }
     n.style.display = ''; n.innerHTML = `⏱ القادم: ${FLAG[e.cur] || ''} <b dir="auto">${(t => esc(t.length > 30 ? t.slice(0, 30) + '…' : t))(e.tr || e.title)}</b><em>${cd(e.t)}</em>`; }
+  /* ⏰ v1.4 تنبيه قبل الأخبار القوية/المتوسطة بساعة وبربع ساعة: بطاقة باسم الخبر ووقته والمتوقع والسابق، تبقى حتى تُغلق */
+  let NAL = {}; try { NAL = JSON.parse(localStorage.getItem('aafx_nal') || '{}'); } catch (e) {}
+  function alCard(e, m) {
+    let box = document.getElementById('tkAl');
+    if (!box) { box = document.createElement('div'); box.id = 'tkAl'; document.body.appendChild(box);
+      const st = document.createElement('style'); st.textContent = `#tkAl{position:fixed;z-index:70;bottom:18px;left:18px;display:flex;flex-direction:column;gap:8px;max-width:330px;direction:rtl}
+      .tka{position:relative;padding:10px 12px;border-radius:12px;background:linear-gradient(135deg,#1a1208,#0b0e13);border:1px solid #dcb961;color:#f1e7cf;font:600 12.5px/1.55 Tajawal,Inter,sans-serif;box-shadow:0 10px 30px #000b;animation:tkaP 1.6s ease-in-out infinite}
+      .tka.h{border-color:#ef4444}.tka b{display:block;font-size:14.5px;margin:3px 0}.tka .t{color:#f4dc96;font-size:12px}.tka .v{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px}.tka a{color:#f4dc96}
+      .tka .x{position:absolute;top:4px;left:6px;background:none;border:0;color:#bba77a;cursor:pointer;font-size:14px}
+      @keyframes tkaP{0%,100%{box-shadow:0 10px 30px #000b,0 0 0 0 #ef444466}50%{box-shadow:0 10px 30px #000b,0 0 0 6px #ef444400}}`; document.head.appendChild(st); }
+    const c = document.createElement('div'); c.className = 'tka' + (e.imp === 'High' ? ' h' : '');
+    c.innerHTML = `<button class="x" aria-label="close">✕</button><div class="t">⏰ ${m >= 60 ? 'خبر بعد ساعة' : 'خبر بعد ربع ساعة'} — ${FLAG[e.cur] || esc(e.cur || '')} ${e.imp === 'High' ? '🔴 قوي' : '🟠 متوسط'}</div>
+      <b dir="auto">${esc(e.tr || e.title)}</b><div class="v"><span>🕒 ${hm(e.t)} برلين</span><span>المتوقع <bdi dir="ltr">${esc(e.fc || '—')}</bdi></span><span>السابق <bdi dir="ltr">${esc(e.pv || '—')}</bdi></span></div><a href="news.html">📰 التفاصيل وأثره على الذهب ←</a>`;
+    c.querySelector('.x').onclick = () => c.remove(); box.prepend(c); while (box.children.length > 3) box.lastChild.remove();
+  }
+  function alTick() { const now = Date.now(); let ch = 0;
+    CAL.forEach(e => { if (!/High|Medium/.test(e.imp || '')) return; const left = (e.t - now) / 6e4;
+      [[60, 50], [15, 8]].forEach(([m, lo]) => { const k = e.cur + '|' + e.t + '|' + e.title + '|' + m; if (left <= m && left > lo && !NAL[k]) { NAL[k] = now; ch = 1; alCard(e, m); } }); });
+    if (ch) { for (const k in NAL) if (now - NAL[k] > 3 * 864e5) delete NAL[k]; try { localStorage.setItem('aafx_nal', JSON.stringify(NAL)); } catch (e) {} } }
   function place() { const nav = document.querySelector('.nav'); el.style.top = (nav ? nav.getBoundingClientRect().height : 0) + 'px'; }
   async function load() {
     try { FEED = await get(BOT + '?site=feed&lang=' + encodeURIComponent(LANG), 'aafx_tkf_' + LANG, 60000); } catch (e) {}
@@ -81,7 +100,7 @@ body.tk-on{padding-top:40px} body.tk-on .hero,body.tk-on .page-header{scroll-mar
     try { if (localStorage.getItem('aafx_tk_col') === '1') setCol(true); } catch (e) {}
     lbl.addEventListener('click', () => setCol(!el.classList.contains('col')));   // الضغط على «عاجل · LIVE» يطوي الشريط ويُبقي «القادم» والوقت · ضغطة أخرى تعيده
     el.querySelector('.tk-rail').innerHTML = '<span class="tk-it">⏳ جاري جلب الأخبار من بوت الأخبار...</span>';
-    load(); setInterval(() => { try { sessionStorage.removeItem('aafx_tkf_' + LANG); } catch (e) {} load(); }, 60000); setInterval(tickNext, 1000);
+    load(); setInterval(() => { try { sessionStorage.removeItem('aafx_tkf_' + LANG); } catch (e) {} load(); }, 60000); setInterval(tickNext, 1000); setInterval(alTick, 20000); setTimeout(alTick, 5000);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
