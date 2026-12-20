@@ -1,4 +1,4 @@
-/* scan.cjs · v3.2 · 2026-12-20 — v3.2: ⏱ فريمات اختيارية 1 · 2 · 3 · 4 · 5 · 10 · 20 · 45 دقيقة · 2 · 3 ساعات (مجمّعة من فريم أصغر عند الحاجة) · v3.1: ⏱ فريمات صغيرة اختيارية 1m · 5m (تُفحص وتُرسل لبوت التداول فقط إذا اختارها المستخدم · «الكل» يبقى M15 · M30 · H1 · H4) · v3.0: 🤝 توافق مدرستين أو أكثر (نفس الأصل/الفريم/الاتجاه/المنطقة/الوقت) ← صفقة واحدة باسم المدارس، وتُلغى الصفقة المعاكسة للتوافق · v2.9: 🟢 الكريبتو من أسعار البروكر المتصل فقط عند توفرها (بلا Binance) · v2.8: 🎯 خيارات رادار الصفقات السحابي (الأصول · الفريمات · المدارس) من بوت الإدارة (/scan_cfg) — غير المختار لا تُرصد له إشارات جديدة ولا يُرسل لبوت التداول (exec.txt) · v2.7: 📋 board.txt (كل الصفقات بحالاتها) لداشبورد بوت التداول · v2.6: شموع أي بروكر متصل (الأولوية XS) + اسم البروكر في res.brk · v2.5: 🟡 بدون أسعار الوسيط: الذهب والفضة تُزاح للسعر الفوري (Swissquote) بدل العقود الآجلة · v2.4: رمز المدرسة في exec.txt · v2.3: 🟠 OANDA مصدر أسعار فوريكس فورية (قبل العقود الآجلة) · v2.2: 🕯 شموع الوسيط الحقيقي (XS) من بوت التداول بدل العقود الآجلة عند توفرها · v2.1: 🤖 exec.txt لبوت التداول MT5 (تنفيذ مباشر بلا بوت الإدارة) · v2.0: 📅 وقت تفعيل الصفقة (دخول المنطقة) ووقت إغلاقها في m.et / m.xt
+/* scan.cjs · v3.3 · 2026-12-20 — v3.3: 🕯 شموع الوسيط لكل الفريمات المفعّلة (لا الأربعة فقط) · v3.2: ⏱ فريمات اختيارية 1 · 2 · 3 · 4 · 5 · 10 · 20 · 45 دقيقة · 2 · 3 ساعات (مجمّعة من فريم أصغر عند الحاجة) · v3.1: ⏱ فريمات صغيرة اختيارية 1m · 5m (تُفحص وتُرسل لبوت التداول فقط إذا اختارها المستخدم · «الكل» يبقى M15 · M30 · H1 · H4) · v3.0: 🤝 توافق مدرستين أو أكثر (نفس الأصل/الفريم/الاتجاه/المنطقة/الوقت) ← صفقة واحدة باسم المدارس، وتُلغى الصفقة المعاكسة للتوافق · v2.9: 🟢 الكريبتو من أسعار البروكر المتصل فقط عند توفرها (بلا Binance) · v2.8: 🎯 خيارات رادار الصفقات السحابي (الأصول · الفريمات · المدارس) من بوت الإدارة (/scan_cfg) — غير المختار لا تُرصد له إشارات جديدة ولا يُرسل لبوت التداول (exec.txt) · v2.7: 📋 board.txt (كل الصفقات بحالاتها) لداشبورد بوت التداول · v2.6: شموع أي بروكر متصل (الأولوية XS) + اسم البروكر في res.brk · v2.5: 🟡 بدون أسعار الوسيط: الذهب والفضة تُزاح للسعر الفوري (Swissquote) بدل العقود الآجلة · v2.4: رمز المدرسة في exec.txt · v2.3: 🟠 OANDA مصدر أسعار فوريكس فورية (قبل العقود الآجلة) · v2.2: 🕯 شموع الوسيط الحقيقي (XS) من بوت التداول بدل العقود الآجلة عند توفرها · v2.1: 🤖 exec.txt لبوت التداول MT5 (تنفيذ مباشر بلا بوت الإدارة) · v2.0: 📅 وقت تفعيل الصفقة (دخول المنطقة) ووقت إغلاقها في m.et / m.xt
    v1.7 · 2026-12-13 — v1.7: 🟡 Binance مصدر إضافي للبيتكوين والإيثيريوم (نفس شموع المنصة) · v1.6 عطلة نهاية الأسبوع · v1.5 وقف متحرك · v1.4 كل مدرسة على حدة
    v1.2 · 2026-12-13
    v1.2: ➕ إشارات مؤشر ABS LTF (دخول 1/2 · وقف · أهداف) على فريمات 15m · 1h · 4h — يُفك تشفير المؤشر من حزمة المنصة بمفتاح
@@ -61,7 +61,8 @@ const SMALL_TF = ['1m', '2m', '3m', '4m', '5m', '10m', '20m', '45m', '2h', '3h']
 const allow = (A, tf, sid) => inCfg('a', A) && tfOn(tf) && (!sid || inCfg('s', sid));
 let BRKN = '';
 async function brokerLoad() {
-  try { const r = await fetch(BOT + '?site=bars'); if (!r.ok) return null; const j = await r.json();
+  const need = [...new Set(TFS.map(x => x[0]).filter(tfOn).flatMap(t => [t, TF_BASE[t]]).filter(Boolean))];   // ⏱ v3.3 شموع الوسيط للفريمات المفعّلة وأساسها
+  try { const r = await fetch(BOT + '?site=bars&tfs=' + need.join(',')); if (!r.ok) return null; const j = await r.json();
     if (!j.ok || !j.bars || Date.now() - j.t > 20 * 60000) return null; BRKN = String(j.brk || j.src || 'MT5').slice(0, 30);
     const out = {}; for (const A in j.bars) for (const tf in j.bars[A]) {
       const v = String(j.bars[A][tf]).split(';').map(x => { const f = x.split(',').map(Number); return { time: f[0], open: f[1], high: f[2], low: f[3], close: f[4], volume: f[5] || 0 }; })
@@ -169,7 +170,7 @@ function mktClosed(t) { const d = new Date(t), w = d.getUTCDay(), h = d.getUTCHo
   const SQ = await sqSpot(); console.log('swissquote spot:', JSON.stringify(SQ));
   const BRK = await brokerLoad(); console.log('broker bars:', BRK ? Object.keys(BRK).join(',') : 'none');
   const ABS = await absLoad().catch(e => { console.log('ABS load failed: ' + e.message); return null; });
-  const now = Date.now(), res = { v: '3.2', cfg: CFG, brk: BRK ? BRKN : undefined, src: BRK ? 'broker' : OA_TOK ? 'oanda' : 'futures', t: now, assets: {} };
+  const now = Date.now(), res = { v: '3.3', cfg: CFG, brk: BRK ? BRKN : undefined, src: BRK ? 'broker' : OA_TOK ? 'oanda' : 'futures', t: now, assets: {} };
   for (const [A, [ysym, ar]] of Object.entries(ASSETS)) {
     const P0 = (prev.assets && prev.assets[A]) || {};
     if (!CRYPTO.test(A) && mktClosed(now)) { res.assets[A] = Object.assign({}, P0, { ar, closed: 1 }); console.log(A, 'market closed'); continue; }   // 🔒 عطلة نهاية الأسبوع
