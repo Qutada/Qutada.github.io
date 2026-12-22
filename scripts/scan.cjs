@@ -1,4 +1,4 @@
-/* scan.cjs · v3.3 · 2026-12-20 — v3.3: 🕯 شموع الوسيط لكل الفريمات المفعّلة (لا الأربعة فقط) · v3.2: ⏱ فريمات اختيارية 1 · 2 · 3 · 4 · 5 · 10 · 20 · 45 دقيقة · 2 · 3 ساعات (مجمّعة من فريم أصغر عند الحاجة) · v3.1: ⏱ فريمات صغيرة اختيارية 1m · 5m (تُفحص وتُرسل لبوت التداول فقط إذا اختارها المستخدم · «الكل» يبقى M15 · M30 · H1 · H4) · v3.0: 🤝 توافق مدرستين أو أكثر (نفس الأصل/الفريم/الاتجاه/المنطقة/الوقت) ← صفقة واحدة باسم المدارس، وتُلغى الصفقة المعاكسة للتوافق · v2.9: 🟢 الكريبتو من أسعار البروكر المتصل فقط عند توفرها (بلا Binance) · v2.8: 🎯 خيارات رادار الصفقات السحابي (الأصول · الفريمات · المدارس) من بوت الإدارة (/scan_cfg) — غير المختار لا تُرصد له إشارات جديدة ولا يُرسل لبوت التداول (exec.txt) · v2.7: 📋 board.txt (كل الصفقات بحالاتها) لداشبورد بوت التداول · v2.6: شموع أي بروكر متصل (الأولوية XS) + اسم البروكر في res.brk · v2.5: 🟡 بدون أسعار الوسيط: الذهب والفضة تُزاح للسعر الفوري (Swissquote) بدل العقود الآجلة · v2.4: رمز المدرسة في exec.txt · v2.3: 🟠 OANDA مصدر أسعار فوريكس فورية (قبل العقود الآجلة) · v2.2: 🕯 شموع الوسيط الحقيقي (XS) من بوت التداول بدل العقود الآجلة عند توفرها · v2.1: 🤖 exec.txt لبوت التداول MT5 (تنفيذ مباشر بلا بوت الإدارة) · v2.0: 📅 وقت تفعيل الصفقة (دخول المنطقة) ووقت إغلاقها في m.et / m.xt
+/* scan.cjs · v3.4 · 2026-12-22 — v3.4: 📈 RSI • Abu-Ayoub-V25 (دايفرجنس RSI + ماكدي) مدرسة جديدة rsi25 في الرادار · v3.3: 🕯 شموع الوسيط لكل الفريمات المفعّلة (لا الأربعة فقط) · v3.2: ⏱ فريمات اختيارية 1 · 2 · 3 · 4 · 5 · 10 · 20 · 45 دقيقة · 2 · 3 ساعات (مجمّعة من فريم أصغر عند الحاجة) · v3.1: ⏱ فريمات صغيرة اختيارية 1m · 5m (تُفحص وتُرسل لبوت التداول فقط إذا اختارها المستخدم · «الكل» يبقى M15 · M30 · H1 · H4) · v3.0: 🤝 توافق مدرستين أو أكثر (نفس الأصل/الفريم/الاتجاه/المنطقة/الوقت) ← صفقة واحدة باسم المدارس، وتُلغى الصفقة المعاكسة للتوافق · v2.9: 🟢 الكريبتو من أسعار البروكر المتصل فقط عند توفرها (بلا Binance) · v2.8: 🎯 خيارات رادار الصفقات السحابي (الأصول · الفريمات · المدارس) من بوت الإدارة (/scan_cfg) — غير المختار لا تُرصد له إشارات جديدة ولا يُرسل لبوت التداول (exec.txt) · v2.7: 📋 board.txt (كل الصفقات بحالاتها) لداشبورد بوت التداول · v2.6: شموع أي بروكر متصل (الأولوية XS) + اسم البروكر في res.brk · v2.5: 🟡 بدون أسعار الوسيط: الذهب والفضة تُزاح للسعر الفوري (Swissquote) بدل العقود الآجلة · v2.4: رمز المدرسة في exec.txt · v2.3: 🟠 OANDA مصدر أسعار فوريكس فورية (قبل العقود الآجلة) · v2.2: 🕯 شموع الوسيط الحقيقي (XS) من بوت التداول بدل العقود الآجلة عند توفرها · v2.1: 🤖 exec.txt لبوت التداول MT5 (تنفيذ مباشر بلا بوت الإدارة) · v2.0: 📅 وقت تفعيل الصفقة (دخول المنطقة) ووقت إغلاقها في m.et / m.xt
    v1.7 · 2026-12-13 — v1.7: 🟡 Binance مصدر إضافي للبيتكوين والإيثيريوم (نفس شموع المنصة) · v1.6 عطلة نهاية الأسبوع · v1.5 وقف متحرك · v1.4 كل مدرسة على حدة
    v1.2 · 2026-12-13
    v1.2: ➕ إشارات مؤشر ABS LTF (دخول 1/2 · وقف · أهداف) على فريمات 15m · 1h · 4h — يُفك تشفير المؤشر من حزمة المنصة بمفتاح
@@ -101,11 +101,11 @@ const r6 = x => Math.round(x * 1e6) / 1e6;
 /* ---------- 🎯 ABS LTF (Pine) ---------- */
 const PINE_TF = { '1m': '1', '2m': '2', '3m': '3', '4m': '4', '5m': '5', '10m': '10', '20m': '20', '45m': '45', '2h': '120', '3h': '180', '15m': '15', '30m': '30', '1h': '60', '4h': '240', '1d': 'D' };
 const ABS_TFS = ['1m', '2m', '3m', '4m', '5m', '10m', '15m', '20m', '45m', '1h', '2h', '3h', '4h'];   // v3.1 الصغيرة فقط إذا فعّلها المستخدم
-async function absLoad() {
+async function absLoad(id = 'p_abs') {
   const key = process.env.AAFX_PACK_KEY; if (!key) { console.log('ABS: no AAFX_PACK_KEY secret → skipped'); return null; }
   const html = fs.readFileSync(__dirname + '/../platform/index.html', 'utf8');
   const grab = name => { const line = html.split('\n').find(l => l.startsWith('const ' + name + '=')); if (!line) throw new Error(name + ' not found'); return JSON.parse(line.slice(name.length + 7).replace(/;\s*$/, '')); };
-  const pack = grab('PREM_PACK').find(x => x.id === 'p_abs'), src = grab('PINE_SRC');
+  const pack = grab('PREM_PACK').find(x => x.id === id), src = grab('PINE_SRC');
   const b64 = s => Buffer.from(String(s).replace(/-/g, '+').replace(/_/g, '/'), 'base64');
   const K = await WC.subtle.importKey('raw', b64(key), 'AES-GCM', false, ['decrypt']);
   const code = new TextDecoder().decode(await WC.subtle.decrypt({ name: 'AES-GCM', iv: b64(pack.iv) }, K, b64(pack.ct)));
@@ -114,6 +114,16 @@ async function absLoad() {
   return { code, run: (bars, sym, tf) => ctx.pineRun(code, bars, { tf: PINE_TF[tf], mintick: 0.01, sym, prefix: 'OANDA', params: {} }).out };
 }
 const num = t => { const m = String(t).replace(/,/g, '').match(/-?\d+(?:\.\d+)?(?![\s\S]*\d)/); return m ? +m[0] : null; };
+/* 📈 v3.4 RSI V25: تنبيه المؤشر AAFX|buy/sell|دخول|وقف|هدف1|هدف2|هدف3 عند تأكيد القمة/القاع (خلال آخر 3 شموع) */
+function rsiSignal(RS, bars, sym, tf) {
+  let out; try { out = RS.run(bars.map(b => ({ ...b, t: b.time * 1000 })), sym, tf); } catch (e) { return null; }
+  const al = (out.alerts || []).filter(a => /^AAFX\|/.test(a.msg)).at(-1); if (!al) return null;
+  const p = al.msg.split('|'), k = p[1], e = +p[2], sl = +p[3], tps = p.slice(4).map(Number).filter(isFinite);
+  if (!(k === 'buy' || k === 'sell') || !isFinite(e) || !isFinite(sl)) return null;
+  const risk = Math.abs(e - sl);
+  return { t: bars[Math.min(al.bar, bars.length - 1)].time * 1000, tf, sid: 'rsi25', sn: 'RSI V25 · دايفرجنس RSI + ماكدي', k, e1: r6(e), e2: r6(e), sl: r6(sl), tps: tps.map(r6),
+    rr: risk > 0 && tps.length ? Math.round(Math.abs(tps.at(-1) - e) / risk * 100) / 100 : 0, ma: null };
+}
 function absSignal(ABS, bars, sym, tf) {
   let out; try { out = ABS.run(bars, sym, tf); } catch (e) { return null; }
   const L = (out.labels || []).filter(l => l.i >= bars.length - 1), get = re => { const l = L.filter(x => re.test(x.text)).at(-1); return l ? num(l.text.split('\n')[0].replace(/\)\s*$/, '')) : null; };
@@ -170,6 +180,7 @@ function mktClosed(t) { const d = new Date(t), w = d.getUTCDay(), h = d.getUTCHo
   const SQ = await sqSpot(); console.log('swissquote spot:', JSON.stringify(SQ));
   const BRK = await brokerLoad(); console.log('broker bars:', BRK ? Object.keys(BRK).join(',') : 'none');
   const ABS = await absLoad().catch(e => { console.log('ABS load failed: ' + e.message); return null; });
+  const RSI25 = await absLoad('p_rsi25').catch(e => { console.log('RSI V25 load failed: ' + e.message); return null; });   // 📈 v3.4
   const now = Date.now(), res = { v: '3.3', cfg: CFG, brk: BRK ? BRKN : undefined, src: BRK ? 'broker' : OA_TOK ? 'oanda' : 'futures', t: now, assets: {} };
   for (const [A, [ysym, ar]] of Object.entries(ASSETS)) {
     const P0 = (prev.assets && prev.assets[A]) || {};
@@ -199,6 +210,11 @@ function mktClosed(t) { const d = new Date(t), w = d.getUTCDay(), h = d.getUTCHo
       if (ABS && ABS_TFS.includes(tf) && !noNew && allow(A, tf, 'abs')) {                                   // 🎯 ABS LTF
         const a = absSignal(ABS, bars.slice(-400), A, tf);
         if (a) { if (SRCT) a.src = SRCT; const key = `${tf}|abs|${a.k}|${a.sl}${sx}`, kt = tf + '|abs' + sx; if (!seen[key]) { seen[key] = { t: now, m: a.sl };
+          tfs[kt] = a; if (!last || a.t > last.t) last = a; } else if (!tfs[kt]) tfs[kt] = a; cnt++; }
+      }
+      if (RSI25 && ABS_TFS.includes(tf) && !noNew && allow(A, tf, 'rsi25')) {                               // 📈 v3.4 RSI V25
+        const a = rsiSignal(RSI25, bars.slice(-400), A, tf);
+        if (a) { if (SRCT) a.src = SRCT; const key = `${tf}|rsi25|${a.k}|${a.sl}${sx}`, kt = tf + '|rsi25' + sx; if (!seen[key]) { seen[key] = { t: now, m: a.sl };
           tfs[kt] = a; if (!last || a.t > last.t) last = a; } else if (!tfs[kt]) tfs[kt] = a; cnt++; }
       }
       cnt += found.length;
