@@ -1,4 +1,4 @@
-/* scan.cjs · v3.6 · 2026-12-22 — v3.6: RSI V25 قوة الإشارة ★ · التأمين عند TP1 أو +70 نقطة · v3.5: RSI V25 جني 90% عند الهدف الأول + التأمين · v3.4: 📈 RSI • Abu-Ayoub-V25 (دايفرجنس RSI + ماكدي) مدرسة جديدة rsi25 في الرادار · v3.3: 🕯 شموع الوسيط لكل الفريمات المفعّلة (لا الأربعة فقط) · v3.2: ⏱ فريمات اختيارية 1 · 2 · 3 · 4 · 5 · 10 · 20 · 45 دقيقة · 2 · 3 ساعات (مجمّعة من فريم أصغر عند الحاجة) · v3.1: ⏱ فريمات صغيرة اختيارية 1m · 5m (تُفحص وتُرسل لبوت التداول فقط إذا اختارها المستخدم · «الكل» يبقى M15 · M30 · H1 · H4) · v3.0: 🤝 توافق مدرستين أو أكثر (نفس الأصل/الفريم/الاتجاه/المنطقة/الوقت) ← صفقة واحدة باسم المدارس، وتُلغى الصفقة المعاكسة للتوافق · v2.9: 🟢 الكريبتو من أسعار البروكر المتصل فقط عند توفرها (بلا Binance) · v2.8: 🎯 خيارات رادار الصفقات السحابي (الأصول · الفريمات · المدارس) من بوت الإدارة (/scan_cfg) — غير المختار لا تُرصد له إشارات جديدة ولا يُرسل لبوت التداول (exec.txt) · v2.7: 📋 board.txt (كل الصفقات بحالاتها) لداشبورد بوت التداول · v2.6: شموع أي بروكر متصل (الأولوية XS) + اسم البروكر في res.brk · v2.5: 🟡 بدون أسعار الوسيط: الذهب والفضة تُزاح للسعر الفوري (Swissquote) بدل العقود الآجلة · v2.4: رمز المدرسة في exec.txt · v2.3: 🟠 OANDA مصدر أسعار فوريكس فورية (قبل العقود الآجلة) · v2.2: 🕯 شموع الوسيط الحقيقي (XS) من بوت التداول بدل العقود الآجلة عند توفرها · v2.1: 🤖 exec.txt لبوت التداول MT5 (تنفيذ مباشر بلا بوت الإدارة) · v2.0: 📅 وقت تفعيل الصفقة (دخول المنطقة) ووقت إغلاقها في m.et / m.xt
+/* scan.cjs · v3.9 · 2026-12-22 — v3.9: ✅ تأكيد إشارات ABS LTF أيضاً بـ RSI V25 · v3.8: ✅ تأكيد إشارات المدارس بـ RSI V25 (خيار c في إعدادات الرادار) · v3.7: RSI V25 الدخول الثاني من نفس المنطقة: جني 90% وتأمين عند 40 نقطة · v3.6: RSI V25 قوة الإشارة ★ · التأمين عند TP1 أو +70 نقطة · v3.5: RSI V25 جني 90% عند الهدف الأول + التأمين · v3.4: 📈 RSI • Abu-Ayoub-V25 (دايفرجنس RSI + ماكدي) مدرسة جديدة rsi25 في الرادار · v3.3: 🕯 شموع الوسيط لكل الفريمات المفعّلة (لا الأربعة فقط) · v3.2: ⏱ فريمات اختيارية 1 · 2 · 3 · 4 · 5 · 10 · 20 · 45 دقيقة · 2 · 3 ساعات (مجمّعة من فريم أصغر عند الحاجة) · v3.1: ⏱ فريمات صغيرة اختيارية 1m · 5m (تُفحص وتُرسل لبوت التداول فقط إذا اختارها المستخدم · «الكل» يبقى M15 · M30 · H1 · H4) · v3.0: 🤝 توافق مدرستين أو أكثر (نفس الأصل/الفريم/الاتجاه/المنطقة/الوقت) ← صفقة واحدة باسم المدارس، وتُلغى الصفقة المعاكسة للتوافق · v2.9: 🟢 الكريبتو من أسعار البروكر المتصل فقط عند توفرها (بلا Binance) · v2.8: 🎯 خيارات رادار الصفقات السحابي (الأصول · الفريمات · المدارس) من بوت الإدارة (/scan_cfg) — غير المختار لا تُرصد له إشارات جديدة ولا يُرسل لبوت التداول (exec.txt) · v2.7: 📋 board.txt (كل الصفقات بحالاتها) لداشبورد بوت التداول · v2.6: شموع أي بروكر متصل (الأولوية XS) + اسم البروكر في res.brk · v2.5: 🟡 بدون أسعار الوسيط: الذهب والفضة تُزاح للسعر الفوري (Swissquote) بدل العقود الآجلة · v2.4: رمز المدرسة في exec.txt · v2.3: 🟠 OANDA مصدر أسعار فوريكس فورية (قبل العقود الآجلة) · v2.2: 🕯 شموع الوسيط الحقيقي (XS) من بوت التداول بدل العقود الآجلة عند توفرها · v2.1: 🤖 exec.txt لبوت التداول MT5 (تنفيذ مباشر بلا بوت الإدارة) · v2.0: 📅 وقت تفعيل الصفقة (دخول المنطقة) ووقت إغلاقها في m.et / m.xt
    v1.7 · 2026-12-13 — v1.7: 🟡 Binance مصدر إضافي للبيتكوين والإيثيريوم (نفس شموع المنصة) · v1.6 عطلة نهاية الأسبوع · v1.5 وقف متحرك · v1.4 كل مدرسة على حدة
    v1.2 · 2026-12-13
    v1.2: ➕ إشارات مؤشر ABS LTF (دخول 1/2 · وقف · أهداف) على فريمات 15m · 1h · 4h — يُفك تشفير المؤشر من حزمة المنصة بمفتاح
@@ -111,18 +111,24 @@ async function absLoad(id = 'p_abs') {
   const code = new TextDecoder().decode(await WC.subtle.decrypt({ name: 'AES-GCM', iv: b64(pack.iv) }, K, b64(pack.ct)));
   const ctx = { console: { log() {}, warn() {}, error() {} }, Math, Date, JSON, Array, Object, Number, String, isFinite, isNaN, parseFloat, parseInt, Map, Set, Symbol, Infinity, NaN, Error };
   vm.createContext(ctx); vm.runInContext(src + '\nthis.pineRun = pineRun;', ctx);
-  return { code, run: (bars, sym, tf) => ctx.pineRun(code, bars, { tf: PINE_TF[tf], mintick: 0.01, sym, prefix: 'OANDA', params: {} }).out };
+  return { code, run: (bars, sym, tf, all) => ctx.pineRun(code, bars, { tf: PINE_TF[tf], mintick: 0.01, sym, prefix: 'OANDA', params: {}, allAl: !!all }).out };
 }
 const num = t => { const m = String(t).replace(/,/g, '').match(/-?\d+(?:\.\d+)?(?![\s\S]*\d)/); return m ? +m[0] : null; };
 /* 📈 v3.4 RSI V25: تنبيه المؤشر AAFX|buy/sell|دخول|وقف|هدف1|هدف2|هدف3 عند تأكيد القمة/القاع (خلال آخر 3 شموع) */
-function rsiSignal(RS, bars, sym, tf) {
-  let out; try { out = RS.run(bars.map(b => ({ ...b, t: b.time * 1000 })), sym, tf); } catch (e) { return null; }
-  const al = (out.alerts || []).filter(a => /^AAFX\|/.test(a.msg)).at(-1); if (!al) return null;
-  const p = al.msg.split('|'), k = p[1], e = +p[2], sl = +p[3], tps = p.slice(4).filter(x => !/^★/.test(x)).map(Number).filter(isFinite), st = +(p.find(x => /^★/.test(x)) || '★1').slice(1) || 1;
+function rsiRun(RS, bars, sym, tf) { try { return (RS.run(bars.map(b => ({ ...b, t: b.time * 1000 })), sym, tf, 1).alerts || []).filter(a => /^AAFX\|/.test(a.msg)); } catch (e) { return null; } }
+/* ✅ v3.8 حالة RSI V25 لتأكيد إشارات المدارس: آخر إشارة خلال 30 شمعة لم تضرب وقفها */
+function rsiState(L, bars) { if (!L) return null; const n = bars.length, al = L.filter(a => a.bar >= n - 30).at(-1); if (!al) return null;
+  const p = al.msg.split('|'), d = p[1] === 'buy' ? 1 : -1, sl = +p[3];
+  for (let j = al.bar + 1; j < n; j++) if (d > 0 ? bars[j].close < sl : bars[j].close > sl) return null;
+  return { k: d > 0 ? 'buy' : 'sell' }; }
+function rsiSignal(RS, bars, sym, tf, L0) {
+  const L = L0 || rsiRun(RS, bars, sym, tf); if (!L) return null;
+  const al = L.filter(a => a.bar >= bars.length - 3).at(-1); if (!al) return null;
+  const p = al.msg.split('|'), k = p[1], e = +p[2], sl = +p[3], tps = p.slice(4).filter(x => !/^[★Z]/.test(x)).map(Number).filter(isFinite), st = +(p.find(x => /^★/.test(x)) || '★1').slice(1) || 1, zs = +(p.find(x => /^Z/.test(x)) || 'Z0').slice(1) || 0;
   if (!(k === 'buy' || k === 'sell') || !isFinite(e) || !isFinite(sl)) return null;
   const risk = Math.abs(e - sl);
   return { t: bars[Math.min(al.bar, bars.length - 1)].time * 1000, tf, sid: 'rsi25', sn: 'RSI V25 · دايفرجنس RSI + ماكدي ' + '★'.repeat(Math.min(3, st)), k, e1: r6(e), e2: r6(e), sl: r6(sl), tps: tps.map(r6),
-    rr: risk > 0 && tps.length ? Math.round(Math.abs(tps.at(-1) - e) / risk * 100) / 100 : 0, ma: null };
+    zs: zs || undefined, rr: risk > 0 && tps.length ? Math.round(Math.abs(tps.at(-1) - e) / risk * 100) / 100 : 0, ma: null };
 }
 function absSignal(ABS, bars, sym, tf) {
   let out; try { out = ABS.run(bars, sym, tf); } catch (e) { return null; }
@@ -135,7 +141,7 @@ function absSignal(ABS, bars, sym, tf) {
   for (let i = al.length - 1; i >= 0; i--) { if (al[i].msg.indexOf(',' + k + ',') === -1) break; bar = al[i].bar; }
   const hi = Math.max(e1, e2 ?? e1), lo = Math.min(e1, e2 ?? e1), risk = Math.abs((hi + lo) / 2 - sl);
   return { t: (bars[Math.min(bar, bars.length - 1)].time) * 1000, tf, sid: 'abs', sn: 'ABS LTF · دخول/وقف/أهداف', k, e1: r6(hi), e2: r6(lo), sl: r6(sl), tps: tps.map(r6),
-    rr: risk > 0 && tps.length ? Math.round(Math.abs(tps.at(-1) - (hi + lo) / 2) / risk * 100) / 100 : 0, ma: null };
+    zs: zs || undefined, rr: risk > 0 && tps.length ? Math.round(Math.abs(tps.at(-1) - (hi + lo) / 2) / risk * 100) / 100 : 0, ma: null };
 }
 
 /* 🛡 v1.4 (المتابعة من بداية الإعداد لا من لحظة الاكتشاف) · v1.3 إدارة الصفقة (نفس قواعد المنصة v1.5.2): قبل TP1 الوقف بإغلاق شمعة الفريم خلفه ·
@@ -147,7 +153,8 @@ const SPREAD = { XAUUSD: 0.35, XAGUSD: 0.035, BTCUSD: 54, ETHUSD: 3, US30: 3, NA
 function tradeMgmt(q, v, sp, step) {
   const MG_PART = q.sid === 'rsi25' ? 0.9 : MG_P;   // v3.5 RSI V25: جني 90% عند TP1 + التأمين
   const d = q.k === 'buy' ? 1 : -1, e = d > 0 ? q.e1 : q.e2, R = { st: 'wait' }, be = e + d * sp;
-  let t1 = q.tps[0]; if (q.sid === 'rsi25' && t1 != null && Math.abs(t1 - e) > 70 * step / 50) t1 = e + d * 70 * step / 50;   // v3.6 الجني والتأمين عند TP1 أو +70 نقطة إن كان أبعد
+  let t1 = q.tps[0]; if (q.sid === 'rsi25' && t1 != null && Math.abs(t1 - e) > 70 * step / 50) t1 = e + d * 70 * step / 50;
+  if (q.sid === 'rsi25' && q.zs > 0 && t1 != null && Math.abs(t1 - e) > q.zs) t1 = e + d * q.zs;   // v3.7 الدخول الثاني من نفس المنطقة: الجني والتأمين عند 40 نقطة   // v3.6 الجني والتأمين عند TP1 أو +70 نقطة إن كان أبعد
   let k = 0; for (; k < v.length; k++) { const b = v[k]; if (b.low <= q.e1 && b.high >= q.e2) break; }
   if (k >= v.length || t1 == null) return R;
   let stg = 0, sl = null, best = null; R.st = 'open'; R.et = v[k].time * 1000;   // v2.0 وقت التفعيل (دخول المنطقة)
@@ -209,13 +216,16 @@ function mktClosed(t) { const d = new Date(t), w = d.getUTCDay(), h = d.getUTCHo
       if (bars.length && sx === (prim ? prim[0] : '')) px = bars.at(-1).close;
       const VV = bars.slice(-400), found = (noNew || !allow(A, tf)) ? [] : scanBars(VV, tf).filter(f => allow(A, tf, f.sid)),   /* 🎯 v2.8 */ SRCT = { '|bn': 'bn', '|xs': 'xs', '|oa': 'oa' }[sx];
       const sOf = q => VV[Math.min(VV.length - 1, Math.max((q.i | 0) + 1, VV.length - 60))].time * 1000;   // بداية الإعداد كما في المنصة
+      const R25L = RSI25 && !noNew && (CFG.c || (ABS_TFS.includes(tf) && allow(A, tf, 'rsi25'))) ? rsiRun(RSI25, bars.slice(-400), A, tf) : null;   // ✅ v3.8
+      if (CFG.c && RSI25) { const st = rsiState(R25L, bars.slice(-400)); for (let i = found.length - 1; i >= 0; i--) { if (!st || st.k !== found[i].k) found.splice(i, 1); else found[i].sn += ' ✅ RSI V25'; } }   // ✅ v3.8 تأكيد المدارس بـ RSI V25 (تحييد الضوضاء)
       if (ABS && ABS_TFS.includes(tf) && !noNew && allow(A, tf, 'abs')) {                                   // 🎯 ABS LTF
         const a = absSignal(ABS, bars.slice(-400), A, tf);
-        if (a) { if (SRCT) a.src = SRCT; const key = `${tf}|abs|${a.k}|${a.sl}${sx}`, kt = tf + '|abs' + sx; if (!seen[key]) { seen[key] = { t: now, m: a.sl };
+        if (a && CFG.c && RSI25) { const st = rsiState(R25L, bars.slice(-400)); if (!st || st.k !== a.k) a.no = 1; else a.sn = (a.sn || 'ABS LTF') + ' ✅ RSI V25'; }   // ✅ v3.9 تأكيد ABS LTF بـ RSI V25
+        if (a && !a.no) { if (SRCT) a.src = SRCT; const key = `${tf}|abs|${a.k}|${a.sl}${sx}`, kt = tf + '|abs' + sx; if (!seen[key]) { seen[key] = { t: now, m: a.sl };
           tfs[kt] = a; if (!last || a.t > last.t) last = a; } else if (!tfs[kt]) tfs[kt] = a; cnt++; }
       }
       if (RSI25 && ABS_TFS.includes(tf) && !noNew && allow(A, tf, 'rsi25')) {                               // 📈 v3.4 RSI V25
-        const a = rsiSignal(RSI25, bars.slice(-400), A, tf);
+        const a = rsiSignal(RSI25, bars.slice(-400), A, tf, R25L);
         if (a) { if (SRCT) a.src = SRCT; const key = `${tf}|rsi25|${a.k}|${a.sl}${sx}`, kt = tf + '|rsi25' + sx; if (!seen[key]) { seen[key] = { t: now, m: a.sl };
           tfs[kt] = a; if (!last || a.t > last.t) last = a; } else if (!tfs[kt]) tfs[kt] = a; cnt++; }
       }
