@@ -1,4 +1,4 @@
-/* scan.cjs · v4.6 · 2026-12-25 — v4.6: ⚓💎 دايفرجنس XAUXAG يؤكد الذهب: حركة متعاكسة ← دايفرجنس معاكس على الذهب · حركة متوافقة ← دايفرجنس متوافق (منع العكس + وسم قوي) · v4.5: 💎 دايفرجنس RSI×المتوسط شرط قوي لكل الأصول: قاع 2 أعلى من قاع 1 + تقاطع RSI إيجابي عند قاع 1 + قاع RSI عند 2 يساويه أو أدنى ← شراء قوي ومنع البيع (والعكس للقمم) · v4.4: 🚫 منع البيع منعاً باتاً عند RSI(14) فوق متوسطه SMA21 (تقاطع إيجابي — نفس RSI V25) ومنع الشراء عند RSI تحت المتوسط (تقاطع سلبي) على فريم الصفقة، في الرصد وعند الإرسال لبوت التداول + صفقات المدارس/ABS المؤكدة بـ RSI V25 لا تُرسل للتنفيذ إلا إذا كان الدايفرجنس المؤكِّد ما زال قائماً الآن · v4.3: 🧭 تأكيد RSI V25 يتطلب دايفرجنس حديثاً (آخر 6 شموع بدل 30) + فلتر اتجاه السوق (EMA50/EMA200 وميلها): لا صفقة بيع في اتجاه صاعد ولا شراء في هابط — للمدارس وABS وRSI V25، وعند الإرسال لبوت التداول · v4.2: 🌐 النفط والداو والناسداك في قرار صفقات الذهب (وسم + منع التنفيذ عند معاكسة 2 أو أكثر بلا تأييد) · v4.1: 🐞 إصلاح توقف الماسح (zs غير معرّف في ABS LTF منذ v3.9) · v4.0: ⚓ مرساة XAUXAG لإشارات الذهب (نسبة الذهب/الفضة تتحرك عكس حركة الذهب القادمة بنحو 40 دقيقة) · v3.9: ✅ تأكيد إشارات ABS LTF أيضاً بـ RSI V25 · v3.8: ✅ تأكيد إشارات المدارس بـ RSI V25 (خيار c في إعدادات الرادار) · v3.7: RSI V25 الدخول الثاني من نفس المنطقة: جني 90% وتأمين عند 40 نقطة · v3.6: RSI V25 قوة الإشارة ★ · التأمين عند TP1 أو +70 نقطة · v3.5: RSI V25 جني 90% عند الهدف الأول + التأمين · v3.4: 📈 RSI • Abu-Ayoub-V25 (دايفرجنس RSI + ماكدي) مدرسة جديدة rsi25 في الرادار · v3.3: 🕯 شموع الوسيط لكل الفريمات المفعّلة (لا الأربعة فقط) · v3.2: ⏱ فريمات اختيارية 1 · 2 · 3 · 4 · 5 · 10 · 20 · 45 دقيقة · 2 · 3 ساعات (مجمّعة من فريم أصغر عند الحاجة) · v3.1: ⏱ فريمات صغيرة اختيارية 1m · 5m (تُفحص وتُرسل لبوت التداول فقط إذا اختارها المستخدم · «الكل» يبقى M15 · M30 · H1 · H4) · v3.0: 🤝 توافق مدرستين أو أكثر (نفس الأصل/الفريم/الاتجاه/المنطقة/الوقت) ← صفقة واحدة باسم المدارس، وتُلغى الصفقة المعاكسة للتوافق · v2.9: 🟢 الكريبتو من أسعار البروكر المتصل فقط عند توفرها (بلا Binance) · v2.8: 🎯 خيارات رادار الصفقات السحابي (الأصول · الفريمات · المدارس) من بوت الإدارة (/scan_cfg) — غير المختار لا تُرصد له إشارات جديدة ولا يُرسل لبوت التداول (exec.txt) · v2.7: 📋 board.txt (كل الصفقات بحالاتها) لداشبورد بوت التداول · v2.6: شموع أي بروكر متصل (الأولوية XS) + اسم البروكر في res.brk · v2.5: 🟡 بدون أسعار الوسيط: الذهب والفضة تُزاح للسعر الفوري (Swissquote) بدل العقود الآجلة · v2.4: رمز المدرسة في exec.txt · v2.3: 🟠 OANDA مصدر أسعار فوريكس فورية (قبل العقود الآجلة) · v2.2: 🕯 شموع الوسيط الحقيقي (XS) من بوت التداول بدل العقود الآجلة عند توفرها · v2.1: 🤖 exec.txt لبوت التداول MT5 (تنفيذ مباشر بلا بوت الإدارة) · v2.0: 📅 وقت تفعيل الصفقة (دخول المنطقة) ووقت إغلاقها في m.et / m.xt
+/* scan.cjs · v4.7 · 2026-12-25 — v4.7: ₮💎 دايفرجنس USDT.D يؤكد العكس على البيتكوين · 🔗💎 BTCETH يؤكد البيتكوين حسب الارتباط المكتشف · v4.6: ⚓💎 دايفرجنس XAUXAG يؤكد الذهب: حركة متعاكسة ← دايفرجنس معاكس على الذهب · حركة متوافقة ← دايفرجنس متوافق (منع العكس + وسم قوي) · v4.5: 💎 دايفرجنس RSI×المتوسط شرط قوي لكل الأصول: قاع 2 أعلى من قاع 1 + تقاطع RSI إيجابي عند قاع 1 + قاع RSI عند 2 يساويه أو أدنى ← شراء قوي ومنع البيع (والعكس للقمم) · v4.4: 🚫 منع البيع منعاً باتاً عند RSI(14) فوق متوسطه SMA21 (تقاطع إيجابي — نفس RSI V25) ومنع الشراء عند RSI تحت المتوسط (تقاطع سلبي) على فريم الصفقة، في الرصد وعند الإرسال لبوت التداول + صفقات المدارس/ABS المؤكدة بـ RSI V25 لا تُرسل للتنفيذ إلا إذا كان الدايفرجنس المؤكِّد ما زال قائماً الآن · v4.3: 🧭 تأكيد RSI V25 يتطلب دايفرجنس حديثاً (آخر 6 شموع بدل 30) + فلتر اتجاه السوق (EMA50/EMA200 وميلها): لا صفقة بيع في اتجاه صاعد ولا شراء في هابط — للمدارس وABS وRSI V25، وعند الإرسال لبوت التداول · v4.2: 🌐 النفط والداو والناسداك في قرار صفقات الذهب (وسم + منع التنفيذ عند معاكسة 2 أو أكثر بلا تأييد) · v4.1: 🐞 إصلاح توقف الماسح (zs غير معرّف في ABS LTF منذ v3.9) · v4.0: ⚓ مرساة XAUXAG لإشارات الذهب (نسبة الذهب/الفضة تتحرك عكس حركة الذهب القادمة بنحو 40 دقيقة) · v3.9: ✅ تأكيد إشارات ABS LTF أيضاً بـ RSI V25 · v3.8: ✅ تأكيد إشارات المدارس بـ RSI V25 (خيار c في إعدادات الرادار) · v3.7: RSI V25 الدخول الثاني من نفس المنطقة: جني 90% وتأمين عند 40 نقطة · v3.6: RSI V25 قوة الإشارة ★ · التأمين عند TP1 أو +70 نقطة · v3.5: RSI V25 جني 90% عند الهدف الأول + التأمين · v3.4: 📈 RSI • Abu-Ayoub-V25 (دايفرجنس RSI + ماكدي) مدرسة جديدة rsi25 في الرادار · v3.3: 🕯 شموع الوسيط لكل الفريمات المفعّلة (لا الأربعة فقط) · v3.2: ⏱ فريمات اختيارية 1 · 2 · 3 · 4 · 5 · 10 · 20 · 45 دقيقة · 2 · 3 ساعات (مجمّعة من فريم أصغر عند الحاجة) · v3.1: ⏱ فريمات صغيرة اختيارية 1m · 5m (تُفحص وتُرسل لبوت التداول فقط إذا اختارها المستخدم · «الكل» يبقى M15 · M30 · H1 · H4) · v3.0: 🤝 توافق مدرستين أو أكثر (نفس الأصل/الفريم/الاتجاه/المنطقة/الوقت) ← صفقة واحدة باسم المدارس، وتُلغى الصفقة المعاكسة للتوافق · v2.9: 🟢 الكريبتو من أسعار البروكر المتصل فقط عند توفرها (بلا Binance) · v2.8: 🎯 خيارات رادار الصفقات السحابي (الأصول · الفريمات · المدارس) من بوت الإدارة (/scan_cfg) — غير المختار لا تُرصد له إشارات جديدة ولا يُرسل لبوت التداول (exec.txt) · v2.7: 📋 board.txt (كل الصفقات بحالاتها) لداشبورد بوت التداول · v2.6: شموع أي بروكر متصل (الأولوية XS) + اسم البروكر في res.brk · v2.5: 🟡 بدون أسعار الوسيط: الذهب والفضة تُزاح للسعر الفوري (Swissquote) بدل العقود الآجلة · v2.4: رمز المدرسة في exec.txt · v2.3: 🟠 OANDA مصدر أسعار فوريكس فورية (قبل العقود الآجلة) · v2.2: 🕯 شموع الوسيط الحقيقي (XS) من بوت التداول بدل العقود الآجلة عند توفرها · v2.1: 🤖 exec.txt لبوت التداول MT5 (تنفيذ مباشر بلا بوت الإدارة) · v2.0: 📅 وقت تفعيل الصفقة (دخول المنطقة) ووقت إغلاقها في m.et / m.xt
    v1.7 · 2026-12-13 — v1.7: 🟡 Binance مصدر إضافي للبيتكوين والإيثيريوم (نفس شموع المنصة) · v1.6 عطلة نهاية الأسبوع · v1.5 وقف متحرك · v1.4 كل مدرسة على حدة
    v1.2 · 2026-12-13
    v1.2: ➕ إشارات مؤشر ABS LTF (دخول 1/2 · وقف · أهداف) على فريمات 15m · 1h · 4h — يُفك تشفير المؤشر من حزمة المنصة بمفتاح
@@ -196,16 +196,33 @@ const RHD = {};
    حركة الشارتين متعاكسة (ارتباط سالب) ← دايفرجنس XAUXAG الإيجابي يؤكد دايفرجنساً سلبياً على الذهب (والعكس)
    حركة الشارتين متوافقة (ارتباط موجب) ← دايفرجنس متوافق بنفس الاتجاه · الارتباط: عوائد آخر 40 شمعة، |ρ| ≥ 0.2 وإلا لا حكم */
 const RXD = {};
+/* ₮💎 v4.7 استحواذ التيثر USDT.D ← البيتكوين: حركته عكسية تماماً على البيتكوين ← دايفرجنس RSI×المتوسط الإيجابي على USDT.D يؤكد دايفرجنساً سلبياً على البيتكوين (يُمنع الشراء) والسلبي يؤكد إيجابياً (يُمنع البيع)
+   USDT.D = القيمة السوقية للتيثر ÷ القيمة السوقية الكلية × 100 (CoinMarketCap) · فريمات ≤45د من لقطات 5د لآخر 3 أيام · الأكبر من لقطات ساعة لآخر 40 يوماً */
+const CMC = 'https://api.coinmarketcap.com/data-api/v3/', DOMC = {};
+async function usdtDomBars(tf) { const sec = SEC[tf], fine = sec <= 2700, key = fine ? '5m' : '1h';
+  if (!(key in DOMC)) DOMC[key] = (async () => { const e = Math.floor(Date.now() / 1000), st = e - (fine ? 3 : 40) * 86400, H = { headers: { 'User-Agent': 'Mozilla/5.0' } };
+    const [g, c] = await Promise.all([fetch(`${CMC}global-metrics/quotes/historical?convertId=2781&interval=${key}&timeStart=${st}&timeEnd=${e}`, H).then(r => r.json()),
+      fetch(`${CMC}cryptocurrency/historical?id=825&convertId=2781&interval=${fine ? '15m' : '1h'}&timeStart=${st}&timeEnd=${e}`, H).then(r => r.json())]);
+    const cq = ((c.data || {}).quotes || []).map(q => [Math.floor(Date.parse((q.quote || {}).timestamp || q.timeClose) / 1000), +(q.quote || {}).marketCap]).filter(x => x[1] > 0).sort((a, b) => a[0] - b[0]);
+    let k = 0; return ((g.data || {}).quotes || []).map(q => [Math.floor(Date.parse(q.timestamp) / 1000), +(((q.quote || [])[0] || {}).totalMarketCap)]).filter(x => x[1] > 0).sort((a, b) => a[0] - b[0])
+      .map(([t, cap]) => { while (k + 1 < cq.length && cq[k + 1][0] <= t) k++; return cq.length ? { time: t, close: cq[k][1] / cap * 100 } : null; }).filter(Boolean);
+  })().catch(e => { console.log('₮ USDT.D error', e.message); return null; });
+  const P = await DOMC[key]; if (!P || !P.length) return null; const m = new Map();
+  for (const p of P) { const b = Math.floor(p.time / sec) * sec, x = m.get(b); if (!x) m.set(b, { time: b, open: p.close, high: p.close, low: p.close, close: p.close }); else { x.high = Math.max(x.high, p.close); x.low = Math.min(x.low, p.close); x.close = p.close; } }
+  return [...m.values()].sort((a, b) => a.time - b.time); }
+/* 🔗💎 v4.7 BTCETH ← البيتكوين: نسبة البيتكوين/الإيثيريوم من نفس مصدر الشموع وبنفس الفريم · العلاقة تُكتشف بالارتباط (كما XAUXAG):
+   متعاكسة ← دايفرجنس BTCETH يؤكد العكس على البيتكوين · متوافقة ← بنفس الاتجاه · |ρ| < 0.2 لا حكم */
+
 function xauxagDiv(G, S) { if (!G || !S || G.length < 80 || S.length < 80) return null;
   const sm = new Map(S.map(b => [b.time, b])), R = [], GA = [];
   for (const b of G) { const s = sm.get(b.time); if (!s || !(s.close > 0) || !(s.open > 0) || !(s.high > 0) || !(s.low > 0)) continue;
     const o = b.open / s.open, c = b.close / s.close, h = Math.max(o, c, b.high / s.high, b.low / s.low), l = Math.min(o, c, b.high / s.high, b.low / s.low);
     R.push({ time: b.time, open: o, high: h, low: l, close: c }); GA.push(b.close); }
-  if (R.length < 80) return null; const d = rsiCrossDiv(R); if (!d) return { d: 0 };
+  if (R.length < 80) return null; const d = rsiCrossDiv(R);
   const N = 40, x = [], y = []; for (let i = R.length - N; i < R.length; i++) { x.push(Math.log(GA[i] / GA[i - 1])); y.push(Math.log(R[i].close / R[i - 1].close)); }
   const mx = x.reduce((a, v) => a + v, 0) / N, my = y.reduce((a, v) => a + v, 0) / N; let sxy = 0, sxx = 0, syy = 0;
   for (let i = 0; i < N; i++) { sxy += (x[i] - mx) * (y[i] - my); sxx += (x[i] - mx) ** 2; syy += (y[i] - my) ** 2; }
-  const rho = sxx && syy ? sxy / Math.sqrt(sxx * syy) : 0, g = Math.abs(rho) >= 0.2 ? d * Math.sign(rho) : 0;
+  const rho = sxx && syy ? sxy / Math.sqrt(sxx * syy) : 0, g = d && Math.abs(rho) >= 0.2 ? d * Math.sign(rho) : 0;
   return { d, rho: Math.round(rho * 100) / 100, g }; }   // g = الاتجاه المؤكَّد على الذهب
    // 💎 v4.5 حالة دايفرجنس RSI×المتوسط لكل أصل|فريم|مصدر
 const RMU = {}, RST = {};   // 🚫 v4.4 RSI فوق المتوسط · حالة تأكيد RSI V25 الحالية — لكل أصل|فريم|مصدر
@@ -280,7 +297,7 @@ function mktClosed(t) { const d = new Date(t), w = d.getUTCDay(), h = d.getUTCHo
   const XR = xauxagAnchor(BRK); if (XR) { console.log('⚓ XAUXAG', XR.v, XR.chg + '%', 'dir', XR.dir); }   // ⚓ v4.0
   const ABS = await absLoad().catch(e => { console.log('ABS load failed: ' + e.message); return null; });
   const RSI25 = await absLoad('p_rsi25').catch(e => { console.log('RSI V25 load failed: ' + e.message); return null; });   // 📈 v3.4
-  const now = Date.now(), res = { v: '4.6', cfg: CFG, brk: BRK ? BRKN : undefined, src: BRK ? 'broker' : OA_TOK ? 'oanda' : 'futures', t: now, assets: {} };
+  const now = Date.now(), res = { v: '4.7', cfg: CFG, brk: BRK ? BRKN : undefined, src: BRK ? 'broker' : OA_TOK ? 'oanda' : 'futures', t: now, assets: {} };
   if (XR) res.xr = XR;
   const IM = interMarket(BRK); if (IM) { res.im = IM; console.log('🌐 inter-market', IM.list.map(x => `${x.a} ρ${x.rho} z${x.z} v${x.vote}`).join(' | ')); }   // ⚓ v4.0 مرساة XAUXAG للمنصة والبوت
   for (const [A, [ysym, ar]] of Object.entries(ASSETS)) {
@@ -314,9 +331,17 @@ function mktClosed(t) { const d = new Date(t), w = d.getUTCDay(), h = d.getUTCHo
       const HD = rsiCrossDiv(bars.slice(-400)); RHD[A + '|' + tf + sx] = HD; if (HD) console.log(A, tf + sx, '💎 RSI×MA divergence', HD > 0 ? 'bull' : 'bear');   // 💎 v4.5
       let GX = 0; if (A === 'XAUUSD' && sx === '|xs' && BRK && BRK.XAGUSD) { const sv = BRK.XAGUSD[tf] || (bt && BRK.XAGUSD[bt] ? up(BRK.XAGUSD[bt], bt) : null), X = xauxagDiv(bars.slice(-400), sv && sv.slice(-400));
         if (X && X.d) { GX = X.g; console.log(A, tf + sx, '⚓💎 XAUXAG divergence', X.d > 0 ? 'bull' : 'bear', 'ρ', X.rho, '→ gold', GX > 0 ? 'buy' : GX < 0 ? 'sell' : '—'); } }   // ⚓💎 v4.6
-      RXD[A + '|' + tf + sx] = GX;
-      const hdK = k => { const w = k === 'buy' ? 1 : -1; return (HD && HD !== w) || (GX && GX !== w); },
-            hdTag = o => { const w = o.k === 'buy' ? 1 : -1; if (HD && HD === w) o.sn = (o.sn || o.sid) + ' 💎 RSI×MA'; if (GX && GX === w) o.sn = (o.sn || o.sid) + ' ⚓💎 XAUXAG'; };
+      const EX = []; if (GX) EX.push([GX, ' ⚓💎 XAUXAG']);
+      if (A === 'BTCUSD' && (sx === '|xs' || sx === '|bn')) {   // ₮💎 🔗💎 v4.7
+        try { const UD = await usdtDomBars(tf), d = UD && UD.length >= 80 ? rsiCrossDiv(UD.slice(-400)) : 0; console.log(A, tf + sx, '₮ USDT.D bars', UD ? UD.length : 0, d ? (d > 0 ? 'bull div → BTC sell' : 'bear div → BTC buy') : '');
+          if (d) EX.push([-d, ' ₮💎 USDT.D']); } catch (e) { errs.push(tf + ' USDT.D: ' + e.message); }
+        try { let ev = null; if (sx === '|xs' && BRK && BRK.ETHUSD) ev = BRK.ETHUSD[tf] || (bt && BRK.ETHUSD[bt] ? up(BRK.ETHUSD[bt], bt) : null);
+          else if (sx === '|bn') { const bf = BN_TF[tf] ? tf : bt; ev = up(await binance(BN.ETHUSD, BN_TF[bf]), bf); }
+          const X = ev ? xauxagDiv(bars.slice(-400), ev.slice(-400)) : null; if (X && X.rho != null) console.log(A, tf + sx, '🔗 BTCETH', X.d ? (X.d > 0 ? 'bull div' : 'bear div') : 'no div', 'ρ', X.rho, X.g ? '→ BTC ' + (X.g > 0 ? 'buy' : 'sell') : '');
+          if (X && X.g) EX.push([X.g, ' 🔗💎 BTCETH']); } catch (e) { errs.push(tf + ' BTCETH: ' + e.message); } }
+      RXD[A + '|' + tf + sx] = EX.map(x => x[0]);
+      const hdK = k => { const w = k === 'buy' ? 1 : -1; return (HD && HD !== w) || EX.some(x => x[0] !== w); },
+            hdTag = o => { const w = o.k === 'buy' ? 1 : -1; if (HD && HD === w) o.sn = (o.sn || o.sid) + ' 💎 RSI×MA'; for (const x of EX) if (x[0] === w) o.sn = (o.sn || o.sid) + x[1]; };
       for (let i = found.length - 1; i >= 0; i--) if (hdK(found[i].k)) { console.log(A, tf + sx, '💎 div block', found[i].sid, found[i].k); found.splice(i, 1); } else hdTag(found[i]);   // 💎 v4.5 يُمنع عكس الدايفرجنس · الموافق يُوسم قوياً
       for (let i = found.length - 1; i >= 0; i--) if (rmBlock(RU, found[i].k)) { console.log(A, tf + sx, 'RSI/MA block', found[i].sid, found[i].k); found.splice(i, 1); }   // 🚫 v4.4 لا بيع وRSI فوق المتوسط · لا شراء وRSI تحته
       for (let i = found.length - 1; i >= 0; i--) if (TD && TD !== (found[i].k === 'buy' ? 1 : -1)) { console.log(A, tf + sx, 'trend block', found[i].sid, found[i].k); found.splice(i, 1); }   // 🧭 v4.3 لا صفقة عكس اتجاه السوق
@@ -370,7 +395,7 @@ function mktClosed(t) { const d = new Date(t), w = d.getUTCDay(), h = d.getUTCHo
       const m = L.m || {}; if (m.st !== 'open' || m.stg || !m.et || !L.tps || !L.tps.length || L.tf === '1d') continue;
       if (!allow(A, L.tf, L.sid)) continue;                                // 🎯 v2.8 غير المختار لا يُرسل لبوت التداول
       { const td = TRD[A + '|' + L.tf + (L.src && L.src !== '' && kk.endsWith('|' + L.src) ? '|' + L.src : '')]; if (td && td !== (L.k === 'buy' ? 1 : -1)) { console.log(A, 'trend block exec', L.tf, L.sid, L.k); continue; }  const ck = A + '|' + L.tf + (L.src && kk.endsWith('|' + L.src) ? '|' + L.src : '');
-        if (RXD[ck] && RXD[ck] !== (L.k === 'buy' ? 1 : -1)) { console.log(A, '⚓💎 XAUXAG div block exec', L.tf, L.sid, L.k); continue; }   // ⚓💎 v4.6
+        if ((RXD[ck] || []).some(g => g !== (L.k === 'buy' ? 1 : -1))) { console.log(A, '⚓₮🔗 div block exec', L.tf, L.sid, L.k); continue; }   // ⚓💎 v4.6 · ₮🔗 v4.7
         if (RHD[ck] && RHD[ck] !== (L.k === 'buy' ? 1 : -1)) { console.log(A, '💎 div block exec', L.tf, L.sid, L.k); continue; }   // 💎 v4.5
         if (rmBlock(RMU[ck], L.k)) { console.log(A, 'RSI/MA block exec', L.tf, L.sid, L.k); continue; }   // 🚫 v4.4 لا بيع وRSI فوق المتوسط · لا شراء وRSI تحته
         if (/RSI V25/.test(L.sn || '') && L.sid !== 'rsi25' && RST[ck] && RST[ck] !== L.k) { console.log(A, 'no fresh divergence exec', L.tf, L.sid, L.k); continue; } }   // 🚫 v4.4 التأكيد يجب أن يكون قائماً الآن   // 🧭 v4.3 لا تُرسل صفقة عكس اتجاه السوق الحالي
