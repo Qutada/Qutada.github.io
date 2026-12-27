@@ -1,4 +1,4 @@
-/* ticker.js · v1.4 (⏰ تنبيه قبل الخبر بساعة وبربع ساعة ببطاقة تبقى حتى تُغلق) · v1.3 (🎁 رسالة عائمة «اطلب تحليلاً لأصلك المفضل» في كل الصفحات) · v1.2 (الأخبار بلغة متصفح الزائر) · v1.1 (يتحرك من اليمين لليسار · الضغط على عاجل يطوي/يفتح الشريط) · v1.0 · 2026-12-13
+/* ticker.js · v1.5 (↦ الشريط يتحرك من اليسار إلى اليمين) · v1.4 (⏰ تنبيه قبل الخبر بساعة وبربع ساعة ببطاقة تبقى حتى تُغلق) · v1.3 (🎁 رسالة عائمة «اطلب تحليلاً لأصلك المفضل» في كل الصفحات) · v1.2 (الأخبار بلغة متصفح الزائر) · v1.1 (يتحرك من اليمين لليسار · الضغط على عاجل يطوي/يفتح الشريط) · v1.0 · 2026-12-13
    📰 شريط الأخبار الاقتصادية والعاجلة — في كل صفحات الموقع تحت الشريط العلوي الثابت
    البيانات من بوت الإدارة/الأخبار: ?site=feed (العواجل · نبض الأخبار · نتائج الأخبار وأثرها على الذهب) و ?cal=week (التقويم الاقتصادي)
    يتحدث كل 60 ثانية · العدّ التنازلي للخبر القادم كل ثانية · يتوقف عند مرور الماوس */
@@ -26,7 +26,7 @@
 .tk-vp{flex:1;overflow:hidden;position:relative;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
 .tk-rail{position:absolute;top:0;bottom:0;left:0;direction:ltr;display:flex;align-items:center;white-space:nowrap;will-change:transform;animation:tkRun var(--d,80s) linear infinite}
 .tk:hover .tk-rail{animation-play-state:paused}
-@keyframes tkRun{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes tkRun{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 .tk-it{direction:rtl;display:inline-flex;align-items:center;gap:7px;padding:0 18px;border-inline-end:1px solid rgba(220,185,97,.18)}
 .tk-it .b{font-size:10.5px;font-weight:900;border-radius:5px;padding:1px 6px;letter-spacing:.3px}
 .tk-it .b.brk{background:#e5484d;color:#fff} .tk-it .b.hi{background:#ff8a3d;color:#1a0c04} .tk-it .b.md{background:#e7c26a;color:#1a1408} .tk-it .b.ok{background:#46e0a8;color:#06140e} .tk-it .b.pl{background:#2b6cb0;color:#fff}
