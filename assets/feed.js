@@ -1,5 +1,5 @@
 /* ===================================================================
-   feed.js · v2.14 · 2026-12-20 — v2.14: ⏱ تسميات كل فريمات الرادار (M1…M45 · H1…H4) · v2.13: ⏱ عرض إشارات الفريمات الصغيرة M1 · M5 · v2.12: 🔐 طلب التحليل لمشتركي «بوت التحليل الآلي AI» (رابط الاشتراك عند الرفض) · v2.11: رسالة «تم استلام طلبك» (الطلب يُنفَّذ في الخلفية) · v2.10: حذف كلمة «الرابحة» من نصوص بطاقات الصفقات · v2.9: 🎁 قائمة أصول طلب التحليل موسّعة (معادن · طاقة · مؤشرات · أسهم · فوركس · كريبتو) · v2.8: 🔒 قسم «حالة الصفقات» بنفس شروط «ملخص صفقات اليوم» (زائر 3 أيام · مسجّل 14 يوماً · عدد محدود لغير المشتركين) · 👑 المالك والمشترك بلا حدود · v2.7: 🟢 أسعار الكريبتو (BTC · ETH) الحية من البروكر المتصل عبر بوت التداول أولاً، وBinance احتياطاً فقط · v2.6: التحديث اللحظي لا يغيّر الأقسام المفتوحة ولا موضع التمرير ولا يعيد الرسم والماوس فوق اللوحة · v2.5: v2.5: 📋 لوحة حالة الصفقات (انتظار · جارية · مؤمّنة · مغلقة) · v2.4: v2.4: الأسعار الحية لكل الأصول من البروكر المتصل (الأولوية XS) · v2.3: v2.3: وسم OANDA · v2.2: v2.2: وسم XS لإشارات أسعار الوسيط الحقيقي · v2.1: v2.1: 📅 تاريخ ووقت تفعيل الصفقة وإغلاقها في السطر وبطاقة التحديث
+   feed.js · v2.15 · 2026-12-27 — v2.15: ⚡ أسعار البروكر اللحظية من خادم Cloudflare (AAFX Relay) · v2.14: ⏱ تسميات كل فريمات الرادار (M1…M45 · H1…H4) · v2.13: ⏱ عرض إشارات الفريمات الصغيرة M1 · M5 · v2.12: 🔐 طلب التحليل لمشتركي «بوت التحليل الآلي AI» (رابط الاشتراك عند الرفض) · v2.11: رسالة «تم استلام طلبك» (الطلب يُنفَّذ في الخلفية) · v2.10: حذف كلمة «الرابحة» من نصوص بطاقات الصفقات · v2.9: 🎁 قائمة أصول طلب التحليل موسّعة (معادن · طاقة · مؤشرات · أسهم · فوركس · كريبتو) · v2.8: 🔒 قسم «حالة الصفقات» بنفس شروط «ملخص صفقات اليوم» (زائر 3 أيام · مسجّل 14 يوماً · عدد محدود لغير المشتركين) · 👑 المالك والمشترك بلا حدود · v2.7: 🟢 أسعار الكريبتو (BTC · ETH) الحية من البروكر المتصل عبر بوت التداول أولاً، وBinance احتياطاً فقط · v2.6: التحديث اللحظي لا يغيّر الأقسام المفتوحة ولا موضع التمرير ولا يعيد الرسم والماوس فوق اللوحة · v2.5: v2.5: 📋 لوحة حالة الصفقات (انتظار · جارية · مؤمّنة · مغلقة) · v2.4: v2.4: الأسعار الحية لكل الأصول من البروكر المتصل (الأولوية XS) · v2.3: v2.3: وسم OANDA · v2.2: v2.2: وسم XS لإشارات أسعار الوسيط الحقيقي · v2.1: v2.1: 📅 تاريخ ووقت تفعيل الصفقة وإغلاقها في السطر وبطاقة التحديث
    (v1.0 · 2026-12-13)
    Live cards from the ABU AYOUB FX management bot (?site=feed) and the
    economic calendar (?cal=week): news update · news impact · daily
@@ -316,20 +316,26 @@ function liveApply(k, px) {
     const v = m.stg ? 0.75 * (t1 - e) * d + 0.25 * (px - e) * d : (px - e) * d; m.pp = Math.round(v / pip * 10) / 10; });
 }
 const SPOT_U = 'https://script.google.com/macros/s/AKfycbzKmNdppq-e_VoHG47yG-zosu6m7g4_jSLLf4F1DcNI3QAYh0z00bs8GatwuMchN-a7/exec?site=spot';
+/* ⚡ v2.15 أسعار البروكر اللحظية من خادم Cloudflare (بث بوت التداول) ← وإلا بوت الإدارة ← وإلا Binance */
+const RELAY_WS = 'wss://aafx-prices.qutada.workers.dev/ws'; let RLQ = {}, RLT = 0, RLW = null;
+function rlOpen() { if (RLW && RLW.readyState < 2) return; try { RLW = new WebSocket(RELAY_WS); } catch (e) { return; }
+  RLW.onmessage = e => { try { const j = JSON.parse(e.data); if (!j.q) return; for (const k in j.q) { const v = j.q[k]; if (v && v[0] > 0) RLQ[k] = (+v[0] + +v[1]) / 2; } RLT = Date.now(); } catch (x) {} };
+  RLW.onclose = () => { RLW = null; setTimeout(rlOpen, 5000); }; RLW.onerror = () => { try { RLW.close(); } catch (x) {} }; }
 function liveSum(el) {
   if (liveSum.on) return; liveSum.on = 1;
   const redraw = () => { if (document.getElementById('ucModal')?.classList.contains('on')) return; const y = scrollY; renderSummary(el); renderBoard($('#stBoard')); scrollTo(0, y); };
   const tick = async () => {
     if (document.hidden || !SIGS) return;
     const got = {};
-    try { const r = await fetch(SPOT_U), j = await r.json();   // v2.7 كل الأصول (والكريبتو أيضاً) من البروكر المتصل أولاً (الأولوية XS)
+    if (Date.now() - RLT < 15000) for (const k in RLQ) if (SIGS.assets && SIGS.assets[k]) { liveApply(k, RLQ[k]); got[k] = 1; }   // ⚡ v2.15
+    if (!Object.keys(got).length) try { const r = await fetch(SPOT_U), j = await r.json();   // v2.7 كل الأصول (والكريبتو أيضاً) من البروكر المتصل أولاً (الأولوية XS)
       if (j && j.ok && j.brk && j.q && Date.now() - (j.t || 0) < 120000) for (const k in j.q) if (SIGS.assets && SIGS.assets[k]) { liveApply(k, (j.q[k].b + j.q[k].a) / 2); got[k] = 1; } } catch (e) {}
     const bn = Object.keys(LIVE_BN).filter(k => !got[k]);                  // Binance احتياطاً فقط للكريبتو غير المتوفر عند البروكر
     if (bn.length) try { const syms = bn.map(k => LIVE_BN[k]), r = await fetch('https://data-api.binance.vision/api/v3/ticker/price?symbols=' + encodeURIComponent(JSON.stringify(syms)));
       if (r.ok) { const j = await r.json(), P = {}; j.forEach(x => P[x.symbol] = +x.price); bn.forEach(k => liveApply(k, P[LIVE_BN[k]])); } } catch (e) {}
     redraw();
   };
-  setInterval(tick, 5000); setTimeout(tick, 800);
+  rlOpen(); setInterval(tick, 2000); setTimeout(tick, 800);   // ⚡ v2.15 كل ثانيتين (الأسعار من البث اللحظي)
   setInterval(async () => { try { sessionStorage.removeItem('aafx_sigs'); await sigs(); redraw(); tick(); } catch (e) {} }, 60000);
 }
 })();
