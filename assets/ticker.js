@@ -1,4 +1,4 @@
-/* ticker.js · v1.5 (↦ الشريط يتحرك من اليسار إلى اليمين) · v1.4 (⏰ تنبيه قبل الخبر بساعة وبربع ساعة ببطاقة تبقى حتى تُغلق) · v1.3 (🎁 رسالة عائمة «اطلب تحليلاً لأصلك المفضل» في كل الصفحات) · v1.2 (الأخبار بلغة متصفح الزائر) · v1.1 (يتحرك من اليمين لليسار · الضغط على عاجل يطوي/يفتح الشريط) · v1.0 · 2026-12-13
+/* ticker.js · v1.6 (🌐 عناوين الأخبار بلغة الواجهة المختارة في ⚙️ لا لغة المتصفح) · v1.5 (↦ الشريط يتحرك من اليسار إلى اليمين) · v1.4 (⏰ تنبيه قبل الخبر بساعة وبربع ساعة ببطاقة تبقى حتى تُغلق) · v1.3 (🎁 رسالة عائمة «اطلب تحليلاً لأصلك المفضل» في كل الصفحات) · v1.2 (الأخبار بلغة متصفح الزائر) · v1.1 (يتحرك من اليمين لليسار · الضغط على عاجل يطوي/يفتح الشريط) · v1.0 · 2026-12-13
    📰 شريط الأخبار الاقتصادية والعاجلة — في كل صفحات الموقع تحت الشريط العلوي الثابت
    البيانات من بوت الإدارة/الأخبار: ?site=feed (العواجل · نبض الأخبار · نتائج الأخبار وأثرها على الذهب) و ?cal=week (التقويم الاقتصادي)
    يتحدث كل 60 ثانية · العدّ التنازلي للخبر القادم كل ثانية · يتوقف عند مرور الماوس */
@@ -38,7 +38,7 @@ body.tk-on{padding-top:40px} body.tk-on .hero,body.tk-on .page-header{scroll-mar
 @media(max-width:700px){.tk{height:34px;font-size:12px}.tk-next{display:none}.tk-lbl{padding:0 10px 0 8px}body.tk-on{padding-top:34px}}
 `;
   let FEED = null, CAL = [], el = null;
-  const LANG = ((navigator.languages && navigator.languages[0]) || navigator.language || 'ar').toLowerCase();   // 🌐 لغة متصفح الزائر
+  const LANG = (() => { let u = 'both'; try { u = JSON.parse(localStorage.getItem('aafx_lang')) || 'both'; } catch (e) {} return u === 'ar' ? 'ar' : u !== 'both' ? u : ((navigator.languages && navigator.languages[0]) || navigator.language || 'ar').toLowerCase(); })();   // 🌐 v1.6 لغة واجهة الموقع المختارة (⚙️ نفس إعداد المنصة) ثم لغة المتصفح
   function items() {
     const out = [], now = Date.now();
     ((FEED && FEED.brk) || []).slice(0, 10).forEach(x => {

@@ -48,7 +48,7 @@ async function getJSON(u, key, ttl) {
   try { sessionStorage.setItem(key, JSON.stringify({ t: Date.now(), d })); } catch (e) {}
   return d;
 }
-const feed = () => getJSON(BOT + '?site=feed', 'aafx_feed', 60000).then(d => FEED = d);
+const feed = () => getJSON(BOT + '?site=feed' + (ARU || LG === 'en' ? '' : '&lang=' + LG), 'aafx_feed_' + LG, 60000).then(d => FEED = d);
 let SIGS = null;
 /* 📅 v2.18 نتائج كل يوم لكل أصل من الماسح (signals.json → hd: {YYYY-MM-DD: {الأصل: [عدد, Pips, رابحة]}}) — الأسبوع من الاثنين · الشهر من يوم 1 */
 const ymd = d => d.toISOString().slice(0, 10);
@@ -86,7 +86,7 @@ const regLeft = () => Math.max(1, Math.ceil((REG_DAYS * 864e5 - (Date.now() - re
 const TFL = { '1m': 'M1', '2m': 'M2', '3m': 'M3', '4m': 'M4', '5m': 'M5', '10m': 'M10', '15m': 'M15', '20m': 'M20', '30m': 'M30', '45m': 'M45', '1h': 'H1', '2h': 'H2', '3h': 'H3', '4h': 'H4', '1d': 'D1' }, TFR = { '1m': 1, '2m': 2, '3m': 3, '4m': 4, '5m': 5, '10m': 10, '15m': 15, '20m': 20, '30m': 30, '45m': 45, '1h': 60, '2h': 120, '3h': 180, '4h': 240, '1d': 1440 };
 const DT = t => { if (!t) return '—'; const d = new Date(t), z = n => String(n).padStart(2, '0'); return `${z(d.getDate())}/${z(d.getMonth() + 1)} ${z(d.getHours())}:${z(d.getMinutes())}`; };   // v2.1 تاريخ ووقت بتوقيت جهاز الزائر
 const ago = t => { const m = Math.max(0, Math.round((Date.now() - t) / 60000)); return m < 60 ? 'منذ ' + m + ' د' : m < 1440 ? 'منذ ' + Math.floor(m / 60) + ' س' : 'منذ ' + Math.floor(m / 1440) + ' يوم'; };
-const cal = () => getJSON(BOT + '?cal=week', 'aafx_cal', 120000).then(d => CAL = (d && d.ev) || []);
+const cal = () => getJSON(BOT + '?cal=week' + (ARU || LG === 'en' ? '' : '&lang=' + LG), 'aafx_cal_' + LG, 120000).then(d => CAL = (d && d.ev) || []);
 
 
 /* ---------- 🃏 v1.1 بطاقة تحديث الصفقة (على غرار بطاقات بوت الإدارة) — تظهر عند الضغط على أي إشارة ---------- */
@@ -192,7 +192,7 @@ function renderAnalysis(el) {
 
 /* ---------- 📰 news update + impact ---------- */
 const DICT = () => (window.DICT || {});
-const tr = t => DICT()[t] || t;
+const tr = (t, x) => ARU ? (DICT()[t] || t) : ((x && x.tr) || t);   // 🌐 v2.29 عنوان الخبر بلغة الواجهة (ترجمة بوت الأخبار)
 const num = v => { const m = String(v || '').replace(/,/g, '').match(/-?\d+(\.\d+)?/); return m ? parseFloat(m[0]) * (/K$/i.test(v) ? 1e3 : /M$/i.test(v) ? 1e6 : /B$/i.test(v) ? 1e9 : 1) : null; };
 function verdict(e) {
   const a = num(e.ac), f = num(e.fc != null && e.fc !== '' ? e.fc : e.pv);
@@ -205,7 +205,7 @@ function verdict(e) {
 function newsCard(e, released) {
   const v = verdict(e);
   return `<div class="fcard">${head('📰 ' + (released ? 'صدر الآن' : 'الخبر القادم') + ' · ' + esc(e.cur || e.country), 'تحديث الأخبار الاقتصادية · بوت الأخبار')}
-   <h4 class="fc-title">${esc(tr(e.title))}<small>${esc(e.title)}</small></h4>
+   <h4 class="fc-title">${esc(tr(e.title, e))}<small>${esc(e.title)}</small></h4>
    <div class="fc-vals"><div><span>الحالي</span><b class="${v[1]}">${esc(e.ac || '—')}</b></div><div><span>المتوقع</span><b>${esc(e.fc || '—')}</b></div><div><span>السابق</span><b>${esc(e.pv || '—')}</b></div></div>
    <div class="fc-verdict ${v[1]}">${released ? v[0] : '⏰ ' + countdown(e.t)}</div>
    ${times(e.t)}${foot}</div>`;
@@ -214,7 +214,7 @@ function countdown(t) { const m = Math.round((t - Date.now()) / 60000); return m
 function impactCard(n, gold) {
   const now = gold ? (gold.bid + gold.ask) / 2 : null, pip = x => x == null ? null : Math.round((x - n.g0) * 100) / 10;
   const row = (lbl, x) => { const p = pip(x); return `<div class="fc-imp"><span>${lbl}</span><b>${x == null ? '—' : fmt(x)}</b><em class="${p == null ? 'mid' : p >= 0 ? 'up' : 'dn'}">${p == null ? 'بانتظار الوقت' : (p >= 0 ? '▲ +' : '▼ ') + p + ' Pips'}</em></div>`; };
-  return `<div class="fcard">${head('📈 متابعة أثر الخبر على الذهب', esc(tr(n.title)) + ' · ' + esc(n.cur))}
+  return `<div class="fcard">${head('📈 متابعة أثر الخبر على الذهب', esc(tr(n.title, n)) + ' · ' + esc(n.cur))}
    <div class="fc-imps"><div class="fc-imp"><span>لحظة الصدور</span><b>${fmt(n.g0)}</b><em class="mid">نقطة المرجع</em></div>${row('بعد 15 دقيقة', n.g15)}${row('بعد ساعة', n.g60)}${row('الآن', now)}</div>
    <div class="fc-verdict ${verdict(n)[1]}">${verdict(n)[0]}</div>
    <p class="fc-note">الأسعار من ${'XS Fintech'} · كل 1.00 على الذهب = 10 Pips</p>${times(n.t)}${foot}</div>`;

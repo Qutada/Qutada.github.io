@@ -238,14 +238,14 @@ function renderNews(raw) {
       '<td class="nc-time"><b>' + z.berlin + '</b><span>(' + z.period + ')<br>🇸🇾🇸🇦 ' + z.riyadh + ' · 🇦🇪 ' + z.dubai + '</span></td>' +
       '<td>' + curOf(e) + '</td>' +
       '<td><span class="nc-imp" style="background:' + IMP[e.impact] + '"></span></td>' +
-      '<td style="text-align:right">' + (DICT[e.title] || e.title) + '</td>' +
+      '<td style="text-align:right">' + nt(e) + '</td>' +
       '<td>' + val(e.forecast) + '</td><td>' + val(e.previous) + '</td>' +
       '<td>' + impactText(curOf(e), e.title) + '</td></tr>';
   }).join('');
   const h = document.getElementById('ncHoliday');
   if (hol.length && h) {
     h.style.display = 'flex';
-    h.innerHTML = '<span class="nc-imp" style="background:' + IMP.Holiday + '"></span><span><b>' + hol.map(e => curOf(e) + ' — ' + (DICT[e.title] || e.title)).join(' · ') + '</b></span>';
+    h.innerHTML = '<span class="nc-imp" style="background:' + IMP.Holiday + '"></span><span><b>' + hol.map(e => curOf(e) + ' — ' + nt(e)).join(' · ') + '</b></span>';
   }
   const highN = rows.filter(e => e.impact === 'High').length;
   read.innerHTML = '<b>القراءة:</b> ' + rows.length + ' أخبار اليوم · ' + highN + ' خبر عالي الأهمية · اضغط على أي خبر لعرض التفاصيل.';
@@ -254,11 +254,11 @@ function renderNews(raw) {
 function openNewsModal(i) {
   const e = newsCache[i]; if (!e) return;
   const z = e._z;
-  document.getElementById('modalNewsTitle').textContent = DICT[e.title] || e.title;
+  document.getElementById('modalNewsTitle').textContent = nt(e);
   document.getElementById('modalNewsTime').textContent = z.berlin + ' (' + z.period + ')';
   document.getElementById('modalNewsSource').textContent = curOf(e) + ' · ' + (e.impact === 'High' ? 'أهمية عالية' : e.impact === 'Medium' ? 'متوسطة' : 'منخفضة');
   document.getElementById('modalNewsBody').textContent =
-    'الخبر: ' + (DICT[e.title] || e.title) + ' — الأهمية: ' + e.impact +
+    'الخبر: ' + nt(e) + ' — الأهمية: ' + e.impact +
     ' · المتوقع: ' + val(e.forecast) + ' · السابق: ' + val(e.previous) +
     '. يُنشر عبر بوت Abu Ayoub FX مع تحديث فوري للرقم الفعلي وتأثيره على الأسواق لحظة الصدور.';
   document.getElementById('modalNewsImpact').innerHTML =
@@ -269,8 +269,10 @@ function openNewsModal(i) {
 function closeNewsModal() { document.getElementById('newsModal').classList.remove('active'); }
 
 /* v3.0: the bot's Apps Script calendar first (no CORS issues), then ForexFactory direct, then proxy */
-const CAL = 'https://script.google.com/macros/s/AKfycbzKmNdppq-e_VoHG47yG-zosu6m7g4_jSLLf4F1DcNI3QAYh0z00bs8GatwuMchN-a7/exec?cal=week';
-const fromCal = a => (a && a.ev) ? a.ev.map(e => ({ title: e.title, country: e.cur, impact: e.imp, forecast: e.fc, previous: e.pv, actual: e.ac, date: new Date(e.t).toISOString() })) : a;
+const NLG = (() => { try { return JSON.parse(localStorage.getItem('aafx_lang')) || 'both'; } catch (e) { return 'both'; } })(), NARU = NLG === 'both' || NLG === 'ar';   // 🌐 لغة الواجهة المختارة ⚙️
+const CAL = 'https://script.google.com/macros/s/AKfycbzKmNdppq-e_VoHG47yG-zosu6m7g4_jSLLf4F1DcNI3QAYh0z00bs8GatwuMchN-a7/exec?cal=week' + (NARU || NLG === 'en' ? '' : '&lang=' + NLG);
+const nt = e => NARU ? nt(e) : (e.tr || e.title);   // عنوان الخبر بلغة الواجهة
+const fromCal = a => (a && a.ev) ? a.ev.map(e => ({ title: e.title, tr: e.tr, country: e.cur, impact: e.imp, forecast: e.fc, previous: e.pv, actual: e.ac, date: new Date(e.t).toISOString() })) : a;
 async function loadCal() {
   for (const u of [CAL, FEED, 'https://api.allorigins.win/raw?url=' + encodeURIComponent(FEED)]) {
     try { const r = await fetch(u); if (!r.ok) continue; const a = fromCal(await r.json()); if (Array.isArray(a)) { renderNews(a); return; } } catch (e) {}
@@ -284,6 +286,6 @@ setInterval(loadCal, 120000);
 <script>AAFXFeed.boot({ news: '#newsCards', impact: '#newsImpact', analysis: '#anaCard' }); AAFXFeed.reqBox(document.getElementById('anaReq'));</script>
 <script src="assets/live.js?v=43" defer></script>
 <script src="assets/join.js?v=3"></script>
-<script src="assets/ticker.js?v=8"></script>
+<script src="assets/ticker.js?v=9"></script>
 </body>
 </html>
